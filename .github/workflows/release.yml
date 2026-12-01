@@ -15,13 +15,17 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 env:
-  GODOT_VERSION: "4.3"
+  GODOT_VERSION: "4.7.2"
 
 jobs:
   verify:
     name: Verify Tests & Asset Integrity
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -30,9 +34,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
 
       - name: Install Python Dependencies
-        run: pip install pillow
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
       - name: Setup Bun Environment
         uses: oven-sh/setup-bun@v2
@@ -52,6 +60,7 @@ jobs:
     name: Build Windows Standalone (.zip)
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -60,23 +69,47 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
       - run: |
-          pip install pillow
+          pip install -r requirements.txt
           python scripts/pipeline/sync_godot_assets.py
+
+      - name: Cache Godot Binary & Export Templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot_ci_bin
+            ~/.local/share/godot/export_templates
+          key: godot-export-${{ env.GODOT_VERSION }}-${{ runner.os }}
 
       - name: Setup Godot & Export Templates
         run: |
-          mkdir -p /opt/godot
-          curl -L -o /opt/godot/godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
-          unzip /opt/godot/godot.zip -d /opt/godot/
-          sudo mv /opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
-          sudo chmod +x /usr/local/bin/godot
+          mkdir -p "$HOME/.local/bin" "$HOME/.local/share/godot_ci_bin" "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          GODOT_BIN_CACHE="$HOME/.local/share/godot_ci_bin/godot"
+          if [ ! -x "$GODOT_BIN_CACHE" ]; then
+            TMP_DIR="${{ runner.temp }}/godot"
+            mkdir -p "$TMP_DIR"
+            curl -fsSL -o "$TMP_DIR/godot.zip" "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+            unzip -q -o "$TMP_DIR/godot.zip" -d "$TMP_DIR"
+            mv "$TMP_DIR/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$GODOT_BIN_CACHE"
+            chmod +x "$GODOT_BIN_CACHE"
+          fi
+          if [ ! -f "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/windows_release_x86_64.exe" ]; then
+            TMP_TPL="${{ runner.temp }}/godot_tpl"
+            mkdir -p "$TMP_TPL/extracted"
+            curl -fsSL -o "$TMP_TPL/templates.tpz" "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            unzip -q -o "$TMP_TPL/templates.tpz" -d "$TMP_TPL/extracted"
+            mv "$TMP_TPL/extracted/templates/"* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          fi
+          cp "$GODOT_BIN_CACHE" "$HOME/.local/bin/godot"
+          chmod +x "$HOME/.local/bin/godot"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/godot" --version
 
-          # Setup export templates
-          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          curl -L -o /opt/godot/templates.tpz https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
-          unzip /opt/godot/templates.tpz -d /opt/godot/templates/
-          mv /opt/godot/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+      - name: Import Godot Resources
+        run: godot --headless --import --path godot
 
       - name: Export Windows Desktop Binary
         run: |
@@ -101,6 +134,7 @@ jobs:
     name: Build Android Packages (.apk & .aab)
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -118,43 +152,110 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
       - run: |
-          pip install pillow
+          pip install -r requirements.txt
           python scripts/pipeline/sync_godot_assets.py
+
+      - name: Cache Godot Binary & Export Templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot_ci_bin
+            ~/.local/share/godot/export_templates
+          key: godot-export-${{ env.GODOT_VERSION }}-${{ runner.os }}
 
       - name: Setup Godot & Export Templates
         run: |
-          mkdir -p /opt/godot
-          curl -L -o /opt/godot/godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
-          unzip /opt/godot/godot.zip -d /opt/godot/
-          sudo mv /opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
-          sudo chmod +x /usr/local/bin/godot
+          mkdir -p "$HOME/.local/bin" "$HOME/.local/share/godot_ci_bin" "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          GODOT_BIN_CACHE="$HOME/.local/share/godot_ci_bin/godot"
+          if [ ! -x "$GODOT_BIN_CACHE" ]; then
+            TMP_DIR="${{ runner.temp }}/godot"
+            mkdir -p "$TMP_DIR"
+            curl -fsSL -o "$TMP_DIR/godot.zip" "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+            unzip -q -o "$TMP_DIR/godot.zip" -d "$TMP_DIR"
+            mv "$TMP_DIR/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$GODOT_BIN_CACHE"
+            chmod +x "$GODOT_BIN_CACHE"
+          fi
+          if [ ! -f "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/android_release.apk" ]; then
+            TMP_TPL="${{ runner.temp }}/godot_tpl"
+            mkdir -p "$TMP_TPL/extracted"
+            curl -fsSL -o "$TMP_TPL/templates.tpz" "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            unzip -q -o "$TMP_TPL/templates.tpz" -d "$TMP_TPL/extracted"
+            mv "$TMP_TPL/extracted/templates/"* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          fi
+          cp "$GODOT_BIN_CACHE" "$HOME/.local/bin/godot"
+          chmod +x "$HOME/.local/bin/godot"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/godot" --version
 
-          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          curl -L -o /opt/godot/templates.tpz https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
-          unzip /opt/godot/templates.tpz -d /opt/godot/templates/
-          mv /opt/godot/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
-
-      - name: Setup Signing Keystore
+      - name: Setup Signing Keystore & Godot Android Settings
         id: keystore
         run: |
-          mkdir -p builds/android
-          KEYSTORE_PATH="builds/android/release.keystore"
+          mkdir -p builds/android "$HOME/.config/godot"
+          KEYSTORE_PATH="$(pwd)/builds/android/release.keystore"
           if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
             echo "Using repository secret keystore..."
             echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$KEYSTORE_PATH"
-            echo "KEY_ALIAS=${{ secrets.ANDROID_KEY_ALIAS }}" >> $GITHUB_ENV
-            echo "KEY_PASS=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+            KEY_ALIAS="${{ secrets.ANDROID_KEY_ALIAS }}"
+            KEY_PASS="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
           else
-            echo "Generating automated release signing key..."
-            keytool -genkey -v -keystore "$KEYSTORE_PATH" -alias "amber_release_key" \
+            echo "Generating ephemeral CI release signing key..."
+            KEY_ALIAS="tiny_bloomhide_ci"
+            KEY_PASS="tinybloomhide_ci_keystore"
+            keytool -genkey -v -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" \
               -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "amberterrarium" -keypass "amberterrarium" \
-              -dname "CN=The Amber Terrarium, OU=Game, O=Lembah Kabut Studio, C=ID"
-            echo "KEY_ALIAS=amber_release_key" >> $GITHUB_ENV
-            echo "KEY_PASS=amberterrarium" >> $GITHUB_ENV
+              -storepass "$KEY_PASS" -keypass "$KEY_PASS" \
+              -dname "CN=Tiny Bloomhide, OU=Game, O=Lembah Kabut Studio, C=ID"
           fi
-          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> $GITHUB_ENV
+          echo "::add-mask::$KEY_PASS"
+
+          # Configure Godot editor settings & ephemeral release keystore via environment variables
+          export KEYSTORE_PATH KEY_ALIAS KEY_PASS
+          export SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export JDK_DIR="${JAVA_HOME:-/usr/lib/jvm/temurin-17-jdk-amd64}"
+          python - <<'PYEOF'
+          import os
+          from pathlib import Path
+
+          def esc(val: str) -> str:
+              return val.replace("\\", "\\\\").replace('"', '\\"')
+
+          keystore_path = esc(os.environ["KEYSTORE_PATH"])
+          key_alias = esc(os.environ["KEY_ALIAS"])
+          key_pass = esc(os.environ["KEY_PASS"])
+          sdk_dir = esc(os.environ["SDK_DIR"])
+          jdk_dir = esc(os.environ["JDK_DIR"])
+
+          editor_cfg = Path.home() / ".config" / "godot" / "editor_settings-4.7.tres"
+          editor_cfg.write_text(
+              '[gd_resource type="EditorSettings" format=3]\n\n'
+              '[resource]\n'
+              f'export/android/android_sdk_path = "{sdk_dir}"\n'
+              f'export/android/java_sdk_path = "{jdk_dir}"\n'
+              f'export/android/debug_keystore = "{keystore_path}"\n'
+              f'export/android/debug_keystore_pass = "{key_pass}"\n'
+              f'export/android/debug_keystore_user = "{key_alias}"\n',
+              encoding="utf-8",
+          )
+
+          presets_path = Path("godot/export_presets.cfg")
+          text = presets_path.read_text(encoding="utf-8")
+          append_block = (
+              f'\nkeystore/release="{keystore_path}"\n'
+              f'keystore/release_user="{key_alias}"\n'
+              f'keystore/release_password="{key_pass}"\n'
+          )
+          for marker in ("[preset.1.options]", "[preset.2.options]"):
+              if marker in text:
+                  text = text.replace(marker, marker + append_block, 1)
+          presets_path.write_text(text, encoding="utf-8")
+          PYEOF
+
+      - name: Import Godot Resources
+        run: godot --headless --import --path godot
 
       - name: Export Android APK (Direct Mobile Install)
         run: |
@@ -188,12 +289,12 @@ jobs:
         id: tag
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "RELEASE_TAG=${{ github.event.inputs.version_tag }}" >> $GITHUB_OUTPUT
-            echo "IS_PRERELEASE=${{ github.event.inputs.is_prerelease }}" >> $GITHUB_OUTPUT
+            echo "RELEASE_TAG=${{ github.event.inputs.version_tag }}" >> "$GITHUB_OUTPUT"
+            echo "IS_PRERELEASE=${{ github.event.inputs.is_prerelease }}" >> "$GITHUB_OUTPUT"
           else
             TAG_NAME="${GITHUB_REF#refs/tags/}"
-            echo "RELEASE_TAG=$TAG_NAME" >> $GITHUB_OUTPUT
-            echo "IS_PRERELEASE=false" >> $GITHUB_OUTPUT
+            echo "RELEASE_TAG=$TAG_NAME" >> "$GITHUB_OUTPUT"
+            echo "IS_PRERELEASE=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Download Windows Artifact
@@ -219,7 +320,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.RELEASE_TAG }}
-          name: The Amber Terrarium ${{ steps.tag.outputs.RELEASE_TAG }}
+          name: Tiny Bloomhide ${{ steps.tag.outputs.RELEASE_TAG }}
           prerelease: ${{ steps.tag.outputs.IS_PRERELEASE == 'true' }}
           files: |
             release_assets/TheAmberTerrarium.apk
@@ -227,9 +328,9 @@ jobs:
             release_assets/TheAmberTerrarium-Windows-x86_64.zip
             release_assets/checksums.txt
           body: |
-            # 🌿 The Amber Terrarium — ${{ steps.tag.outputs.RELEASE_TAG }}
+            # 🌸 Tiny Bloomhide — ${{ steps.tag.outputs.RELEASE_TAG }}
 
-            Selamat datang di rilis **The Amber Terrarium**! Game eksplorasi naturalist conservatory dan overworld pixel bioma siap dimainkan di perangkat **Android Mobile** dan **Windows Desktop**.
+            *Kecil · Mekar · Tak Terlihat* — Game eksplorasi naturalis serangga dan konservatori terarium untuk **Android Mobile** dan **Windows Desktop**.
 
             ---
 
@@ -241,8 +342,8 @@ jobs:
                - Buka file yang telah diunduh dari notifikasi atau folder *Downloads*.
                - Jika muncul peringatan *"Install unknown apps"* (*Izinkan instalasi dari sumber ini*), aktifkan izin tersebut di pengaturan HP (Settings > Security > Install Unknown Apps).
             3. **Mainkan Game:**
-               - Buka ikon **The Amber Terrarium** di launcher HP Anda!
-               - Orientasi layar akan otomatis mengunci ke **Landscape**, dengan kontrol sentuh D-Pad / Joystick virtual dan layout safe-area notch.
+               - Buka ikon **Tiny Bloomhide** di launcher HP Anda!
+               - Orientasi layar otomatis **Landscape**, dengan kontrol sentuh D-Pad / Floating Joystick dan tata letak safe-area notch.
 
             ---
 
@@ -250,7 +351,7 @@ jobs:
 
             1. Unduh `TheAmberTerrarium-Windows-x86_64.zip`.
             2. Ekstrak file zip ke folder mana saja di komputer Anda.
-            3. Klik dua kali `TheAmberTerrarium.exe` untuk memulai permainan. Tidak memerlukan instalasi tambahan.
+            3. Klik dua kali `TheAmberTerrarium.exe` untuk memulai permainan.
 
             ---
 
@@ -260,8 +361,8 @@ jobs:
             |---|---|---|
             | `TheAmberTerrarium.apk` | **Android 8.0+ (ARM64 & ARM32)** | **Instalasi langsung di HP Android** (Sideloading) |
             | `TheAmberTerrarium.aab` | **Google Play Console** | Android App Bundle untuk toko aplikasi resmi |
-            | `TheAmberTerrarium-Windows-x86_64.zip` | **Windows 10 / 11 (64-bit)** | Paket binary mandiri (standalone executable) |
+            | `TheAmberTerrarium-Windows-x86_64.zip` | **Windows 10 / 11 (64-bit)** | Paket binary mandiri |
             | `checksums.txt` | **Security / Integrity** | Ringkasan hash SHA256 seluruh file biner |
 
             ---
-            *Dibangun secara otomatis oleh GitHub Actions CI/CD Pipeline.*
+            *Dibangun otomatis oleh GitHub Actions CI/CD Pipeline.*

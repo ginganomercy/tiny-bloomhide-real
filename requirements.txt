@@ -1,0 +1,2 @@
+# Pinned Python dependencies for Tiny Bloomhide asset & CI scripts
+pillow==13.0.0
