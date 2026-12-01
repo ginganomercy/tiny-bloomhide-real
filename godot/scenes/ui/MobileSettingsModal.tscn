@@ -1,0 +1,312 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MobileSettingsModalController.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scrim"]
+bg_color = Color(0.11, 0.08, 0.05, 0.65)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.996, 0.984, 0.949, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.306, 0.173, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 20
+content_margin_top = 16
+content_margin_right = 20
+content_margin_bottom = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_btn"]
+bg_color = Color(0.549, 0.247, 0.145, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14
+content_margin_top = 8
+content_margin_right = 14
+content_margin_bottom = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_btn"]
+bg_color = Color(0.24, 0.42, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14
+content_margin_top = 10
+content_margin_right = 14
+content_margin_bottom = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_btn"]
+bg_color = Color(0.88, 0.83, 0.74, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58, 0.48, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12
+content_margin_top = 8
+content_margin_right = 12
+content_margin_bottom = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credits_box"]
+bg_color = Color(0.95, 0.92, 0.86, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.38, 0.22, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16
+content_margin_top = 14
+content_margin_right = 16
+content_margin_bottom = 14
+
+[node name="MobileSettingsModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_scrim")
+script = ExtResource("1_settings")
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="SettingsCard" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="ContentVBox" type="VBoxContainer" parent="CenterBox/SettingsCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 18
+text = "⚙ PENGATURAN KONSERVATORI"
+
+[node name="CloseBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_header_btn")
+text = "✕"
+
+[node name="HSeparator1" type="HSeparator" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+
+[node name="AudioSection" type="VBoxContainer" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioHeaderRow" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox/AudioSection"]
+layout_mode = 2
+
+[node name="AudioLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/AudioHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.32, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 14
+text = "🔊 AKUSTIK & VOLUME"
+
+[node name="MuteToggleBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/AudioHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_toggle_btn")
+text = "🔊 Suara: Aktif"
+
+[node name="SfxRow" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox/AudioSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SfxTitle" type="Label" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/SfxRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "Efek Suara (SFX):"
+
+[node name="SfxSlider" type="HSlider" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+value = 85.0
+
+[node name="SfxValLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "85%"
+horizontal_alignment = 2
+
+[node name="BgmRow" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox/AudioSection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BgmTitle" type="Label" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/BgmRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "Musik Latar (BGM):"
+
+[node name="BgmSlider" type="HSlider" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/BgmRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+value = 60.0
+
+[node name="BgmValLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/AudioSection/BgmRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "60%"
+horizontal_alignment = 2
+
+[node name="HSeparator2" type="HSeparator" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+
+[node name="ControlsAndPerfSection" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ControlBox" type="VBoxContainer" parent="CenterBox/SettingsCard/ContentVBox/ControlsAndPerfSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ControlLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/ControlsAndPerfSection/ControlBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 13
+text = "🎮 KONTROL MOBILE"
+
+[node name="ControlModeBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/ControlsAndPerfSection/ControlBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_toggle_btn")
+text = "🎮 Mode: D-Pad Tetap"
+
+[node name="PerfBox" type="VBoxContainer" parent="CenterBox/SettingsCard/ContentVBox/ControlsAndPerfSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PerfLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/ControlsAndPerfSection/PerfBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 13
+text = "⚡ DAYA & FPS"
+
+[node name="FpsModeBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/ControlsAndPerfSection/PerfBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_toggle_btn")
+text = "⚡ Target: 60 FPS (Mulus)"
+
+[node name="HSeparator3" type="HSeparator" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CreditsBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/BottomRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_toggle_btn")
+text = "ℹ Bantuan & Tim"
+
+[node name="DoneBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/BottomRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_btn")
+text = "✓ Simpan & Selesai"
+
+[node name="CreditsPanel" type="PanelContainer" parent="CenterBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credits_box")
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CenterBox/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CreditsTitle" type="Label" parent="CenterBox/CreditsPanel/CreditsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 16
+text = "Tiny Bloomhide — Tim & Dokumentasi"
+
+[node name="CreditsDesc" type="Label" parent="CenterBox/CreditsPanel/CreditsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "Versi: 1.0.0 Commercial Mobile Release
+Desain Game: Botanical Entomologist Conservatory Simulator
+Arsitektur: Zero-Permadeath, GLES3 Compatibility, Offline-First
+Dibuat dengan dedikasi pelestarian keanekaragaman hayati serangga."
+autowrap_mode = 2
+
+[node name="CreditsCloseBtn" type="Button" parent="CenterBox/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_header_btn")
+text = "Tutup Info"
+
+[connection signal="pressed" from="CenterBox/SettingsCard/ContentVBox/BottomRow/DoneBtn" to="." method="_on_close_pressed"]

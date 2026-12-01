@@ -1,0 +1,25 @@
+# Node / TypeScript
+node_modules/
+dist/
+
+# Python
+**/__pycache__/
+*.pyc
+
+# Godot local editor cache
+godot/.godot/
+*.tmp
+
+# Local runtime saves
+data/save/*.json
+data/save/*.json.bak
+!data/save/.gitkeep
+
+# Android Keystores & Build Outputs
+*.keystore
+*.jks
+builds/
+dist/builds/
+
+# Scratch / temporary test outputs
+test_out.png

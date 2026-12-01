@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "actId": "ACT_1_ROOTS_UNDER_GLASS",
+  "title": "Babak I — Akar di Bawah Kaca",
+  "chapters": [
+    {
+      "chapterId": "DAY_1_SEKAR_POLLINATORS",
+      "dayRequired": 1,
+      "npcId": "NPC_sekar",
+      "npcName": "Bu Sekar",
+      "npcRole": "Pemilik Toko Kue & Kebun Herbal",
+      "headline": "Kebun Bunga Tanpa Sayap",
+      "dialogueIntro": "Selamat datang pulang ke Lembah Kabut! Kebun bunga telang dan beriku sepi sekali tahun ini—hampir tak ada lebah atau kupu-kupu yang mampir. Kamu punya serangga penyerbuk yang sehat?",
+      "dialogueComplete": "Lihat! Baru dilepas pagi ini, bunga-bunga langsung ramai dikunjungi. Ini kubawakan nektar anggrek segar untuk pakan larvamu!",
+      "order": {
+        "orderId": "story-day1-sekar",
+        "customerName": "Bu Sekar",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["POLLINATOR"],
+        "minRarity": "COMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 150,
+      "rewardDietTag": "ORCHID_PINK_MORPH"
+    },
+    {
+      "chapterId": "DAY_2_BRAM_HOLLOW",
+      "dayRequired": 2,
+      "npcId": "NPC_bram",
+      "npcName": "Pak Bram",
+      "npcRole": "Pengrajin Terarium Tua",
+      "headline": "Kayu Lapuk & Kehidupan Kecil",
+      "dialogueIntro": "Kakekmu dulu sering bilang: terarium yang hidup dimulai dari pengurai kecil di bawah lumut. Kalau kamu punya pengurai minimal Uncommon, kuserahkan rak terarium kakek yang sudah kuperbaiki.",
+      "dialogueComplete": "Bagus sekali! Pola cangkangnya tegas dan sehat. Kapasitas terariummu kini kuperluas agar kamu bisa mengawinkan lebih banyak spesimen.",
+      "order": {
+        "orderId": "story-day2-bram",
+        "customerName": "Pak Bram",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["DECOMPOSER"],
+        "minRarity": "UNCOMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 240,
+      "terrariumSlotUpgrade": 2
+    },
+    {
+      "chapterId": "DAY_3_MIRA_EVIDENCE",
+      "dayRequired": 3,
+      "npcId": "NPC_mira",
+      "npcName": "Dr. Mira Halim",
+      "npcRole": "Peneliti Ekologi Muda",
+      "headline": "Bukti Hidup Lembah Kabut",
+      "dialogueIntro": "Dewan kota menunda lelang konservatori sampai besok! Aku butuh satu spesimen Indikator atau serangga Rare+ hasil rawatanmu untuk membuktikan ekosistem lembah ini bisa pulih.",
+      "dialogueComplete": "Luar biasa—silsilah dan kesehatannya sempurna! Dengan data ini, konservatori kakekmu punya alasan kuat untuk tetap berdiri.",
+      "order": {
+        "orderId": "story-day3-mira",
+        "customerName": "Dr. Mira Halim",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": [],
+        "minRarity": "RARE",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 450,
+      "unlockDarmawanDilemma": true
+    }
+  ],
+  "darmawanDilemma": {
+    "eventId": "DARMAWAN_PINNED_OFFER",
+    "speakerName": "Tuan Darmawan",
+    "speakerRole": "Pengembang Properti & Kolektor Pribadi",
+    "prompt": "Konservatori tua ini indah, tapi butuh modal besar. Serahkan spesimen Rare atau lebih tinggi milikmu untuk koleksi bingkai kacaku—kubayar 4x lipat ditambah Permata Amber!",
+    "acceptLabel": "Terima Tawaran (4x Koin + 5 Permata Amber)",
+    "rejectLabel": "Tolak — Biarkan Serangga Hidup & Pulihkan Lembah (+15 Konservasi)",
+    "rejectAlignmentBonus": 15
+  }
+}

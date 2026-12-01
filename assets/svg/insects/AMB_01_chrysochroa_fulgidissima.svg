@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="AMB_01_chrysochroa_fulgidissima" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Chrysochroa fulgidissima — Jewel Buprestid Beetle Specimen</title>
+  <g id="beetle-body" data-pivot="172 126">
+    <ellipse cx="182" cy="118" rx="52" ry="17" fill="#047857" stroke="#2B2118" stroke-width="2" />
+    <path d="M142,118 L224,118" stroke="#DC2626" stroke-width="4" />
+    <path id="ant-left" data-pivot="128 116" d="M128,116 Q112,104 102,106" stroke="#2B2118" stroke-width="1.8" fill="none" />
+  </g>
+</svg>

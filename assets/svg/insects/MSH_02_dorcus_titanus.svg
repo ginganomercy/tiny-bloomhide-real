@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="MSH_02_dorcus_titanus" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Dorcus titanus — Giant Stag Beetle Specimen</title>
+  <g id="beetle-body" data-pivot="175 130">
+    <ellipse cx="195" cy="122" rx="38" ry="20" fill="#292524" stroke="#2B2118" stroke-width="2" />
+    <rect x="142" y="106" width="30" height="28" rx="8" fill="#1C1917" stroke="#2B2118" stroke-width="2" />
+    <path id="head-mandible" data-pivot="132 120" d="M134,116 Q106,104 92,114 Q108,118 128,122 Z" fill="#1C1917" stroke="#2B2118" stroke-width="2" />
+  </g>
+</svg>

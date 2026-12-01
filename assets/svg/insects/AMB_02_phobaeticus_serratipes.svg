@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="AMB_02_phobaeticus_serratipes" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Phobaeticus serratipes — Giant Stick Insect Specimen</title>
+  <g id="stick-body" data-pivot="170 132">
+    <line x1="106" y1="114" x2="244" y2="128" stroke="#65A30D" stroke-width="6" stroke-linecap="round" />
+    <path id="forelegs-reach" data-pivot="130 116" d="M130,116 L90,98" stroke="#2B2118" stroke-width="2.2" fill="none" />
+    <path id="ant-left" data-pivot="110 112" d="M110,112 L84,106" stroke="#2B2118" stroke-width="1.6" fill="none" />
+  </g>
+</svg>

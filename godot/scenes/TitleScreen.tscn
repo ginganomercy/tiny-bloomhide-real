@@ -1,0 +1,380 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/TitleScreenController.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="2_logo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MobileSettingsModal.tscn" id="3_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/QuitConfirmModal.tscn" id="4_quit"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_wordmark.png" id="5_wordmark"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+bg_color = Color(0.18, 0.38, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.28, 0.20, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+bg_color = Color(0.965, 0.945, 0.910, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.306, 0.173, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_quit"]
+bg_color = Color(0.92, 0.88, 0.84, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.60, 0.50, 0.42, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16
+content_margin_top = 10
+content_margin_right = 16
+content_margin_bottom = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+bg_color = Color(0.85, 0.83, 0.80, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.73, 0.70, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16
+content_margin_top = 12
+content_margin_right = 16
+content_margin_bottom = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_scrim"]
+bg_color = Color(0.11, 0.08, 0.05, 0.65)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog_card"]
+bg_color = Color(0.996, 0.984, 0.949, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.306, 0.173, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 24
+content_margin_top = 20
+content_margin_right = 24
+content_margin_bottom = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_warn_btn"]
+bg_color = Color(0.68, 0.22, 0.16, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16
+content_margin_top = 10
+content_margin_right = 16
+content_margin_bottom = 10
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.992, 0.984, 1)
+
+[node name="MainContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 36
+
+[node name="HBox" type="HBoxContainer" parent="MainContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="BrandSection" type="VBoxContainer" parent="MainContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="LogoStage" type="Control" parent="MainContainer/HBox/BrandSection"]
+custom_minimum_size = Vector2(310, 310)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="MantisLogo" type="TextureRect" parent="MainContainer/HBox/BrandSection/LogoStage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 310)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WordmarkLogo" type="TextureRect" parent="MainContainer/HBox/BrandSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5_wordmark")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaglineLabel" type="Label" parent="MainContainer/HBox/BrandSection"]
+layout_mode = 2
+text = "Jurnal Naturalis & Konservatori Serangga"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.451, 0.306, 0.173, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="MenuSection" type="VBoxContainer" parent="MainContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="MenuHeaderLabel" type="Label" parent="MainContainer/HBox/MenuSection"]
+layout_mode = 2
+text = "EKSPEDISI LEMBAH KABUT"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.451, 0.306, 0.173, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="ContinueBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.96, 0.92, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+text = "Lanjutkan Petualangan"
+
+[node name="NewGameBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
+theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_focus_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "Ekspedisi Baru"
+
+[node name="CatalogBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
+theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_focus_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "Ensiklopedia Koleksi"
+
+[node name="SettingsBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
+theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_focus_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "Pengaturan"
+
+[node name="QuitBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.35, 0.25, 0.18, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.22, 0.16, 1)
+theme_override_colors/font_pressed_color = Color(0.68, 0.22, 0.16, 1)
+theme_override_colors/font_focus_color = Color(0.35, 0.25, 0.18, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_quit")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_quit")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quit")
+text = "Keluar Permainan"
+
+[node name="FooterContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 8
+
+[node name="VersionLabel" type="Label" parent="FooterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tiny Bloomhide v1.0.0 · Lembah Kabut Studio · Godot 4.3"
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.55, 0.48, 0.42, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="NewGameConfirmModal" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_scrim")
+
+[node name="Center" type="CenterContainer" parent="NewGameConfirmModal"]
+layout_mode = 2
+
+[node name="Card" type="PanelContainer" parent="NewGameConfirmModal/Center"]
+custom_minimum_size = Vector2(460, 220)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog_card")
+
+[node name="Content" type="VBoxContainer" parent="NewGameConfirmModal/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PromptTitle" type="Label" parent="NewGameConfirmModal/Center/Card/Content"]
+layout_mode = 2
+text = "Mulai Ekspedisi Baru?"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.451, 0.306, 0.173, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="PromptDesc" type="Label" parent="NewGameConfirmModal/Center/Card/Content"]
+layout_mode = 2
+text = "Catatan ekspedisi dan spesimen terrarium Anda saat ini akan diatur ulang dari awal. Apakah Anda yakin ingin memulai petualangan baru?"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.25, 0.18, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Actions" type="HBoxContainer" parent="NewGameConfirmModal/Center/Card/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="NewGameCancelBtn" type="Button" parent="NewGameConfirmModal/Center/Card/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
+theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_focus_color = Color(0.24, 0.16, 0.10, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "Batal"
+
+[node name="NewGameConfirmBtn" type="Button" parent="NewGameConfirmModal/Center/Card/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_warn_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_warn_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_warn_btn")
+text = "Mulai Ekspedisi Baru"
+
+[node name="MobileSettingsModal" parent="." instance=ExtResource("3_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="QuitConfirmModal" parent="." instance=ExtResource("4_quit")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

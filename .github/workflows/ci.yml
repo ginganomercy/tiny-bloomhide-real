@@ -1,0 +1,61 @@
+name: Continuous Integration & Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.3"
+
+jobs:
+  verify:
+    name: Verify Code, Domain Logic & Asset Sync
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow
+
+      - name: Setup Bun Environment
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Node Dependencies
+        run: bun install
+
+      - name: Synchronize Runtime Assets & Registry
+        run: bun run sync:assets
+
+      - name: Execute TypeScript Test Suites (90+ Tests)
+        run: bun run test
+
+      - name: Setup Godot Engine (Headless Linux)
+        run: |
+          mkdir -p /opt/godot
+          curl -L -o /opt/godot/godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip /opt/godot/godot.zip -d /opt/godot/
+          mv /opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          chmod +x /usr/local/bin/godot
+          godot --version
+        env:
+          GODOT_VERSION: ${{ env.GODOT_VERSION }}
+
+      - name: Execute Godot Headless Verification Suites (18 Suites)
+        run: |
+          export GODOT_BIN="/usr/local/bin/godot"
+          python scripts/run_godot_tests.py

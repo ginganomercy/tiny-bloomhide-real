@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Amber Terrarium — Mobile Landscape Vertical Slice</title>
+  <style>
+    :root {
+      --bg-void: #120e0b;
+      --wood-dark: #2c1f16;
+      --wood-mid: #4a3525;
+      --brass: #b8863b;
+      --brass-light: #e3ba70;
+      --paper: #f6eedb;
+      --paper-warm: #eadcc0;
+      --ink: #2b2118;
+      --muted: #6e5a47;
+      --accent: #b45309;
+      --green: #3f6212;
+      --danger: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #2a2018 0%, var(--bg-void) 75%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    /* Landscape 16:9 Phone Device Shell */
+    .landscape-device {
+      width: 100%;
+      max-width: 1060px;
+      aspect-ratio: 16 / 9;
+      min-height: 520px;
+      background: #1b140f;
+      border: 6px solid #3c2b1f;
+      border-radius: 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7), inset 0 0 0 2px #7c5b32;
+      padding: 8px;
+      display: flex;
+      position: relative;
+    }
+    .game-screen {
+      flex: 1;
+      border-radius: 18px;
+      border: 2px solid var(--brass);
+      background: var(--paper);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 48px 1fr 50px;
+      position: relative;
+    }
+
+    /* Top Conservatory HUD Bar */
+    .top-bar {
+      background: linear-gradient(180deg, #3b2a1e 0%, #2b1e15 100%);
+      border-bottom: 2px solid var(--brass);
+      color: #f6eedb;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    .hud-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      background: rgba(246, 238, 219, 0.12);
+      border: 1px solid rgba(227, 186, 112, 0.45);
+      color: #fef3c7;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .dev-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Stage Area */
+    .stage-area {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      min-height: 0;
+    }
+
+    /* Floating Toast Notification */
+    .toast-banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(43, 33, 24, 0.92);
+      color: #fef3c7;
+      border: 1px solid var(--brass-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      max-width: 82%;
+      text-align: center;
+      pointer-events: none;
+    }
+    .toast-banner.err {
+      background: rgba(127, 29, 29, 0.95);
+      border-color: #fca5a5;
+      color: #fee2e2;
+    }
+
+    /* Buttons */
+    button, select { font-family: inherit; cursor: pointer; }
+    .btn {
+      background: #fff9ec;
+      color: var(--ink);
+      border: 1px solid #9d7f54;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.08s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { background: #f2e2be; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fef3c7;
+      border: 1px solid rgba(227, 186, 112, 0.45);
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .btn-dark:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-primary { background: var(--accent); color: #fffbeb; border-color: #78350f; }
+    .btn-primary:hover { background: #92400e; }
+    .btn-green { background: #3f6212; color: #f7fee7; border-color: #2f4b0c; }
+    .btn-green:hover { background: #365314; }
+    .btn-danger { background: #991b1b; color: #fef2f2; border-color: #7f1d1d; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; }
+
+    /* Bottom Dock Navigation */
+    .bottom-dock {
+      background: linear-gradient(180deg, #3a291d 0%, #261a12 100%);
+      border-top: 2px solid var(--brass);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      align-items: stretch;
+      z-index: 10;
+    }
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: #d6c5a9;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-right: 1px solid rgba(227, 186, 112, 0.18);
+      transition: background 0.15s, color 0.15s;
+    }
+    .dock-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .dock-btn.active {
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      color: #fffbeb;
+      box-shadow: inset 0 2px 0 #fde68a;
+    }
+    .dock-link {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 11px;
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    /* ================= VIEW 1: TERRARIUM (GLASS HABITAT + SIDE INSPECTOR) ================= */
+    .terrarium-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      min-height: 0;
+    }
+    .glass-enclosure {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(255, 251, 235, 0.85) 0%, rgba(236, 224, 194, 0.4) 55%, rgba(163, 177, 138, 0.25) 100%),
+        linear-gradient(180deg, #eff3e4 0%, #dce6ce 62%, #8c7051 86%, #59412b 100%);
+      border-right: 3px solid #7c5b32;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .glass-sunbeams {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, rgba(255,253,230,0.45) 10%, rgba(255,255,255,0) 35%, rgba(255,253,230,0.32) 52%, rgba(255,255,255,0) 75%);
+      pointer-events: none;
+    }
+    .mist-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.55) 0%, rgba(186, 230, 253, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .mist-flash.show { opacity: 1; }
+    .habitat-floor {
+      position: relative;
+      height: 118px;
+      background: linear-gradient(180deg, #6b8e4e 0%, #4d6b38 28%, #5e442c 55%, #3d2b1c 100%);
+      border-top: 3px solid #3b532b;
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    .specimen-stage-slot {
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .specimen-stage-slot:hover { transform: scale(1.06); }
+    .specimen-stage-slot.selected {
+      filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.85));
+      transform: scale(1.08);
+      z-index: 4;
+    }
+    .specimen-stage-slot img {
+      max-width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+      animation: liveFloat 3.6s ease-in-out infinite;
+    }
+    .specimen-stage-slot.dormant img {
+      filter: grayscale(0.65) opacity(0.75);
+      animation: none;
+    }
+    .slot-tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(43, 33, 24, 0.82);
+      color: #fef3c7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: -6px;
+      border: 1px solid #d97706;
+      white-space: nowrap;
+    }
+    @keyframes liveFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-4px) rotate(1.4deg); }
+    }
+
+    .inspector-pane {
+      background: linear-gradient(180deg, #f8f1e0 0%, #ede0c4 100%);
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .panel-box {
+      background: rgba(255, 252, 244, 0.85);
+      border: 1px solid #c5b089;
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: grid;
+      gap: 6px;
+    }
+    .bar-wrap { height: 7px; background: #dfd1b2; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+    .badge {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #e4d4b0;
+      color: var(--ink);
+    }
+    .badge-RARE { background: #fce7f3; color: #9d174d; border: 1px solid #f472b6; }
+    .badge-EPIC { background: #ede9fe; color: #5b21b6; border: 1px solid #a78bfa; }
+    .badge-MYTHIC { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .badge-DORMANT { background: #fee2e2; color: #991b1b; }
+
+    /* ================= VIEW 2: BIOME EXPEDITION (HORIZONTAL SPLIT) ================= */
+    .biome-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 0;
+    }
+    .biome-list {
+      background: #efe3c6;
+      border-right: 2px solid #bda57a;
+      padding: 10px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .biome-item {
+      border: 1.5px solid #bfa77e;
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: rgba(255, 252, 245, 0.8);
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+    }
+    .biome-item.active {
+      border-color: var(--accent);
+      background: #fff9ea;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.2);
+    }
+    .biome-vista {
+      position: relative;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .vista-art-preview {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      width: 240px;
+      height: 240px;
+      object-fit: contain;
+      opacity: 0.92;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.22));
+      animation: liveFloat 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* ================= VIEW 3: SHOP & STORY COUNTER (CONSERVATORY DESK) ================= */
+    .shop-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      min-height: 0;
+      background: linear-gradient(180deg, #f3e8ce 0%, #dfc99b 68%, #6d4c30 68%, #4d3420 100%);
+    }
+    .npc-counter-stage {
+      position: relative;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-right: 2px solid #8a653d;
+    }
+    .npc-standing {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 235px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(43,33,24,0.28));
+    }
+    .story-dialogue-card {
+      position: relative;
+      z-index: 3;
+      background: rgba(250, 244, 228, 0.96);
+      border: 2px solid #7c5b32;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .shop-orders-pane {
+      background: rgba(246, 238, 219, 0.92);
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    /* ================= VIEW 4: THE LIVING ATLAS (OPEN 2-PAGE BOOK) ================= */
+    .atlas-book {
+      flex: 1;
+      background: #4e3724;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      min-height: 0;
+    }
+    .atlas-page {
+      background: radial-gradient(circle at 50% 50%, #faf4e4 0%, #ece0c4 100%);
+      border: 1px solid #b89f72;
+      border-radius: 6px;
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      align-content: start;
+    }
+    .atlas-entry {
+      border: 1px solid #c7b28a;
+      border-radius: 7px;
+      padding: 8px;
+      background: rgba(255, 252, 245, 0.72);
+      display: grid;
+      gap: 4px;
+      text-align: center;
+    }
+    .atlas-entry img {
+      height: 82px;
+      width: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div class="landscape-device">
+    <div class="game-screen">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="brand">
+          <span>The Amber Terrarium</span>
+        </div>
+
+        <div class="hud-pills">
+          <span class="hud-pill" id="hud-day">Hari 1</span>
+          <span class="hud-pill" id="hud-coins">0 Koin</span>
+          <span class="hud-pill" id="hud-gems">0 Amber</span>
+          <span class="hud-pill" id="hud-align">Konservasi 10</span>
+          <span class="hud-pill" id="hud-pity">Mythic Pity 0/50</span>
+        </div>
+
+        <div class="dev-controls">
+          <button class="btn btn-dark" id="btn-tick-3m">+3m</button>
+          <button class="btn btn-dark" id="btn-tick-1h">+1j</button>
+          <button class="btn btn-dark" id="btn-reset">Reset</button>
+        </div>
+      </header>
+
+      <!-- Main Landscape Stage -->
+      <main class="stage-area" id="stage-area">
+        <div class="toast-banner" id="toast">Memuat konservatori...</div>
+        <div id="view-root" style="flex:1; display:flex; min-height:0;"></div>
+      </main>
+
+      <!-- Bottom Landscape Dock -->
+      <nav class="bottom-dock">
+        <button class="dock-btn active" data-tab="TERRARIUM">Terarium Kaca</button>
+        <button class="dock-btn" data-tab="EXPEDITION">Ekspedisi Bioma</button>
+        <button class="dock-btn" data-tab="SHOP">Konter Toko &amp; Cerita</button>
+        <button class="dock-btn" data-tab="ATLAS">The Living Atlas</button>
+        <a class="dock-link" href="/">Studio Mesh →</a>
+      </nav>
+    </div>
+  </div>
+
+  <script src="/preview/js/wingspan-rig-engine.js"></script>
+  <script src="/preview/js/terrarium-habitat-world.js"></script>
+  <script src="/preview/js/terrarium-sprite-animator.js"></script>
+  <script>
+    const BIOME_META = [
+      {
+        id: "SUNLIT_MEADOW",
+        name: "Padang Semanggi",
+        desc: "Padang bunga liar bermandikan sinar matahari pagi. Rumah bagi penyerbuk & kumbang daun.",
+        defaultTag: "POLLINATOR",
+        previewSpecies: "MDW_01",
+        gradient: "linear-gradient(180deg, #fcf6de 0%, #efe1b8 65%, #b8c27d 100%)",
+        textColor: "#2b2118"
+      },
+      {
+        id: "MOSSY_HOLLOW",
+        name: "Relung Lumut",
+        desc: "Hutan bambu lembab & kayu ek lapuk. Habitat pengurai berharga dan kumbang bertanduk.",
+        defaultTag: "DECOMPOSER",
+        previewSpecies: "MSH_03",
+        gradient: "linear-gradient(180deg, #dce6d8 0%, #c4d5be 65%, #7f9a79 100%)",
+        textColor: "#1f2e1f"
+      },
+      {
+        id: "ORCHID_MIST_RIDGE",
+        name: "Punggung Anggrek",
+        desc: "Lereng berkabut penuh anggrek liar tempat Belalang Anggrek berkamuflase.",
+        defaultTag: "PREDATOR",
+        previewSpecies: "ORC_01",
+        gradient: "linear-gradient(180deg, #f2ebf4 0%, #e1d2e5 65%, #a993b3 100%)",
+        textColor: "#2c1f33"
+      },
+      {
+        id: "LANTERN_MARSH",
+        name: "Rawa Lentera",
+        desc: "Rawa senja-malam yang tenang tempat Kunang-kunang Sinkron menari di atas teratai.",
+        defaultTag: "BIOLUMINESCENT",
+        previewSpecies: "MRS_01",
+        gradient: "linear-gradient(180deg, #162634 0%, #203946 65%, #0f2128 100%)",
+        textColor: "#faf4e4"
+      }
+    ];
+
+    const SLOT_POSITIONS = [
+      { left: "8%", bottom: "110px" },
+      { left: "38%", bottom: "125px" },
+      { left: "66%", bottom: "105px" },
+      { left: "22%", bottom: "42px" },
+      { left: "54%", bottom: "48px" },
+      { left: "78%", bottom: "40px" }
+    ];
+
+    let snap = null;
+    let activeTab = "TERRARIUM";
+    let selectedInsectId = null;
+    let selectedBiomeId = "SUNLIT_MEADOW";
+    let breedPickA = null;
+    let mistFlash = false;
+    let terrariumAnimator = null;
+
+    function setToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = isError ? "toast-banner err" : "toast-banner";
+    }
+
+    async function apiCall(method, url, body = null) {
+      let data = null;
+      let ok = false;
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        ok = res.ok;
+        data = await res.json();
+      } catch (netErr) {
+        const reason = netErr instanceof Error ? netErr.message : String(netErr);
+        setToast(`Koneksi ke server lokal terputus (${reason}). Jalankan npm run preview.`, true);
+        return;
+      }
+
+      if (!ok) {
+        setToast(data?.error?.message ?? "Permintaan ditolak oleh server.", true);
+        return;
+      }
+
+      try {
+        snap = data;
+        if (!selectedInsectId && snap.state.insects.length > 0) {
+          selectedInsectId = snap.state.insects[0].instanceId;
+        }
+        setToast(data.message ?? "Berhasil.");
+        render();
+      } catch (renderErr) {
+        const rMsg = renderErr instanceof Error ? renderErr.message : String(renderErr);
+        setToast(`Render UI error: ${rMsg}`, true);
+      }
+    }
+
+    function getSpecies(speciesId) {
+      return snap.species.find((s) => s.speciesId === speciesId);
+    }
+
+    function getVisualImg(speciesId, preferPoseKey = null) {
+      const spMan = snap.visuals?.spriteManifest?.speciesSprites?.[speciesId];
+      if (spMan?.imagoPoses) {
+        if (preferPoseKey && spMan.imagoPoses[preferPoseKey]) {
+          return `/${spMan.imagoPoses[preferPoseKey]}`;
+        }
+        const defPath = spMan.imagoPoses[spMan.defaultPose];
+        if (defPath) return `/${defPath}`;
+      }
+      const rig = snap.visuals?.specimens?.find((v) => v.id === speciesId);
+      return rig ? `/${rig.imagePath}` : "";
+    }
+
+    function getNpcImg(npcId) {
+      const npc = snap.visuals?.characters?.find((c) => c.id === npcId);
+      return npc ? `/${npc.imagePath}` : "";
+    }
+
+    function destroyTerrariumAnimator() {
+      if (terrariumAnimator) {
+        terrariumAnimator.destroy();
+        terrariumAnimator = null;
+      }
+    }
+
+    function renderTerrarium(root) {
+      const st = snap.state;
+      const cap = st.terrarium?.capacitySlots ?? 4;
+      const hasPinkDiet = (st.unlockedDiets ?? []).includes("ORCHID_PINK_MORPH");
+
+      if (!st.insects.some((i) => i.instanceId === selectedInsectId)) {
+        selectedInsectId = st.insects[0]?.instanceId ?? null;
+      }
+      const selected = st.insects.find((i) => i.instanceId === selectedInsectId) ?? null;
+
+      // Reuse existing enclosure & WebGL2 animator if already mounted so movement never resets
+      const existingLayout = root.querySelector(".terrarium-layout");
+      let wrap = existingLayout;
+      let glass = existingLayout?.querySelector(".glass-enclosure") ?? null;
+      let pane = existingLayout?.querySelector(".inspector-pane") ?? null;
+
+      if (!wrap || !glass || !pane || !terrariumAnimator) {
+        destroyTerrariumAnimator();
+        root.innerHTML = "";
+        wrap = document.createElement("div");
+        wrap.className = "terrarium-layout";
+
+        glass = document.createElement("div");
+        glass.className = "glass-enclosure";
+        glass.innerHTML = `
+          <canvas id="terrarium-bg-canvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none;"></canvas>
+          <div class="glass-sunbeams" style="z-index:2;"></div>
+          <div class="mist-flash ${mistFlash ? "show" : ""}" id="mist-fx" style="z-index:5;"></div>
+          <div id="terrarium-hud-chip" style="position:absolute; top:10px; left:12px; z-index:6; font-size:11px; background:rgba(255,250,240,0.88); padding:4px 9px; border-radius:999px; border:1px solid #b89e74;"></div>
+          <canvas id="terrarium-gl-canvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:3; cursor:pointer;"></canvas>
+          <canvas id="terrarium-fx-canvas" style="position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none;"></canvas>
+          <div id="slot-quick-strip" style="position:absolute; left:10px; right:10px; bottom:8px; z-index:6; display:flex; gap:5px; flex-wrap:wrap;"></div>
+        `;
+
+        pane = document.createElement("div");
+        pane.className = "inspector-pane";
+        wrap.appendChild(glass);
+        wrap.appendChild(pane);
+        root.appendChild(wrap);
+
+        terrariumAnimator = new window.TerrariumSpriteAnimator({
+          bgCanvas: glass.querySelector("#terrarium-bg-canvas"),
+          glCanvas: glass.querySelector("#terrarium-gl-canvas"),
+          fxCanvas: glass.querySelector("#terrarium-fx-canvas"),
+          speciesCatalog: snap.species,
+          visuals: snap.visuals,
+          selectedId: selectedInsectId,
+          onSelectCreature: (insId) => {
+            selectedInsectId = insId;
+            render();
+          }
+        });
+      }
+
+      const hudChip = glass.querySelector("#terrarium-hud-chip");
+      if (hudChip) {
+        hudChip.textContent = `Kandang Kaca (${st.insects.length}/${cap} Slot) · ${st.terrarium?.tempC ?? 25}°C / ${st.terrarium?.humidityPct ?? 72}% · Tap serangga untuk reaksi`;
+      }
+      const mistEl = glass.querySelector("#mist-fx");
+      if (mistEl) mistEl.classList.toggle("show", Boolean(mistFlash));
+
+      const strip = glass.querySelector("#slot-quick-strip");
+      if (strip) {
+        strip.innerHTML = st.insects.map((ins) => {
+          const sp = getSpecies(ins.speciesId);
+          const isSel = ins.instanceId === selectedInsectId;
+          const stageTag = ins.isDormant ? "DORMANT" : ins.lifecycleStage;
+          return `<button type="button" data-id="${ins.instanceId}" class="slot-tag" style="cursor:pointer; margin-top:0; border-color:${isSel ? "#fbbf24" : "#8a653d"}; background:${isSel ? "#92400e" : "rgba(43,33,24,0.84)"};">${sp?.commonName ?? ins.speciesId} · ${stageTag}</button>`;
+        }).join("");
+        strip.querySelectorAll("button").forEach((btn) => {
+          btn.onclick = () => {
+            selectedInsectId = btn.dataset.id;
+            terrariumAnimator?.triggerTapReaction(selectedInsectId);
+            render();
+          };
+        });
+      }
+
+      terrariumAnimator.syncInsects(st.insects, selectedInsectId);
+      pane.innerHTML = "";
+
+      if (breedPickA) {
+        const banner = document.createElement("div");
+        banner.className = "panel-box";
+        banner.style.background = "#fef3c7";
+        banner.innerHTML = `
+          <div style="font-size:11.5px; font-weight:600;">Mode Kawin Aktif: pilih spesimen Imago ke-2 (spesies sama) di kandang kaca!</div>
+          <button class="btn btn-xs" id="cancel-breed">Batalkan Kawin</button>
+        `;
+        banner.querySelector("#cancel-breed").onclick = () => { breedPickA = null; render(); };
+        pane.appendChild(banner);
+      }
+
+      if (!selected) {
+        const empty = document.createElement("div");
+        empty.className = "panel-box";
+        empty.innerHTML = `<strong>Terarium Kosong</strong><div style="font-size:12px; color:var(--muted);">Pindah ke tab <b>Ekspedisi Bioma</b> untuk menangkap serangga baru.</div>`;
+        pane.appendChild(empty);
+      } else {
+        const sp = getSpecies(selected.speciesId);
+        const isAdult = selected.lifecycleStage === "IMAGO";
+        const stageDur =
+          selected.lifecycleStage === "EGG" ? sp.growthSeconds.egg :
+          selected.lifecycleStage === "JUVENILE" ? sp.growthSeconds.juvenile :
+          sp.growthSeconds.pupa;
+        const pct = isAdult ? 100 : Math.min(100, Math.round((selected.stageProgressSec / Math.max(1, stageDur)) * 100));
+
+        const info = document.createElement("div");
+        info.className = "panel-box";
+        info.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+            <div>
+              <strong style="font-size:14px;">${sp.commonName}</strong>
+              <div style="font-size:11px; color:var(--muted); font-style:italic;">${sp.scientificName}</div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <span class="badge badge-${selected.rarity}">${selected.rarity}</span>
+              <span class="badge ${selected.isDormant ? "badge-DORMANT" : ""}">${selected.isDormant ? "DORMANT" : selected.lifecycleStage}</span>
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--muted);">${selected.morphId} · ${selected.lineageLabel} · Sisa Kawin: <b>${selected.breedCountRemaining}</b></div>
+          <div style="display:grid; gap:6px; font-size:11px; margin-top:4px;">
+            <div>
+              <div style="display:flex; justify-content:space-between;"><span>Metamorfosis (${sp.metamorphosisType})</span><span>${pct}%</span></div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%; background:#d97706;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between;"><span>Embun</span><span>${Math.round(selected.hydration)}%</span></div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, selected.hydration)}%; background:#0284c7;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between;"><span>Kenyang</span><span>${Math.round(selected.satiety)}%</span></div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, selected.satiety)}%; background:#65a30d;"></div></div>
+            </div>
+          </div>
+        `;
+        pane.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "panel-box";
+        actions.innerHTML = `
+          <div style="font-size:11px; font-weight:700; color:var(--muted);">PERAWATAN &amp; AKSI</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn btn-xs" id="act-mist">Semprot Embun</button>
+            <button class="btn btn-xs" id="act-feed">Beri Pakan</button>
+            ${!isAdult && selected.lifecycleStage === "JUVENILE" && hasPinkDiet ? `<button class="btn btn-xs" id="act-diet">Nektar Anggrek (-35K)</button>` : ""}
+            ${!isAdult ? `<button class="btn btn-xs btn-primary" id="act-ad">Warmth Lamp -50% (${6 - (st.adsWatchedToday ?? 0)}/6)</button>` : ""}
+            ${isAdult && selected.breedCountRemaining > 0 ? `<button class="btn btn-xs btn-primary" id="act-breed">${breedPickA === selected.instanceId ? "Induk #1 Siap" : breedPickA ? "Kawinkan dgn #1" : "Pilih Kawin"}</button>` : ""}
+            ${isAdult ? `<button class="btn btn-xs btn-green" id="act-release">Lepas Liar (+Vitality)</button>` : ""}
+          </div>
+        `;
+        pane.appendChild(actions);
+
+        actions.querySelector("#act-mist").onclick = () => {
+          mistFlash = true;
+          setTimeout(() => { mistFlash = false; const fx = document.getElementById("mist-fx"); if (fx) fx.classList.remove("show"); }, 450);
+          apiCall("POST", "/api/v1/terrarium/care", { instanceId: selected.instanceId, action: "MIST" });
+        };
+        actions.querySelector("#act-feed").onclick = () =>
+          apiCall("POST", "/api/v1/terrarium/care", { instanceId: selected.instanceId, action: "FEED" });
+        const dietBtn = actions.querySelector("#act-diet");
+        if (dietBtn) dietBtn.onclick = () =>
+          apiCall("POST", "/api/v1/terrarium/care", { instanceId: selected.instanceId, action: "FEED", dietMorphTag: "ORCHID_PINK_MORPH" });
+        const adBtn = actions.querySelector("#act-ad");
+        if (adBtn) adBtn.onclick = () =>
+          apiCall("POST", "/api/v1/terrarium/ad-boost", { instanceId: selected.instanceId });
+        const relBtn = actions.querySelector("#act-release");
+        if (relBtn) relBtn.onclick = () =>
+          apiCall("POST", "/api/v1/terrarium/release", { instanceId: selected.instanceId });
+        const brBtn = actions.querySelector("#act-breed");
+        if (brBtn) {
+          brBtn.onclick = () => {
+            if (!breedPickA) {
+              breedPickA = selected.instanceId;
+              setToast("Pilih serangga Imago ke-2 (spesies sama) di kandang kaca.");
+              render();
+            } else if (breedPickA === selected.instanceId) {
+              breedPickA = null;
+              render();
+            } else {
+              const pA = breedPickA;
+              breedPickA = null;
+              apiCall("POST", "/api/v1/terrarium/breed", { parentAId: pA, parentBId: selected.instanceId });
+            }
+          };
+        }
+      }
+
+      wrap.appendChild(glass);
+      wrap.appendChild(pane);
+      root.appendChild(wrap);
+    }
+
+    function renderExpedition(root) {
+      const vitMap = snap.state.biomeVitality;
+      const layout = document.createElement("div");
+      layout.className = "biome-layout";
+
+      const list = document.createElement("div");
+      list.className = "biome-list";
+
+      for (const b of BIOME_META) {
+        const vit = vitMap[b.id] ?? 50;
+        const item = document.createElement("div");
+        item.className = `biome-item ${b.id === selectedBiomeId ? "active" : ""}`;
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:12.5px;">${b.name}</strong>
+            <span class="badge">${vit}%</span>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${vit}%; background:${vit >= 70 ? "#4d7c0f" : vit >= 30 ? "#d97706" : "#b91c1c"};"></div></div>
+        `;
+        item.onclick = () => { selectedBiomeId = b.id; render(); };
+        list.appendChild(item);
+      }
+
+      const activeB = BIOME_META.find((b) => b.id === selectedBiomeId) ?? BIOME_META[0];
+      const vit = vitMap[activeB.id] ?? 50;
+      const tier = vit >= 70 ? "FLOURISHING (Peluang Rare/Mythic Tinggi)" : vit >= 30 ? "RECOVERING (Normal)" : "DEPLETED (Over-foraging)";
+
+      const vista = document.createElement("div");
+      vista.className = "biome-vista";
+      vista.style.background = activeB.gradient;
+      vista.style.color = activeB.textColor;
+      vista.innerHTML = `
+        <img class="vista-art-preview" src="${getVisualImg(activeB.previewSpecies)}" alt="${activeB.name}" />
+        <div style="max-width:340px; display:grid; gap:8px;">
+          <span class="badge" style="width:fit-content;">BIOMA EKSPEDISI · ${vit}% VITALITY</span>
+          <h2 style="margin:0; font-family:Georgia,serif; font-size:22px;">${activeB.name}</h2>
+          <p style="margin:0; font-size:12.5px; line-height:1.45; opacity:0.9;">${activeB.desc}</p>
+          <div style="font-size:11.5px; font-weight:600;">Status Ekosistem: ${tier}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; z-index:2;">
+          <button class="btn btn-primary" id="btn-catch" style="padding:10px 18px; font-size:13px;">Pasang Umpan &amp; Tangkap (-40 Koin)</button>
+        </div>
+      `;
+      vista.querySelector("#btn-catch").onclick = () =>
+        apiCall("POST", "/api/v1/expedition", { biomeId: activeB.id, preferredTag: activeB.defaultTag });
+
+      layout.appendChild(list);
+      layout.appendChild(vista);
+      root.appendChild(layout);
+    }
+
+    function renderShop(root) {
+      const adults = snap.state.insects.filter((i) => i.lifecycleStage === "IMAGO");
+      const ch = snap.activeStoryChapter;
+
+      const layout = document.createElement("div");
+      layout.className = "shop-layout";
+
+      // Left: Conservatory Counter + Bold-Ink Chibi NPC
+      const counter = document.createElement("div");
+      counter.className = "npc-counter-stage";
+      if (ch) {
+        const opts = adults.map((a) => `<option value="${a.instanceId}">${getSpecies(a.speciesId).commonName} [${a.rarity}]</option>`).join("");
+        counter.innerHTML = `
+          <img class="npc-standing" src="${getNpcImg(ch.npcId)}" alt="${ch.npcName}" />
+          <div class="story-dialogue-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;">${ch.npcName} — ${ch.headline}</strong>
+              <span class="badge" style="background:#b45309; color:#fff;">Cerita Hari ${ch.dayRequired}</span>
+            </div>
+            <div style="font-size:12px; line-height:1.4;">"${ch.dialogueIntro}"</div>
+            <div style="font-size:11px; color:var(--muted);">Syarat: Tag <b>${ch.order.requiredTags.join(", ") || "Bebas"}</b> · Min <b>${ch.order.minRarity}</b> (+${ch.rewardBonusCoins} Bonus)</div>
+            <div style="display:flex; gap:6px;">
+              <select id="story-sel" style="flex:1; padding:5px; border-radius:6px; border:1px solid #9a6b32; font-size:11.5px;">
+                ${opts || '<option value="">Belum ada serangga dewasa</option>'}
+              </select>
+              <button class="btn btn-primary btn-xs" id="btn-story-sell" ${adults.length === 0 ? "disabled" : ""}>Serahkan</button>
+            </div>
+          </div>
+        `;
+        const btn = counter.querySelector("#btn-story-sell");
+        if (btn && adults.length > 0) {
+          btn.onclick = () => apiCall("POST", "/api/v1/shop/fulfill", { orderId: ch.order.orderId, instanceId: counter.querySelector("#story-sel").value });
+        }
+      } else {
+        counter.innerHTML = `
+          <img class="npc-standing" src="${getNpcImg("NPC_mira")}" alt="Dr. Mira" />
+          <div class="story-dialogue-card">
+            <strong>Babak I Selesai!</strong>
+            <div style="font-size:12px;">Seluruh misi warga Hari 1–3 sudah selesai. Teruskan membiakkan spesies langka untuk memulihkan Lembah Kabut!</div>
+          </div>
+        `;
+      }
+
+      // Right: Darmawan Dilemma + Regular Orders
+      const ordersPane = document.createElement("div");
+      ordersPane.className = "shop-orders-pane";
+
+      if (snap.darmawanDilemma) {
+        const d = snap.darmawanDilemma;
+        const rareAdults = adults.filter((a) => ["RARE", "EPIC", "MYTHIC"].includes(a.rarity));
+        const dBox = document.createElement("div");
+        dBox.className = "panel-box";
+        dBox.style.borderColor = "#991b1b";
+        dBox.innerHTML = `
+          <span class="badge badge-DORMANT" style="width:fit-content;">DILEMA MORAL · ${d.speakerName}</span>
+          <div style="font-size:11.5px; line-height:1.35;">"${d.prompt}"</div>
+          ${rareAdults.length > 0
+            ? `<button class="btn btn-danger btn-xs" id="btn-dw-acc">Jual ${getSpecies(rareAdults[0].speciesId).commonName} (4x Koin + 5 Amber)</button>`
+            : `<div style="font-size:11px; color:var(--muted);">Butuh spesimen dewasa Rare+ untuk dijual.</div>`}
+          <button class="btn btn-green btn-xs" id="btn-dw-rej">${d.rejectLabel}</button>
+        `;
+        const acc = dBox.querySelector("#btn-dw-acc");
+        if (acc && rareAdults.length > 0) {
+          acc.onclick = () => apiCall("POST", "/api/v1/shop/fulfill", { orderId: d.eventId, instanceId: rareAdults[0].instanceId });
+        }
+        dBox.querySelector("#btn-dw-rej").onclick = () => apiCall("POST", "/api/v1/story/reject-darmawan");
+        ordersPane.appendChild(dBox);
+      }
+
+      const h = document.createElement("div");
+      h.style.fontSize = "12px";
+      h.style.fontWeight = "700";
+      h.textContent = "Antrean Pelanggan Reguler";
+      ordersPane.appendChild(h);
+
+      for (const ord of snap.regularOrders) {
+        const matching = adults.filter((a) => ord.requiredTags.every((t) => getSpecies(a.speciesId).ecologyTags.includes(t)));
+        const box = document.createElement("div");
+        box.className = "panel-box";
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:12px;">${ord.customerName}</strong>
+            <span class="badge">${matching.length} Cocok</span>
+          </div>
+          <div style="font-size:11px; color:var(--muted);">Cari Tag: <b>${ord.requiredTags.join(", ")}</b> · Min <b>${ord.minRarity}</b></div>
+          ${matching.length > 0
+            ? `<div style="display:flex; gap:6px;">
+                <select class="reg-sel" style="flex:1; padding:4px; border-radius:6px; border:1px solid #9d7f54; font-size:11px;">
+                  ${matching.map((m) => `<option value="${m.instanceId}">${getSpecies(m.speciesId).commonName} [${m.rarity}]</option>`).join("")}
+                </select>
+                <button class="btn btn-primary btn-xs reg-sell">Jual</button>
+              </div>`
+            : `<div style="font-size:11px; color:var(--muted);">Belum ada spesimen dewasa yang cocok.</div>`}
+        `;
+        const sBtn = box.querySelector(".reg-sell");
+        if (sBtn) sBtn.onclick = () => apiCall("POST", "/api/v1/shop/fulfill", { orderId: ord.orderId, instanceId: box.querySelector(".reg-sel").value });
+        ordersPane.appendChild(box);
+      }
+
+      layout.appendChild(counter);
+      layout.appendChild(ordersPane);
+      root.appendChild(layout);
+    }
+
+    function renderAtlas(root) {
+      const disc = snap.state.discoveredRarityBySpecies ?? {};
+      const book = document.createElement("div");
+      book.className = "atlas-book";
+
+      const leftPage = document.createElement("div");
+      leftPage.className = "atlas-page";
+      const rightPage = document.createElement("div");
+      rightPage.className = "atlas-page";
+
+      snap.species.forEach((sp, idx) => {
+        const best = disc[sp.speciesId];
+        const found = best !== undefined;
+        const card = document.createElement("div");
+        card.className = "atlas-entry";
+        card.innerHTML = `
+          <img src="${getVisualImg(sp.speciesId)}" style="${found ? "" : "filter:brightness(0.15) opacity(0.3);"}" alt="${sp.commonName}" />
+          <div style="font-size:11.5px; font-weight:700;">${sp.commonName}</div>
+          <div style="font-size:10px; font-style:italic; color:var(--muted);">${sp.scientificName}</div>
+          <div style="display:flex; justify-content:center; gap:4px; flex-wrap:wrap;">
+            <span class="badge">${sp.metamorphosisType === "HOLOMETABOLA" ? "Pupa" : "Nimfa"}</span>
+            <span class="badge ${found ? `badge-${best}` : ""}">${found ? best : "Terkunci"}</span>
+          </div>
+        `;
+        if (idx < 3) leftPage.appendChild(card);
+        else rightPage.appendChild(card);
+      });
+
+      book.appendChild(leftPage);
+      book.appendChild(rightPage);
+      root.appendChild(book);
+    }
+
+    function render() {
+      if (!snap) return;
+      const st = snap.state;
+      document.getElementById("hud-day").textContent = `Hari ${st.storyProgress?.currentDay ?? 1}`;
+      document.getElementById("hud-coins").textContent = `${st.coins.toLocaleString("id-ID")} Koin`;
+      document.getElementById("hud-gems").textContent = `${st.amberGems} Amber`;
+      document.getElementById("hud-align").textContent = `Konservasi ${st.conservationAlignment}`;
+      document.getElementById("hud-pity").textContent = `Mythic Pity ${st.pityCounters.mythicFailures}/50`;
+
+      document.querySelectorAll(".dock-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === activeTab);
+      });
+
+      const root = document.getElementById("view-root");
+      if (activeTab === "TERRARIUM") {
+        renderTerrarium(root);
+      } else {
+        destroyTerrariumAnimator();
+        root.innerHTML = "";
+        if (activeTab === "EXPEDITION") renderExpedition(root);
+        else if (activeTab === "SHOP") renderShop(root);
+        else renderAtlas(root);
+      }
+    }
+
+    document.querySelectorAll(".dock-btn").forEach((btn) => {
+      btn.onclick = () => { activeTab = btn.dataset.tab; render(); };
+    });
+
+    document.getElementById("btn-tick-3m").onclick = () => apiCall("POST", "/api/v1/terrarium/tick", { elapsedSec: 180 });
+    document.getElementById("btn-tick-1h").onclick = () => apiCall("POST", "/api/v1/terrarium/tick", { elapsedSec: 3600 });
+    document.getElementById("btn-reset").onclick = () => apiCall("POST", "/api/v1/reset", {});
+
+    apiCall("GET", "/api/v1/state");
+  </script>
+</body>
+</html>

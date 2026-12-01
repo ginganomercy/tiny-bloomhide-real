@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AmberTerrariumRegistry schemaVersion="1">
+  <!-- Named Balance Constants (Dapat di-override oleh Remote Config) -->
+  <BalanceConstants>
+    <Constant name="MAX_OFFLINE_GROWTH_SEC" value="28800" unit="seconds" />
+    <Constant name="CARE_SPEED_MULTIPLIER" value="1.35" unit="multiplier" />
+    <Constant name="ENV_PENALTY_FACTOR" value="0.60" unit="multiplier" />
+    <Constant name="VITALITY_MIN" value="0" unit="points" />
+    <Constant name="VITALITY_MAX" value="100" unit="points" />
+    <Constant name="VITALITY_CAPTURE_COST" value="2" unit="points" />
+    <Constant name="VITALITY_THRESHOLD_RESTORED" value="80" unit="points" />
+    <Constant name="PURITY_HIGH_THRESHOLD" value="75" unit="score" />
+    <Constant name="TROPHY_SIZE_THRESHOLD" value="1.20" unit="factor" />
+    <Constant name="DIET_MORPH_MIN_STACKS" value="3" unit="stacks" />
+    <Constant name="PITY_THRESHOLD_RARE" value="8" unit="attempts" />
+    <Constant name="PITY_THRESHOLD_EPIC" value="18" unit="attempts" />
+    <Constant name="PITY_THRESHOLD_MYTHIC" value="40" unit="attempts" />
+    <Constant name="PITY_HARD_CAP_MYTHIC" value="50" unit="attempts" />
+    <Constant name="AD_SKIP_DAILY_CAP" value="6" unit="count" />
+    <Constant name="REGULER_CUSTOMER_INTERVAL_SEC" value="45" unit="seconds" />
+  </BalanceConstants>
+
+  <!-- Vertical Slice Species Definitions (6 Spesies Lengkap + Pivot Anatomi SVG) -->
+  <SpeciesList>
+    <Species id="MDW_01" biomeId="SUNLIT_MEADOW" metamorphosis="HOLOMETABOLA" basePriceCoins="180" indicator="false">
+      <CommonName>Kupu-kupu Ekor Layang</CommonName>
+      <ScientificName>Papilio polytes</ScientificName>
+      <SvgAsset path="assets/svg/insects/MDW_01_papilio_polytes.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="24" tempMaxC="29" humidityMinPct="55" humidityMaxPct="75" />
+      <GrowthSeconds egg="120" juvenile="240" pupa="180" />
+      <PreferredDiets>
+        <Diet>LANTANA_NECTAR</Diet>
+        <Diet>CITRUS_LEAF</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>POLLINATOR</Tag>
+        <Tag>DIURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="wing-near" x="158" y="112" anim="wing-near" note="Pangkal sayap dekat pada toraks" />
+        <Pivot id="wing-far" x="166" y="112" anim="wing-far" note="Pangkal sayap jauh pada toraks" />
+        <Pivot id="ant-left" x="148" y="95" anim="ant-left" note="Soket antena kiri pada kepala" />
+        <Pivot id="ant-right" x="152" y="93" anim="ant-right" note="Soket antena kanan pada kepala" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Charcoal Velvet" primary="#3F3228" accent="#F5E6C8" spot="#D97706" />
+        <Morph rarity="UNCOMMON" label="Trophy Ivory Band" primary="#2E231C" accent="#FFF8EB" spot="#EA580C" />
+        <Morph rarity="RARE" label="Crimson-Banded Morph" primary="#291E19" accent="#FDE8D7" spot="#E11D48" />
+        <Morph rarity="EPIC" label="Leucistic Pearl" primary="#EAE2D6" accent="#FFFDF9" spot="#B45309" />
+        <Morph rarity="MYTHIC" label="Bilateral Gynandromorph" primary="#1C3B34" accent="#FEF3C7" spot="#F43F5E" secondaryPrimary="#4A1D2F" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MDW_02" biomeId="SUNLIT_MEADOW" metamorphosis="HOLOMETABOLA" basePriceCoins="210" indicator="false">
+      <CommonName>Kumbang Kura-kura Emas</CommonName>
+      <ScientificName>Charidotella sexpunctata</ScientificName>
+      <SvgAsset path="assets/svg/insects/MDW_02_charidotella_sexpunctata.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="22" tempMaxC="28" humidityMinPct="60" humidityMaxPct="75" />
+      <GrowthSeconds egg="90" juvenile="210" pupa="150" />
+      <PreferredDiets>
+        <Diet>MORNING_GLORY_LEAF</Diet>
+        <Diet>DEW_MOSS</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>FOLIAGE</Tag>
+        <Tag>DIURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="beetle-body" x="228" y="132" anim="beetle-crawl" note="Pusat tumpu kaki di urat daun" />
+        <Pivot id="ant-left" x="187" y="122" anim="ant-left" note="Antena kiri" />
+        <Pivot id="ant-right" x="186" y="129" anim="ant-right" note="Antena kanan" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Amber Gold" primary="#D97706" accent="#FDE68A" spot="#78350F" />
+        <Morph rarity="UNCOMMON" label="Burnished Bronze" primary="#B45309" accent="#FCD34D" spot="#451A03" />
+        <Morph rarity="RARE" label="Copper-Rose Metallic" primary="#BE4B6A" accent="#FBCFE8" spot="#4C0519" />
+        <Morph rarity="EPIC" label="Melanistic Onyx" primary="#262322" accent="#FDE047" spot="#000000" />
+        <Morph rarity="MYTHIC" label="Liquid Prism Gold" primary="#F59E0B" accent="#FEF9C3" spot="#92400E" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MSH_01" biomeId="MOSSY_HOLLOW" metamorphosis="HEMIMETABOLA" basePriceCoins="240" indicator="false">
+      <CommonName>Isopod Bebek Karet</CommonName>
+      <ScientificName>Cubaris sp.</ScientificName>
+      <SvgAsset path="assets/svg/insects/MSH_01_cubaris_rubber_ducky.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="20" tempMaxC="25" humidityMinPct="75" humidityMaxPct="90" />
+      <GrowthSeconds egg="100" juvenile="260" pupa="0" />
+      <PreferredDiets>
+        <Diet>DECAYING_OAK</Diet>
+        <Diet>CUTTLEBONE_CALCIUM</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>DECOMPOSER</Tag>
+        <Tag>SHADE</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="isopod-body" x="172" y="138" anim="beetle-crawl" note="Pusat tubuh pada lumut kayu" />
+        <Pivot id="ant-left" x="122" y="138" anim="ant-left" note="Antena kiri" />
+        <Pivot id="ant-right" x="124" y="143" anim="ant-right" note="Antena kanan" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Classic Rubber Ducky" primary="#574B44" accent="#FACC15" spot="#2B2118" />
+        <Morph rarity="UNCOMMON" label="Plump Amber Snout" primary="#4B3E37" accent="#FDE047" spot="#78350F" />
+        <Morph rarity="RARE" label="Blonde Ducky Morph" primary="#D6C7B2" accent="#FEF08A" spot="#92400E" />
+        <Morph rarity="EPIC" label="Panda Piebald" primary="#F5F5F4" accent="#FBBF24" spot="#1C1917" />
+        <Morph rarity="MYTHIC" label="Golden Mandarin" primary="#C2410C" accent="#FDE047" spot="#431407" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MSH_03" biomeId="MOSSY_HOLLOW" metamorphosis="HOLOMETABOLA" basePriceCoins="310" indicator="false">
+      <CommonName>Kumbang Tanduk Kabuto</CommonName>
+      <ScientificName>Trypoxylus dichotomus</ScientificName>
+      <SvgAsset path="assets/svg/insects/MSH_03_trypoxylus_dichotomus.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="21" tempMaxC="26" humidityMinPct="70" humidityMaxPct="85" />
+      <GrowthSeconds egg="150" juvenile="360" pupa="240" />
+      <PreferredDiets>
+        <Diet>FERMENTED_OAK_SAP</Diet>
+        <Diet>BEETLE_JELLY</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>DECOMPOSER</Tag>
+        <Tag>NOCTURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="beetle-body" x="176" y="138" anim="beetle-crawl" note="Pusat tubuh pada dahan" />
+        <Pivot id="head-horn" x="132" y="128" anim="head-nod" note="Pangkal kepala dan tanduk Y" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Chestnut Carapace" primary="#5C3A21" accent="#8C5A3C" spot="#2B1A0E" />
+        <Morph rarity="UNCOMMON" label="Giant Horn Major" primary="#4A2C18" accent="#9A6B4C" spot="#1F1209" />
+        <Morph rarity="RARE" label="Red-Mahogany Carapace" primary="#7F1D1D" accent="#B91C1C" spot="#450A0A" />
+        <Morph rarity="EPIC" label="Melanistic Pitch" primary="#1C1917" accent="#44403C" spot="#09090B" />
+        <Morph rarity="MYTHIC" label="Obsidian Emperor" primary="#27272A" accent="#A855F7" spot="#09090B" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="ORC_01" biomeId="ORCHID_MIST_RIDGE" metamorphosis="HEMIMETABOLA" basePriceCoins="420" indicator="true" gameMascot="true">
+      <CommonName>Belalang Anggrek</CommonName>
+      <ScientificName>Hymenopus coronatus</ScientificName>
+      <SvgAsset path="assets/svg/insects/ORC_01_hymenopus_coronatus.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="23" tempMaxC="28" humidityMinPct="70" humidityMaxPct="85" />
+      <GrowthSeconds egg="140" juvenile="320" pupa="0" />
+      <PreferredDiets>
+        <Diet>ORCHID_POLLEN</Diet>
+        <Diet>NECTAR_FLY</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>PREDATOR</Tag>
+        <Tag>CAMOUFLAGE</Tag>
+        <Tag>INDICATOR</Tag>
+        <Tag>GAME_MASCOT</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="mantis-body" x="170" y="150" anim="orchid-sway" note="Titik tumpu kaki belakang pada ranting" />
+        <Pivot id="forelegs-raptorial" x="152" y="85" anim="foreleg-strike" note="Bahu protoraks tangan depan" />
+        <Pivot id="ant-left" x="144" y="59" anim="ant-left" note="Soket antena kiri" />
+        <Pivot id="ant-right" x="151" y="57" anim="ant-right" note="Soket antena kanan" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Cream Blossom" primary="#FAF5EE" accent="#F5C6BA" spot="#B45309" />
+        <Morph rarity="UNCOMMON" label="Sculpted Petal" primary="#FFF7F3" accent="#F472B6" spot="#9D174D" />
+        <Morph rarity="RARE" label="Sakura Blossom Morph" primary="#FBCFE8" accent="#EC4899" spot="#831843" />
+        <Morph rarity="EPIC" label="Alabaster Leucistic" primary="#FFFFFF" accent="#CBD5E1" spot="#64748B" />
+        <Morph rarity="MYTHIC" label="Imperial Orchid" primary="#FDF2F8" accent="#DB2777" spot="#F59E0B" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MRS_01" biomeId="LANTERN_MARSH" metamorphosis="HOLOMETABOLA" basePriceCoins="360" indicator="true">
+      <CommonName>Kunang-kunang Sinkron</CommonName>
+      <ScientificName>Pteroptyx malaccae</ScientificName>
+      <SvgAsset path="assets/svg/insects/MRS_01_pteroptyx_malaccae.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="23" tempMaxC="28" humidityMinPct="80" humidityMaxPct="95" />
+      <GrowthSeconds egg="130" juvenile="300" pupa="200" />
+      <PreferredDiets>
+        <Diet>NIGHT_LOTUS_NECTAR</Diet>
+        <Diet>MARSH_SNAIL_DROP</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>BIOLUMINESCENT</Tag>
+        <Tag>NOCTURNAL</Tag>
+        <Tag>INDICATOR</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="firefly-body" x="180" y="95" anim="firefly-orbit" note="Pusat orbit terbang" />
+        <Pivot id="wing-hind" x="166" y="84" anim="wing-far" note="Pangkal sayap belakang membran" />
+        <Pivot id="photophore-glow" x="196" y="105" anim="glow-pulse" note="Organ cahaya abdomen" />
+        <Pivot id="ant-left" x="147" y="79" anim="ant-left" note="Antena kiri" />
+        <Pivot id="ant-right" x="150" y="75" anim="ant-right" note="Antena kanan" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Warm Lantern" primary="#5C4033" accent="#D97706" spot="#FDE047" />
+        <Morph rarity="UNCOMMON" label="Chestnut Beacon" primary="#4A2C2A" accent="#EA580C" spot="#FACC15" />
+        <Morph rarity="RARE" label="Teal-Lantern Glow" primary="#334155" accent="#2DD4BF" spot="#5EEAD4" />
+        <Morph rarity="EPIC" label="Melanistic Eclipse" primary="#1C1917" accent="#F59E0B" spot="#FEF08A" />
+        <Morph rarity="MYTHIC" label="Golden Choir" primary="#3F2E21" accent="#FBBF24" spot="#FDE047" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MDW_03" biomeId="SUNLIT_MEADOW" metamorphosis="HOLOMETABOLA" basePriceCoins="250" indicator="false">
+      <CommonName>Lebah Kayu Biru</CommonName>
+      <ScientificName>Xylocopa caerulea</ScientificName>
+      <SvgAsset path="assets/svg/insects/MDW_03_xylocopa_caerulea.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="24" tempMaxC="30" humidityMinPct="50" humidityMaxPct="75" />
+      <GrowthSeconds egg="110" juvenile="220" pupa="170" />
+      <PreferredDiets>
+        <Diet>LANTANA_NECTAR</Diet>
+        <Diet>WILDFLOWER_POLLEN</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>POLLINATOR</Tag>
+        <Tag>DIURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="bee-body" x="170" y="112" anim="body-breath" note="Toraks utama berbulu biru metalik" />
+        <Pivot id="wing-near" x="166" y="96" anim="wing-near" note="Pangkal sayap depan cepat" />
+        <Pivot id="wing-far" x="162" y="96" anim="wing-far" note="Pangkal sayap belakang" />
+        <Pivot id="ant-left" x="138" y="106" anim="ant-left" note="Antena pendeteksi nektar" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Azure Velvet" primary="#0284C7" accent="#BAE6FD" spot="#1E293B" />
+        <Morph rarity="UNCOMMON" label="Cobalt Thorax" primary="#0369A1" accent="#7DD3FC" spot="#0F172A" />
+        <Morph rarity="RARE" label="Cerulean Pollinator" primary="#0EA5E9" accent="#E0F2FE" spot="#334155" />
+        <Morph rarity="EPIC" label="Glacier Opalescent" primary="#38BDF8" accent="#F0F9FF" spot="#475569" />
+        <Morph rarity="MYTHIC" label="Sapphire Empress" primary="#1D4ED8" accent="#FEF08A" spot="#0F172A" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MSH_02" biomeId="MOSSY_HOLLOW" metamorphosis="HOLOMETABOLA" basePriceCoins="340" indicator="false">
+      <CommonName>Kumbang Rusa Rahang</CommonName>
+      <ScientificName>Dorcus titanus</ScientificName>
+      <SvgAsset path="assets/svg/insects/MSH_02_dorcus_titanus.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="19" tempMaxC="25" humidityMinPct="70" humidityMaxPct="88" />
+      <GrowthSeconds egg="160" juvenile="380" pupa="250" />
+      <PreferredDiets>
+        <Diet>DECAYING_OAK</Diet>
+        <Diet>BEETLE_JELLY</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>DECOMPOSER</Tag>
+        <Tag>SHADE</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="beetle-body" x="175" y="130" anim="beetle-crawl" note="Pusat tubuh pada kulit kayu" />
+        <Pivot id="head-mandible" x="132" y="120" anim="head-nod" note="Pangkal rahang penjepit bergerigi" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Ebony Pincer" primary="#292524" accent="#57534E" spot="#0C0A09" />
+        <Morph rarity="UNCOMMON" label="Broad-Jaw Titan" primary="#1C1917" accent="#78716C" spot="#09090B" />
+        <Morph rarity="RARE" label="Bronze-Serrated" primary="#44403C" accent="#B45309" spot="#1C1917" />
+        <Morph rarity="EPIC" label="Smoked Obsidian" primary="#09090B" accent="#D6D3D1" spot="#27272A" />
+        <Morph rarity="MYTHIC" label="Imperial Amber Crest" primary="#27272A" accent="#F59E0B" spot="#FEF3C7" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="ORC_02" biomeId="ORCHID_MIST_RIDGE" metamorphosis="HOLOMETABOLA" basePriceCoins="390" indicator="false">
+      <CommonName>Kupu Sayap Daun</CommonName>
+      <ScientificName>Kallima inachus</ScientificName>
+      <SvgAsset path="assets/svg/insects/ORC_02_kallima_inachus.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="22" tempMaxC="27" humidityMinPct="68" humidityMaxPct="86" />
+      <GrowthSeconds egg="130" juvenile="260" pupa="190" />
+      <PreferredDiets>
+        <Diet>ORCHID_POLLEN</Diet>
+        <Diet>FERMENTED_FRUIT_SAP</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>CAMOUFLAGE</Tag>
+        <Tag>POLLINATOR</Tag>
+        <Tag>DIURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="leaf-body" x="168" y="124" anim="body-breath" note="Pusat badan di balik kamufase daun" />
+        <Pivot id="wing-near" x="164" y="114" anim="wing-near" note="Sayap daun kering &amp; pita safir" />
+        <Pivot id="wing-far" x="160" y="112" anim="wing-far" note="Sayap belakang simetris" />
+        <Pivot id="ant-left" x="148" y="104" anim="ant-left" note="Antena pemindai aroma buah" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Autumn Leaf" primary="#92400E" accent="#2563EB" spot="#F59E0B" />
+        <Morph rarity="UNCOMMON" label="Azure Banded Leaf" primary="#78350F" accent="#3B82F6" spot="#FBBF24" />
+        <Morph rarity="RARE" label="Cobalt Mist Wing" primary="#1E3A8A" accent="#F97316" spot="#FEF3C7" />
+        <Morph rarity="EPIC" label="Silver Lichen Camouflage" primary="#64748B" accent="#60A5FA" spot="#FDE68A" />
+        <Morph rarity="MYTHIC" label="Celestial Autumn" primary="#1D4ED8" accent="#F59E0B" spot="#FFFFFF" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="MRS_02" biomeId="LANTERN_MARSH" metamorphosis="HEMIMETABOLA" basePriceCoins="330" indicator="false">
+      <CommonName>Capung Jarum Safir</CommonName>
+      <ScientificName>Neurobasis chinensis</ScientificName>
+      <SvgAsset path="assets/svg/insects/MRS_02_neurobasis_chinensis.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="22" tempMaxC="28" humidityMinPct="78" humidityMaxPct="94" />
+      <GrowthSeconds egg="120" juvenile="290" pupa="0" />
+      <PreferredDiets>
+        <Diet>MARSH_MIDGES</Diet>
+        <Diet>DEW_DROPS</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>PREDATOR</Tag>
+        <Tag>DIURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="damselfly-body" x="164" y="116" anim="body-breath" note="Toraks ramping zamrud" />
+        <Pivot id="wing-hind" x="154" y="110" anim="wing-far" note="Sayap belakang berkilau safir" />
+        <Pivot id="ant-left" x="126" y="112" anim="ant-left" note="Antena mata majemuk" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Emerald Brook" primary="#059669" accent="#1D4ED8" spot="#A7F3D0" />
+        <Morph rarity="UNCOMMON" label="Sapphire Flash" primary="#047857" accent="#2563EB" spot="#BAE6FD" />
+        <Morph rarity="RARE" label="Peacock Iridescence" primary="#0D9488" accent="#4F46E5" spot="#FDE047" />
+        <Morph rarity="EPIC" label="Jade Glacier" primary="#34D399" accent="#38BDF8" spot="#ECFDF5" />
+        <Morph rarity="MYTHIC" label="Prismatic Stream Crown" primary="#065F46" accent="#818CF8" spot="#FEF08A" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="AMB_01" biomeId="AMBER_CANOPY" metamorphosis="HOLOMETABOLA" basePriceCoins="480" indicator="false">
+      <CommonName>Kumbang Permata Zamrud</CommonName>
+      <ScientificName>Chrysochroa fulgidissima</ScientificName>
+      <SvgAsset path="assets/svg/insects/AMB_01_chrysochroa_fulgidissima.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="24" tempMaxC="30" humidityMinPct="60" humidityMaxPct="80" />
+      <GrowthSeconds egg="140" juvenile="340" pupa="220" />
+      <PreferredDiets>
+        <Diet>DAMMAR_RESIN_LEAF</Diet>
+        <Diet>CANOPY_NECTAR</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>FOLIAGE</Tag>
+        <Tag>DIURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="beetle-body" x="172" y="126" anim="beetle-crawl" note="Elitra metalik hijau zamrud-merah" />
+        <Pivot id="ant-left" x="128" y="116" anim="ant-left" note="Antena sensitif getah damar" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Crimson-Emerald" primary="#047857" accent="#DC2626" spot="#FDE047" />
+        <Morph rarity="UNCOMMON" label="Ruby Banded Shell" primary="#065F46" accent="#E11D48" spot="#FACC15" />
+        <Morph rarity="RARE" label="Golden Sunburst Elytra" primary="#059669" accent="#F59E0B" spot="#FEF3C7" />
+        <Morph rarity="EPIC" label="Azure Buprestid" primary="#0369A1" accent="#F43F5E" spot="#E0F2FE" />
+        <Morph rarity="MYTHIC" label="Sovereign Opal Jewel" primary="#047857" accent="#EC4899" spot="#FEF08A" iridescent="true" />
+      </Morphs>
+    </Species>
+
+    <Species id="AMB_02" biomeId="AMBER_CANOPY" metamorphosis="HEMIMETABOLA" basePriceCoins="540" indicator="true">
+      <CommonName>Belalang Ranting Damar</CommonName>
+      <ScientificName>Phobaeticus serratipes</ScientificName>
+      <SvgAsset path="assets/svg/insects/AMB_02_phobaeticus_serratipes.svg" viewBox="0 0 340 220" />
+      <IdealEnvironment tempMinC="22" tempMaxC="28" humidityMinPct="65" humidityMaxPct="85" />
+      <GrowthSeconds egg="150" juvenile="350" pupa="0" />
+      <PreferredDiets>
+        <Diet>DAMMAR_RESIN_LEAF</Diet>
+        <Diet>GUAVA_LEAF</Diet>
+      </PreferredDiets>
+      <EcologyTags>
+        <Tag>CAMOUFLAGE</Tag>
+        <Tag>INDICATOR</Tag>
+        <Tag>NOCTURNAL</Tag>
+      </EcologyTags>
+      <JointPivots boxMode="view-box">
+        <Pivot id="stick-body" x="170" y="132" anim="orchid-sway" note="Toraks memanjang meniru ranting" />
+        <Pivot id="forelegs-reach" x="130" y="116" anim="foreleg-strike" note="Kaki depan terulur menyamar" />
+        <Pivot id="ant-left" x="110" y="112" anim="ant-left" note="Antena peraba kanopi malam" />
+      </JointPivots>
+      <Morphs>
+        <Morph rarity="COMMON" label="Olive Twig" primary="#65A30D" accent="#A3E635" spot="#3F6212" />
+        <Morph rarity="UNCOMMON" label="Bark Lichen Twig" primary="#78716C" accent="#D6D3D1" spot="#44403C" />
+        <Morph rarity="RARE" label="Amber Resin Bark" primary="#B45309" accent="#FDE68A" spot="#451A03" />
+        <Morph rarity="EPIC" label="Silver Moss Stick" primary="#94A3B8" accent="#ECFCCB" spot="#334155" />
+        <Morph rarity="MYTHIC" label="Golden Canopy Regent" primary="#854D0E" accent="#FACC15" spot="#FEF9C3" iridescent="true" />
+      </Morphs>
+    </Species>
+  </SpeciesList>
+</AmberTerrariumRegistry>

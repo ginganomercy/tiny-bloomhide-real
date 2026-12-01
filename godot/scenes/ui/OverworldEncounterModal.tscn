@@ -1,0 +1,218 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/overworld/OverworldEncounterModalController.gd" id="1_modal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scrim"]
+bg_color = Color(0.11, 0.08, 0.05, 0.56)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.996, 0.984, 0.949, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.306, 0.173, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16
+content_margin_top = 14
+content_margin_right = 16
+content_margin_bottom = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.549, 0.247, 0.145, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12
+content_margin_top = 8
+content_margin_right = 12
+content_margin_bottom = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.84, 0.79, 0.68, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.45, 0.32, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweet"]
+bg_color = Color(0.25, 0.64, 0.36, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="OverworldEncounterModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_scrim")
+script = ExtResource("1_modal")
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="ModalCard" type="PanelContainer" parent="CenterBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(590, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="GoldSparkles" type="CPUParticles2D" parent="CenterBox/ModalCard"]
+unique_name_in_owner = true
+position = Vector2(295, 200)
+emitting = false
+amount = 28
+lifetime = 0.85
+one_shot = true
+explosiveness = 0.88
+emission_shape = 1
+emission_sphere_radius = 48.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 60.0
+initial_velocity_max = 160.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color = Color(1, 0.84, 0.22, 0.95)
+
+[node name="CardVBox" type="VBoxContainer" parent="CenterBox/ModalCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/ModalCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EncounterTitleLabel" type="Label" parent="CenterBox/ModalCard/CardVBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
+theme_override_font_sizes/font_size = 17
+text = "Serangga Liar Terdeteksi!"
+
+[node name="CloseBtn" type="Button" parent="CenterBox/ModalCard/CardVBox/HeaderRow"]
+custom_minimum_size = Vector2(72, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Mundur"
+
+[node name="ClueTextLabel" type="Label" parent="CenterBox/ModalCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 12
+text = "Amati petunjuk ekologi untuk +12 Purity..."
+autowrap_mode = 2
+
+[node name="ClueOptionsBox" type="VBoxContainer" parent="CenterBox/ModalCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NetTitleLabel" type="Label" parent="CenterBox/ModalCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.45, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "Ayunkan Jaring di Zona Hijau (+8 Purity Bonus)"
+
+[node name="NetTrack" type="Panel" parent="CenterBox/ModalCard/CardVBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_track")
+
+[node name="SweetZone" type="Panel" parent="CenterBox/ModalCard/CardVBox/NetTrack"]
+layout_mode = 1
+anchor_left = 0.35
+anchor_top = 0.12
+anchor_right = 0.65
+anchor_bottom = 0.88
+theme_override_styles/panel = SubResource("StyleBoxFlat_sweet")
+
+[node name="NetNeedle" type="ColorRect" parent="CenterBox/ModalCard/CardVBox/NetTrack"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = 4.0
+color = Color(0.55, 0.18, 0.10, 1)
+
+[node name="SwingNetBtn" type="Button" parent="CenterBox/ModalCard/CardVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Ayunkan Jaring (-40 Koin Umpan)"
+
+[node name="ResultRow" type="HBoxContainer" parent="CenterBox/ModalCard/CardVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultSprite" type="TextureRect" parent="CenterBox/ModalCard/CardVBox/ResultRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultActionsVBox" type="VBoxContainer" parent="CenterBox/ModalCard/CardVBox/ResultRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ResultSummaryLabel" type="Label" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.45, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "Berhasil tertangkap!"
+autowrap_mode = 2
+
+[node name="ResultBtnRow" type="HBoxContainer" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ContinueBtn" type="Button" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/ResultBtnRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Lanjut Jelajah Peta"
+
+[node name="GoTerrariumBtn" type="Button" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/ResultBtnRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Masuk Rumah Kaca →"
+
+[node name="ModalStatusLabel" type="Label" parent="CenterBox/ModalCard/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.21, 0.10, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tebak spesies dari petunjuk di atas, lalu ayunkan jaring!"
+autowrap_mode = 2
+
+[connection signal="pressed" from="CenterBox/ModalCard/CardVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CenterBox/ModalCard/CardVBox/SwingNetBtn" to="." method="_on_swing_net_pressed"]
+[connection signal="pressed" from="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/ResultBtnRow/ContinueBtn" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/ResultBtnRow/GoTerrariumBtn" to="." method="_on_go_terrarium_pressed"]

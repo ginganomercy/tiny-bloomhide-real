@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="MRS_02_neurobasis_chinensis" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Neurobasis chinensis — Stream Glory Damselfly Specimen</title>
+  <g id="damselfly-body" data-pivot="164 116">
+    <ellipse id="wing-hind" data-pivot="154 110" cx="192" cy="96" rx="44" ry="12" fill="#1E40AF" fill-opacity="0.65" stroke="#2B2118" stroke-width="1.8" />
+    <line x1="126" y1="114" x2="250" y2="122" stroke="#059669" stroke-width="6" stroke-linecap="round" />
+    <path id="ant-left" data-pivot="126 112" d="M126,112 L116,104" stroke="#2B2118" stroke-width="1.6" fill="none" />
+  </g>
+</svg>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Amber Terrarium — Live XML/SVG Studio</title>
+  <style>
+    :root {
+      --bg: #1f1b18;
+      --panel: #2b241f;
+      --border: #4a3c31;
+      --text: #f3ead8;
+      --muted: #bfb19b;
+      --accent: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 16px; }
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
+    }
+    button.active { background: var(--accent); color: #1b140d; border-color: var(--accent); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .plate {
+      border: 2px solid #6b4f3a; border-radius: 8px; padding: 12px;
+      background: radial-gradient(circle at 50% 42%, #FAF4E4 0%, #EFE4CA 72%, #E2D3B1 100%);
+      color: #2B2118;
+    }
+    .plate-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: Georgia, serif; font-size: 13px; margin-bottom: 6px;
+    }
+    #svg-host svg { width: 100%; height: 320px; display: block; overflow: visible; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .mono { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .warn {
+      background: #451a03; border: 1px solid #d97706; color: #fde68a;
+      padding: 12px; border-radius: 6px; font-size: 13px; display: none;
+    }
+
+    /* Keyframe Animations Applied Dynamically to XML JointPivots */
+    @keyframes anim-wing-near {
+      0%, 100% { transform: scale(1, 1) skewY(0deg); }
+      45% { transform: scale(0.68, 1.03) skewY(6deg); }
+    }
+    @keyframes anim-wing-far {
+      0%, 100% { transform: scale(1, 1) skewY(0deg); }
+      45% { transform: scale(0.76, 1.02) skewY(-4.5deg); }
+    }
+    @keyframes anim-ant-left {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(6deg); }
+    }
+    @keyframes anim-ant-right {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-7deg); }
+    }
+    @keyframes anim-orchid-sway {
+      0%, 100% { transform: rotate(-2.8deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes anim-foreleg-strike {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(-9deg); }
+    }
+    @keyframes anim-beetle-crawl {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-1.5px) rotate(-1.3deg); }
+    }
+    @keyframes anim-head-nod {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-4deg); }
+    }
+    @keyframes anim-firefly-orbit {
+      0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+      50% { transform: translate(-4px, -7px) rotate(3deg); }
+    }
+    @keyframes anim-glow-pulse {
+      0%, 100% { opacity: 0.5; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.14); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="warn" style="display:block; background:#2b2118; border-color:#d97706; color:#fde68a;">
+      <strong>Legacy SVG Wireframe Debugger:</strong> Desain utama bergaya <em>Wingspan</em> kini berada di
+      <a href="/" style="color:#fbbf24; font-weight:700;">Studio Animasi (/)</a> dan
+      <a href="/play" style="color:#fbbf24; font-weight:700;">Game Landscape (/play)</a>.
+    </div>
+
+    <div class="warn" id="cors-warn">
+      Buka preview ini lewat server lokal agar file XML &amp; SVG dari folder <code>game-dev/</code> bisa dimuat langsung:
+      jalankan <code>npm run preview</code> di terminal lalu buka <code>http://127.0.0.1:4173/preview/specimen-studio.html</code>.
+    </div>
+
+    <div class="bar">
+      <div class="btn-row" id="species-tabs"></div>
+      <div class="btn-row">
+        <button id="pivot-btn">Sendi: Off</button>
+        <button id="reload-btn">Muat Ulang XML/SVG</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="plate">
+        <div class="plate-head">
+          <strong id="plate-title">Memuat registry XML...</strong>
+          <span id="meta-badge" class="mono" style="color:#4A3728;"></span>
+        </div>
+        <div id="svg-host"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="mono">SUMBER ASET SVG</div>
+          <div id="svg-path" class="mono" style="color:var(--text); margin-top:4px;"></div>
+        </div>
+        <div>
+          <div class="mono">TAG EKOLOGI &amp; HARGA DASAR</div>
+          <div id="tags-info" style="font-size:14px; margin-top:4px;"></div>
+        </div>
+        <div>
+          <div class="mono">SENDI / PIVOTS TERIKAT (VIEW-BOX)</div>
+          <ul id="pivots-list" class="mono" style="padding-left:18px; margin:6px 0 0; line-height:1.5;"></ul>
+        </div>
+        <div>
+          <div class="mono">VARIAN RARITY DI XML</div>
+          <div id="morphs-list" class="mono" style="margin-top:6px; line-height:1.5;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let speciesList = [];
+    let activeIdx = 0;
+    let showPivots = false;
+
+    async function loadRegistry() {
+      try {
+        const res = await fetch("../data/species_registry.xml", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const xmlText = await res.text();
+        const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+
+        speciesList = Array.from(doc.querySelectorAll("Species")).map((el) => ({
+          id: el.getAttribute("id"),
+          biomeId: el.getAttribute("biomeId"),
+          metamorphosis: el.getAttribute("metamorphosis"),
+          basePrice: el.getAttribute("basePriceCoins"),
+          commonName: el.querySelector("CommonName")?.textContent ?? "",
+          scientificName: el.querySelector("ScientificName")?.textContent ?? "",
+          svgPath: el.querySelector("SvgAsset")?.getAttribute("path") ?? "",
+          tags: Array.from(el.querySelectorAll("EcologyTags > Tag")).map((t) => t.textContent),
+          pivots: Array.from(el.querySelectorAll("JointPivots > Pivot")).map((p) => ({
+            id: p.getAttribute("id"),
+            x: Number(p.getAttribute("x")),
+            y: Number(p.getAttribute("y")),
+            anim: p.getAttribute("anim"),
+            note: p.getAttribute("note") ?? ""
+          })),
+          morphs: Array.from(el.querySelectorAll("Morphs > Morph")).map((m) => ({
+            rarity: m.getAttribute("rarity"),
+            label: m.getAttribute("label"),
+            primary: m.getAttribute("primary")
+          }))
+        }));
+
+        document.getElementById("cors-warn").style.display = "none";
+        await renderActive();
+      } catch (err) {
+        document.getElementById("cors-warn").style.display = "block";
+      }
+    }
+
+    async function renderActive() {
+      const sp = speciesList[activeIdx];
+      if (!sp) return;
+
+      const tabsEl = document.getElementById("species-tabs");
+      tabsEl.innerHTML = speciesList
+        .map((s, idx) => `<button data-idx="${idx}" class="${idx === activeIdx ? "active" : ""}">${s.commonName}</button>`)
+        .join("");
+      tabsEl.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          activeIdx = Number(b.dataset.idx);
+          renderActive();
+        };
+      });
+
+      document.getElementById("pivot-btn").textContent = showPivots ? "Sendi: On" : "Sendi: Off";
+      document.getElementById("plate-title").textContent = `${sp.id} · ${sp.scientificName.toUpperCase()}`;
+      document.getElementById("meta-badge").textContent = sp.metamorphosis;
+      document.getElementById("svg-path").textContent = sp.svgPath;
+      document.getElementById("tags-info").textContent = `${sp.tags.join(" · ")} (${sp.basePrice} Koin)`;
+      document.getElementById("pivots-list").innerHTML = sp.pivots
+        .map((p) => `<li>#${p.id} -> (${p.x}, ${p.y}) [${p.anim}]</li>`)
+        .join("");
+      document.getElementById("morphs-list").innerHTML = sp.morphs
+        .map((m) => `<div><span style="display:inline-block;width:10px;height:10px;background:${m.primary};border:1px solid #fff4;margin-right:6px;"></span>${m.rarity}: ${m.label}</div>`)
+        .join("");
+
+      const svgHost = document.getElementById("svg-host");
+      const svgRes = await fetch(`../${sp.svgPath}`, { cache: "no-store" });
+      svgHost.innerHTML = await svgRes.text();
+
+      const svgEl = svgHost.querySelector("svg");
+      if (!svgEl) return;
+
+      // Bind view-box joint pivots from XML dynamically onto user-edited SVG groups!
+      for (const p of sp.pivots) {
+        const groupEl = svgEl.getElementById(p.id);
+        if (!groupEl) continue;
+        groupEl.style.transformBox = "view-box";
+        groupEl.style.transformOrigin = `${p.x}px ${p.y}px`;
+        const dur = p.anim === "wing-far" && sp.id === "MRS_01" ? "0.35s" : p.anim.includes("branch") ? "5s" : "2.6s";
+        groupEl.style.animation = `anim-${p.anim} ${dur} ease-in-out infinite`;
+      }
+
+      if (showPivots) {
+        const ns = "http://www.w3.org/2000/svg";
+        const overlay = document.createElementNS(ns, "g");
+        for (const p of sp.pivots) {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("cx", String(p.x));
+          c.setAttribute("cy", String(p.y));
+          c.setAttribute("r", "4.5");
+          c.setAttribute("fill", "#DC2626");
+          c.setAttribute("stroke", "#FAF4E4");
+          c.setAttribute("stroke-width", "1.5");
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", String(p.x + 7));
+          t.setAttribute("y", String(p.y + 3));
+          t.setAttribute("font-size", "9");
+          t.setAttribute("font-family", "monospace");
+          t.setAttribute("fill", "#991B1B");
+          t.textContent = `#${p.id} (${p.x},${p.y})`;
+          overlay.appendChild(c);
+          overlay.appendChild(t);
+        }
+        svgEl.appendChild(overlay);
+      }
+    }
+
+    document.getElementById("pivot-btn").onclick = () => {
+      showPivots = !showPivots;
+      renderActive();
+    };
+    document.getElementById("reload-btn").onclick = loadRegistry;
+
+    loadRegistry();
+  </script>
+</body>
+</html>

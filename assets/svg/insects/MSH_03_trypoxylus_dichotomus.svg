@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="MSH_03_trypoxylus_dichotomus" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Trypoxylus dichotomus — Anatomical Rigged Specimen</title>
+  <defs>
+    <pattern id="inkHatch" width="5" height="5" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#2B2118" stroke-width="0.6" stroke-opacity="0.24" />
+    </pattern>
+  </defs>
+
+  <g id="perch">
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#2B2118" stroke-width="12" stroke-linecap="round" fill="none" />
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#7A5B43" stroke-width="8.5" stroke-linecap="round" fill="none" />
+    <ellipse cx="182" cy="148" rx="46" ry="7" fill="#2B2118" opacity="0.22" />
+  </g>
+
+  <g id="beetle-body" data-pivot="176 138">
+    <!-- Spined Rhinoceros Beetle Legs with Dual Tarsal Claws -->
+    <g id="legs" stroke="#2B2118" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M150,126 L136,134 L132,147 L126,152" stroke-width="2.6" />
+      <path d="M174,128 L170,141 L168,149 L163,153" stroke-width="2.5" />
+      <path d="M198,128 L206,141 L210,149 L216,151" stroke-width="2.5" />
+    </g>
+    <!-- Domed Elytra & Pronotum -->
+    <g id="body">
+      <ellipse cx="192" cy="116" rx="34" ry="20" transform="rotate(-8 192 116)" fill="#5C3A21" stroke="#2B2118" stroke-width="2.1" />
+      <ellipse cx="192" cy="116" rx="34" ry="20" transform="rotate(-8 192 116)" fill="url(#inkHatch)" />
+      <path d="M164,116 Q192,110 224,114" stroke="#2B2118" stroke-width="1.6" fill="none" />
+      <path d="M144,120 C142,98 164,92 172,108 L166,128 C154,132 146,128 144,120 Z" fill="#4A2C18" stroke="#2B2118" stroke-width="2" />
+      <!-- Short Dorsal Pronotal Horn -->
+      <path d="M152,100 Q144,86 136,88 Q144,96 148,104 Z" fill="#4A2C18" stroke="#2B2118" stroke-width="1.6" />
+    </g>
+    <!-- Head & Iconic Y-Shaped Cephalic Horn -->
+    <g id="head-horn" data-pivot="132 128">
+      <circle cx="136" cy="122" r="8" fill="#2B1A0E" stroke="#2B2118" stroke-width="1.8" />
+      <circle cx="133" cy="120" r="2.2" fill="#18120E" />
+      <path d="M132,120 C114,114 96,94 90,74 L82,66 L88,63 L94,71 L101,62 L106,66 L98,77 C106,94 120,108 136,114 Z" fill="#4A2C18" stroke="#2B2118" stroke-width="1.9" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

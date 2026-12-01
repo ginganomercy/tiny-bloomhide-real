@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="MSH_01_cubaris_rubber_ducky" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Cubaris sp. "Rubber Ducky" — Anatomical Rigged Specimen</title>
+  <defs>
+    <pattern id="inkHatch" width="5" height="5" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#2B2118" stroke-width="0.6" stroke-opacity="0.22" />
+    </pattern>
+  </defs>
+
+  <g id="perch">
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#2B2118" stroke-width="12" stroke-linecap="round" fill="none" />
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#6B4F3A" stroke-width="8.5" stroke-linecap="round" fill="none" />
+    <path d="M105,158 Q135,134 178,140 Q218,136 244,148" fill="#6E9454" stroke="#2B2118" stroke-width="1.5" />
+    <ellipse cx="176" cy="150" rx="52" ry="7" fill="#2B2118" opacity="0.2" />
+  </g>
+
+  <g id="isopod-body" data-pivot="172 138">
+    <!-- 7 Pereon Leg Pairs -->
+    <g id="legs" stroke="#2B2118" stroke-width="1.6" stroke-linecap="round" fill="none">
+      <path d="M138,145 L134,154" /><path d="M150,145 L147,154" />
+      <path d="M162,145 L160,154" /><path d="M174,145 L173,154" />
+      <path d="M186,144 L186,153" /><path d="M198,143 L199,151" />
+      <path d="M210,142 L212,149" />
+    </g>
+    <!-- Segmented Armoured Pereon & Pleon Plates -->
+    <g id="body">
+      <path d="M140,144 C140,112 204,108 220,136 C223,142 214,146 202,146 L140,146 Z" fill="#574B44" stroke="#2B2118" stroke-width="2" stroke-linejoin="round" />
+      <path d="M140,144 C140,112 204,108 220,136 C223,142 214,146 202,146 L140,146 Z" fill="url(#inkHatch)" />
+      <!-- Overlapping Dorsal Tergite Lines -->
+      <g stroke="#2B2118" stroke-width="1.4" fill="none">
+        <path d="M152,118 Q154,132 152,145" />
+        <path d="M164,114 Q167,130 165,145" />
+        <path d="M176,113 Q180,129 178,145" />
+        <path d="M188,115 Q192,130 190,145" />
+        <path d="M200,119 Q204,132 202,145" />
+      </g>
+      <!-- Bright Yellow Tail Tip (Pleon) -->
+      <path d="M206,124 C216,128 222,136 220,142 C214,145 207,145 204,144 Z" fill="#FACC15" stroke="#2B2118" stroke-width="1.6" />
+    </g>
+    <!-- Signature Yellow "Rubber Ducky" Cephalon Face -->
+    <g id="head">
+      <path d="M120,143 C119,124 138,116 150,120 L149,145 L124,146 Z" fill="#FACC15" stroke="#2B2118" stroke-width="1.9" stroke-linejoin="round" />
+      <!-- Compound Ocelli Cluster -->
+      <circle cx="132" cy="130" r="2.2" fill="#2B2118" />
+      <circle cx="131.5" cy="129.3" r="0.7" fill="#FFFFFF" />
+      <!-- Elbowed Isopod Antennae -->
+      <path id="ant-left" data-pivot="122 138" d="M122,138 L112,134 L106,141" stroke="#2B2118" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="ant-right" data-pivot="124 143" d="M124,143 L115,144 L110,150" stroke="#2B2118" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

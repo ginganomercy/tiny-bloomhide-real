@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "speciesEducation": {
+    "MDW_01": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Lepidoptera",
+        "family": "Papilionidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis sempurna (Holometabola): dari telur bulat halus menetas menjadi ulat pemakan daun jeruk/lantana, lalu berdiam di dalam kepompong (pupa) untuk merombak total organ tubuhnya menjadi kupu-kupu bersayap.",
+      "ecologicalRoleSummary": "Penyerbuk diurnal penting yang memindahkan serbuk sari antar bunga semak dan kebun herbal saat mengisap nektar melalui probosisnya.",
+      "microclimateReason": "Sayap ektotermik membutuhkan suhu hangat 24–29°C untuk menggerakkan otot terbang, sementara kelembapan 55–75% menjaga sayap serta pupa tetap lentur tanpa jamuran.",
+      "conservationNote": "Hilangnya tanaman inang berbunga di tepi permukiman secara langsung memutus siklus bertelur kupu-kupu ekor layang.",
+      "funFact": "Nama 'Ekor Layang' berasal dari perpanjangan kecil di sayap belakangnya yang membantu mengarahkan serangan burung predator menjauh dari kepala.",
+      "anatomyHotspots": [
+        {
+          "id": "proboscis",
+          "label": "Probosis Spiral",
+          "u": 0.16,
+          "v": 0.66,
+          "bioFunction": "Mulut berbentuk selang panjang yang menggulung rapi saat istirahat dan terulur untuk menyedot nektar bunga."
+        },
+        {
+          "id": "swallowtail_extension",
+          "label": "Ekor Sayap Belakang",
+          "u": 0.88,
+          "v": 0.82,
+          "bioFunction": "Tonjolan ekor khas famili Papilionidae yang menstabilkan luncuran udara dan mengecoh predator."
+        },
+        {
+          "id": "wing_scales",
+          "label": "Sisik Sayap Berwarna",
+          "u": 0.56,
+          "v": 0.42,
+          "bioFunction": "Ribuan sisik mikroskopis pembentuk corak warna, penyerap panas matahari, sekaligus dasar varian morf Rarity."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Mengapa Kupu-kupu Ekor Layang wajib melewati fase kepompong (pupa)?",
+          "options": [
+            "Karena mengalami Holometabola untuk merombak tubuh ulat menjadi kupu-kupu bersayap",
+            "Karena butuh cangkang keras untuk bertelur di bawah tanah",
+            "Karena sayapnya hanya bisa tumbuh jika direndam di air"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lepidoptera termasuk Holometabola: di dalam pupa terjadi histolisis & histogenesis yang membangun sayap serta probosis baru."
+        },
+        {
+          "question": "Apa fungsi utama probosis berbentuk spiral pada kupu-kupu dewasa?",
+          "options": [
+            "Menggigit batang kayu keras",
+            "Menghisap nektar dan cairan mineral seperti sedotan",
+            "Mengeluarkan cahaya penarik pasangan"
+          ],
+          "correctIndex": 1,
+          "explanation": "Kupu-kupu dewasa tidak memiliki rahang penggigit; mereka mengandalkan probosis panjang untuk menyerap nektar cair."
+        }
+      ]
+    },
+    "MDW_02": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Coleoptera",
+        "family": "Chrysomelidae"
+      },
+      "lifecycleExplanation": "Mengalami Holometabola lengkap (Telur → Larva berduri penyamar kotoran → Pupa → Imago). Selama fase dewasa, cangkangnya mengeras membentuk perisai emas kubah.",
+      "ecologicalRoleSummary": "Pemakan daun selektif (herbivora diurnal) yang mengendalikan pertumbuhan tanaman merambat liar di padang terbuka.",
+      "microclimateReason": "Efek kilau emas cermin pada elitra bergantung pada lapisan cairan mikro di bawah kutikula — kelembapan 60–75% menjaga kilau emas tetap cemerlang.",
+      "conservationNote": "Sensitif terhadap pestisida kebun karena mereka bertelur dan mencari makan langsung di permukaan daun muda.",
+      "funFact": "Di alam nyata, Kumbang Kura-kura Emas bisa mengubah warna tubuhnya dari emas cermin menjadi merah-oranye kusam dalam beberapa menit saat merasa terancam!",
+      "anatomyHotspots": [
+        {
+          "id": "translucent_flange",
+          "label": "Pinggiran Perisai Transparan",
+          "u": 0.46,
+          "v": 0.72,
+          "bioFunction": "Tepi pronotum dan elitra yang melebar bening seperti tempurung kura-kura untuk menutup rapat kaki saat bersembunyi."
+        },
+        {
+          "id": "golden_elytra",
+          "label": "Elitra Reflektif Cair",
+          "u": 0.58,
+          "v": 0.42,
+          "bioFunction": "Sayap depan keras dengan struktur berpori berisi cairan hidrasi yang memantulkan warna emas metalik."
+        },
+        {
+          "id": "clubbed_antennae",
+          "label": "Antena Pencium Daun",
+          "u": 0.16,
+          "v": 0.48,
+          "bioFunction": "Sepasang antena depan untuk mendeteksi aroma senyawa kimia daun inang favoritnya."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Apa yang membuat Kumbang Kura-kura Emas dapat berubah warna dari emas menjadi oranye kusam saat stres?",
+          "options": [
+            "Mengalirkan atau menarik lapisan cairan mikro di bawah kutikula transparan elitra",
+            "Melepaskan seluruh cangkangnya setiap 5 menit",
+            "Menyerap cahaya bulan pada malam hari"
+          ],
+          "correctIndex": 0,
+          "explanation": "Katup mikro mengatur kadar cairan di alur kutikula; saat kering/stres, refleksi emas berubah menjadi pigmen oranye di bawahnya."
+        },
+        {
+          "question": "Apa fungsi tepi cangkang melebar seperti tempurung kura-kura pada kumbang ini?",
+          "options": [
+            "Untuk berenang cepat di rawa dalam",
+            "Menarik kaki ke dalam sehingga menempel rapat pada permukaan daun dari semut predator",
+            "Menyimpan madu cadangan"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bentuk perisai rata memudahkan kumbang merapatkan tubuh ke daun agar sulit dicungkil predator kecil."
+        }
+      ]
+    },
+    "MSH_01": {
+      "taxonomy": {
+        "className": "Malacostraca (Krustasea Darat)",
+        "order": "Isopoda",
+        "family": "Armadillidae"
+      },
+      "lifecycleExplanation": "Berbeda dari serangga sejati, Isopod termasuk Hemimetabola/ametabola langsung: induk menyimpan telur di kantung perut (marsupium) lalu melahirkan bayi isopod mungil yang terus berganti kulit (molting) tanpa fase pupa.",
+      "ecologicalRoleSummary": "Pengurai (Detritivor) ulung yang memecah kayu lapuk, daun kering, dan mengembalikan nutrisi kalsium ke tanah terarium.",
+      "microclimateReason": "Karena berkerabat dengan kepiting & udang (krustasea), mereka bernapas dengan pleopoda mirip insang yang wajib lembap 75–90% agar pertukaran oksigen tetap berjalan.",
+      "conservationNote": "Cubaris sp. 'Rubber Ducky' endemik dari kawasan gua kapur di Asia Tenggara — penangkapan liar berlebihan tanpa penangkaran legal dapat mengancam koloni gua alaminya.",
+      "funFact": "Meski sering dikira serangga, Isopod sebenarnya adalah krustasea darat yang bernapas lewat 'insang' di bagian bawah ekor dan suka mengonsumsi kalsium dari tulang sotong!",
+      "anatomyHotspots": [
+        {
+          "id": "ducky_head_shield",
+          "label": "Perisai Wajah Kuning",
+          "u": 0.24,
+          "v": 0.58,
+          "bioFunction": "Pola kuning khas menyerupai paruh bebek yang melindungi mata majemuk majemuk kecil serta dua pasang antena."
+        },
+        {
+          "id": "segmented_tergites",
+          "label": "Lempeng Punggung Beruas",
+          "u": 0.52,
+          "v": 0.36,
+          "bioFunction": "Tujuh ruas pelat keras kaya kalsium (tergit) yang memungkinkan isopod menggulung rapat menjadi bola pelindung (conglobation)."
+        },
+        {
+          "id": "pleopod_gills",
+          "label": "Uropoda & Organ Napas Bawah",
+          "u": 0.78,
+          "v": 0.68,
+          "bioFunction": "Struktur pleopoda di bawah abdomen belakang tempat pertukaran udara lembap berlangsung."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Fakta ilmiah yang benar tentang klasifikasi Isopod Bebek Karet (Cubaris sp.) adalah...",
+          "options": [
+            "Ia termasuk krustasea darat yang berkerabat dengan udang dan bernapas lewat organ mirip insang",
+            "Ia termasuk kumbang yang bertelur di kelopak bunga matahari",
+            "Ia bermetamorfosis melalui kepompong sutra di pohon tinggi"
+          ],
+          "correctIndex": 0,
+          "explanation": "Isopoda berada di kelas Malacostraca (krustasea), bukan Insecta; karena itu kelembapan tinggi 75–90% sangat vital bagi pernapasannya."
+        },
+        {
+          "question": "Mengapa isopod membutuhkan suplementasi kalsium atau serasah daun di terarium?",
+          "options": [
+            "Untuk memproduksi cahaya bioluminesen di malam hari",
+            "Untuk membangun eksoskeleton beruasnya setiap kali berganti kulit (molting)",
+            "Agar sayap terbangnya cepat terbuka"
+          ],
+          "correctIndex": 1,
+          "explanation": "Setiap pergantian kulit, pelat eksoskeleton isopod membutuhkan mineral kalsium agar mengeras sempurna."
+        }
+      ]
+    },
+    "MSH_03": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Coleoptera",
+        "family": "Scarabaeidae"
+      },
+      "lifecycleExplanation": "Mengalami Holometabola dengan fase larva terpanjang: larva putih gemuk hidup di dalam humus/kayu oak lapuk sebelum membuat sel pupa berbentuk kepompong tanah menjadi kumbang bertanduk megah.",
+      "ecologicalRoleSummary": "Pengurai nokturnal bahan kayu lapuk pada fase larva, sekaligus peminum getah pohon terfermentasi saat dewasa.",
+      "microclimateReason": "Substrat lembap 70–85% pada suhu sejuk 21–26°C mencegah jamur berlebih sekaligus menjaga larva tidak dehidrasi selama proses pembentukan tanduk.",
+      "conservationNote": "Menurunnya tutupan hutan berdaun lebar dengan pohon bergetah dan kayu tumbang lapuk mengurangi ruang berkembang biak kumbang tanduk.",
+      "funFact": "Dibanding berat tubuhnya sendiri, Kumbang Tanduk Kabuto mampu mengangkat atau menggeser beban hingga puluhan kali lipat bobot badannya berkat otot pengungkit di protoraks!",
+      "anatomyHotspots": [
+        {
+          "id": "cephalic_y_horn",
+          "label": "Tanduk Kepala Cabang-Y",
+          "u": 0.14,
+          "v": 0.34,
+          "bioFunction": "Tanduk sefalik milik jantan yang dipakai sebagai pengungkit saat berebut area getah pohon, tidak digunakan untuk melukai mangsa."
+        },
+        {
+          "id": "thorax_shield",
+          "label": "Pronotum Berotot",
+          "u": 0.42,
+          "v": 0.38,
+          "bioFunction": "Ruas dada pelindung yang menyimpan otot raksasa penggerak kaki depan penggali dan tanduk atas."
+        },
+        {
+          "id": "tarsal_claws",
+          "label": "Cakar Tarsus Bergerigi",
+          "u": 0.30,
+          "v": 0.86,
+          "bioFunction": "Ujung kaki bercakar ganda yang mencengkeram kuat kulit kayu miring agar tidak tergelincir."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Di alam liar, tanduk bercabang-Y milik Kumbang Kabuto jantan digunakan untuk...",
+          "options": [
+            "Menyuntikkan racun kepada serangga kecil",
+            "Mengungkit rival dari sumber getah pohon tanpa memakan sesama",
+            "Menyaring air kolam saat berenang"
+          ],
+          "correctIndex": 1,
+          "explanation": "Kumbang Kabuto adalah pemakan getah/buah fermentasi, bukan karnivora; tanduknya dipakai adu dorong perebutan wilayah getah."
+        },
+        {
+          "question": "Di mana larva Kumbang Tanduk Kabuto menghabiskan sebagian besar masa tumbuhnya?",
+          "options": [
+            "Terbang di pucuk bunga melati",
+            "Di dalam humus daun dan kayu keras yang lapuk sebagai pengurai",
+            "Menempel di permukaan batu kapur kering"
+          ],
+          "correctIndex": 1,
+          "explanation": "Larva Scarabaeidae mencerna kayu busuk dan humus organik hingga siap masuk fase sel pupa."
+        }
+      ]
+    },
+    "ORC_01": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Mantodea",
+        "family": "Hymenopodidae"
+      },
+      "lifecycleExplanation": "Mengalami Hemimetabola: menetas sebagai nimfa kecil berwarna hitam-oranye terang (meniru semut/serangga beracun), lalu bermutasi warna putih-merah muda menyerupai kelopak bunga anggrek seiring molting menuju Imago tanpa kepompong.",
+      "ecologicalRoleSummary": "Predator penyergap bermutu tinggi sekaligus Spesies Indikator ekosistem sehat yang mengendalikan populasi lalat dan ngengat kebun.",
+      "microclimateReason": "Habitat punggung pegunungan berkabut memerlukan kelembapan 70–85% agar proses ganti kulit (ecdysis) nimfa berjalan lancar tanpa kaki tersangkut eksoskeleton lama.",
+      "conservationNote": "Sebagai spesies indikator, keberadaannya menandakan kelimpahan tanaman berbunga alami dan minimnya gangguan polutan.",
+      "funFact": "Kaki tengah dan belakang Belalang Anggrek melebar menyerupai kelopak bunga asli — penelitian membuktikan tubuhnya bahkan memikat serangga penyerbuk lebih kuat dibanding sebagian bunga liar!",
+      "anatomyHotspots": [
+        {
+          "id": "compound_eyes",
+          "label": "Mata Majemuk Stereoskopik",
+          "u": 0.42,
+          "v": 0.14,
+          "bioFunction": "Memiliki penglihatan 3D sejati untuk mengukur jarak sergap mangsa secara akurat dalam hitungan milidetik."
+        },
+        {
+          "id": "raptorial_forelegs",
+          "label": "Tungkai Raptorial Berduri",
+          "u": 0.16,
+          "v": 0.28,
+          "bioFunction": "Kaki depan berlipat dilengkapi deretan duri pengunci guna menangkap mangsa cepat tanpa perlu rahang mengejar."
+        },
+        {
+          "id": "petal_femora",
+          "label": "Paha Peniru Kelopak",
+          "u": 0.34,
+          "v": 0.62,
+          "bioFunction": "Modifikasi femur kaki tengah-belakang berbentuk daun kelopak anggrek untuk kamuflase agresif."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Bagaimana siklus pertumbuhan Belalang Anggrek dari nimfa ke dewasa?",
+          "options": [
+            "Hemimetabola — tumbuh melalui ganti kulit (molting) langsung dari nimfa ke dewasa tanpa kepompong",
+            "Holometabola — membungkus diri dalam kepompong sutra selama berbulan-bulan",
+            "Ametabola air — menetas sebagai kecebong rawa"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ordo Mantodea adalah Hemimetabola; sayap dan warna bunga muncul bertahap setelah beberapa kali molting."
+        },
+        {
+          "question": "Mengapa kelembapan terarium tidak boleh terlalu kering saat Belalang Anggrek masih fase Nimfa?",
+          "options": [
+            "Karena kulit lamanya bisa menempel dan gagal lepas sempurna saat molting",
+            "Karena nimfa hanya minum dari kolam air dalam",
+            "Agar tanduk kepalanya cepat bercabang"
+          ],
+          "correctIndex": 0,
+          "explanation": "Kelembapan ideal (70–85%) melumasi proses pelepasan eksoskeleton lama ketika belalang berganti kulit."
+        }
+      ]
+    },
+    "MRS_01": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Coleoptera",
+        "family": "Lampyridae"
+      },
+      "lifecycleExplanation": "Mengalami Holometabola unik: meski dewasa hidup singkat terbang menyala di rawa malam, larvanya justru hidup berbulan-bulan di lumpur tepi sungai sebagai pemburu siput kecil!",
+      "ecologicalRoleSummary": "Bioindikator kesehatan lahan basah & rawa bebas polusi air dan bebas polusi cahaya kota.",
+      "microclimateReason": "Habitat mangrove dan rawa tropis lembap menuntut kelembapan tinggi 80–95% agar larva maupun kunang-kunang dewasa tidak mengalami dehidrasi.",
+      "conservationNote": "Penerangan lampu jalan buatan di dekat rawa merusak sinyal kedip sinkron antar individu sehingga populasi kesulitan mencari pasangan.",
+      "funFact": "Reaksi bioluminesen pada ekor kunang-kunang (lusiferin + lusiferase + oksigen) hampir 100% menghasilkan cahaya dingin tanpa membuang panas — jauh lebih efisien dari lampu LED modern!",
+      "anatomyHotspots": [
+        {
+          "id": "pronotum_hood",
+          "label": "Tudung Protoraks Jingga",
+          "u": 0.36,
+          "v": 0.42,
+          "bioFunction": "Pelindung kepala yang menutupi mata besar peka cahaya untuk mendeteksi kilau pasangannya di malam hari."
+        },
+        {
+          "id": "membranous_wings",
+          "label": "Elitra & Sayap Membran",
+          "u": 0.56,
+          "v": 0.32,
+          "bioFunction": "Sepasang elitra kaku membuka ke atas agar sayap belakang transparan bermembran dapat mengapung tenang di atas rawa."
+        },
+        {
+          "id": "photophore_lantern",
+          "label": "Organ Lentera (Fotofor)",
+          "u": 0.80,
+          "v": 0.80,
+          "bioFunction": "Ruas abdomen akhir berisi reaksi biokimia dingin lusiferin-lusiferase untuk berkedip serentak bersama koloni."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Mengapa cahaya ekor kunang-kunang disebut 'cahaya dingin' oleh para ilmuwan?",
+          "options": [
+            "Hampir seluruh energi reaksi biokimia lusiferin berubah langsung menjadi cahaya tanpa membuang panas",
+            "Karena kunang-kunang hanya hidup di pegunungan bersalju",
+            "Karena sayapnya mendinginkan udara di sekitarnya"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reaksi enzimatik fotofor memiliki efisiensi nyaris 100%, tidak membakar tubuh serangga meskipun menyala terang."
+        },
+        {
+          "question": "Apa ancaman terbesar bagi kunang-kunang sinkron di tepi kota?",
+          "options": [
+            "Kebanyakan bunga anggrek",
+            "Polusi cahaya lampu malam buatan yang mengaburkan sinyal kedip kawin mereka",
+            "Kehadiran kupu-kupu di siang hari"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sinyal komunikasi kawin kunang-kunang sangat bergantung pada kegelapan malam alami agar kedipan pasangannya terlihat."
+        }
+      ]
+    },
+    "MDW_03": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Apidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis sempurna (Holometabola): induk menggali terowongan rapi di kayu kering untuk meletakkan telur bersama bola serbuk sari, menetas menjadi larva pemakan roti lebah, lalu kepompong hingga keluar lebah dewasa.",
+      "ecologicalRoleSummary": "Penyerbuk bertenaga besar yang melakukan buzz pollination—menggetarkan bunga berkepala sari tertutup agar melepaskan serbuk sari melimpah.",
+      "microclimateReason": "Otot terbang Hymenoptera bekerja optimal pada 24–30°C di padang terbuka, sedangkan kelembapan sedang 50–75% menjaga cadangan roti serbuk sari di dalam liang kayu tetap awet tanpa berjamur.",
+      "conservationNote": "Penebangan habis kayu mati yang kering di kebun menyulitkan lebah kayu biru membuat ruang bersarang alami bagi larvanya.",
+      "funFact": "Meski tampak seukuran kumbang besar dan berdengung keras, lebah kayu biru ini jinak dan pantulan biru kehijauannya muncul dari rambut toraksnya.",
+      "anatomyHotspots": [
+        {
+          "id": "blue_thorax_fur",
+          "label": "Rambut Toraks Biru Metalik",
+          "u": 0.42,
+          "v": 0.44,
+          "bioFunction": "Lapisan bulu lebat berwarna biru langit cerah yang menggetarkan kelopak bunga sekaligus mengikat serbuk sari halus."
+        },
+        {
+          "id": "iridescent_wings",
+          "label": "Sayap Membran Bergetar Cepat",
+          "u": 0.62,
+          "v": 0.30,
+          "bioFunction": "Sepasang sayap gelap berfrekuensi tinggi yang menghasilkan getaran sonik untuk membuka antera bunga tertentu."
+        },
+        {
+          "id": "carpenter_mandible",
+          "label": "Mandibula Pemahat Kayu",
+          "u": 0.18,
+          "v": 0.56,
+          "bioFunction": "Rahang kokoh untuk memahat bilik sarang silinder di ranting dan kayu lapuk kering tanpa merusak pohon hidup."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Apa keunggulan teknik penyerbukan 'buzz pollination' milik Lebah Kayu Biru?",
+          "options": [
+            "Menggetarkan otot terbang pada frekuensi tertentu agar bunga melepaskan serbuk sari tersembunyi",
+            "Memotong seluruh kelopak bunga sampai rontok",
+            "Menyerbuk bunga hanya di dalam kolam air"
+          ],
+          "correctIndex": 0,
+          "explanation": "Tanaman tertentu mengunci serbuk sarinya di dalam pori antera dan hanya terbuka oleh getaran frekuensi otot toraks lebah kayu."
+        },
+        {
+          "question": "Di mana induk Lebah Kayu Biru menyimpan telur dan persediaan makanan larvanya?",
+          "options": [
+            "Terapung di permukaan rawa",
+            "Di dalam bilik terowongan yang dipahat pada kayu kering mati",
+            "Menempel di puncak awan kabut"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sesuai namanya ('carpenter bee'), induk memahat sekat kayu berjajar berisi serbuk sari nektar bagi tiap larva."
+        }
+      ]
+    },
+    "MSH_02": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Coleoptera",
+        "family": "Lucanidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis sempurna (Holometabola): larva gemuk hidup berbulan-bulan di dalam kayu lapuk lembap memakan selulosa terfermentasi jamur, lalu membentuk kepompong sebelum mandibula dewasanya mengeras.",
+      "ecologicalRoleSummary": "Pengurai utama kayu hutan gugur yang mempercepat pelapukan batang tumbang menjadi humus subur.",
+      "microclimateReason": "Larva dan kumbang rusa hutan teduh menyukai suhu sejuk 19–25°C serta kelembapan 70–88% agar serat kayu tidak mengering keras sebelum dapat dicerna.",
+      "conservationNote": "Pembersihan batang kayu tua yang terserang jamur pelapuk secara ekstrem menghapus habitat makan larva famili Lucanidae.",
+      "funFact": "Rahang besar bergerigi pada jantan terlihat menakutkan, tetapi sebenarnya dipakai untuk menggulat pesaing memperebutkan rembesan getah manis pohon.",
+      "anatomyHotspots": [
+        {
+          "id": "serrated_mandibles",
+          "label": "Mandibula Rahang Penjepit",
+          "u": 0.18,
+          "v": 0.52,
+          "bioFunction": "Sepasang rahang kitin bercabang dan bergerigi untuk mengangkat rival dari dahan sumber getah tanpa membunuhnya."
+        },
+        {
+          "id": "matte_pronotum",
+          "label": "Perisai Protoraks Hitam",
+          "u": 0.44,
+          "v": 0.44,
+          "bioFunction": "Pelindung otot penggerak leher dan kaki depan yang kokoh saat menggali sela-sela kulit kayu."
+        },
+        {
+          "id": "elbowed_antennae",
+          "label": "Antena Kipas Bersiku",
+          "u": 0.28,
+          "v": 0.36,
+          "bioFunction": "Antena berbentuk siku khas Lucanidae dengan ujung lamelat sensitif pencium aroma fermentasi getah kayu."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Apa sumber nutrisi utama larva Kumbang Rusa Rahang di Relung Lumut?",
+          "options": [
+            "Kayu keras yang telah dilunakkan oleh jamur pelapuk",
+            "Serangga terbang di kanopi tinggi",
+            "Nektar bunga matahari terbuka"
+          ],
+          "correctIndex": 0,
+          "explanation": "Larva Lucanidae mencerna selulosa kayu lapuk yang telah diurai sebagian oleh miselium jamur hutan."
+        },
+        {
+          "question": "Mengapa kelembapan terjaga (70–88% RH) krusial bagi Dorcus titanus?",
+          "options": [
+            "Mencegah kulit kayu sumber pakan mengering dan melindungi fase larva/pupa dari dehidrasi",
+            "Membuat mandibulanya bercahaya biru di malam hari",
+            "Membantu kumbang berenang di kolam air"
+          ],
+          "correctIndex": 0,
+          "explanation": "Habitat relung lumut berkelembapan tinggi menjaga mikroorganisme kayu pelapuk serta hidrasi kitin lunak larva."
+        }
+      ]
+    },
+    "ORC_02": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Lepidoptera",
+        "family": "Nymphalidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis sempurna (Holometabola): menetas sebagai ulat berduri pemakan daun Acanthaceae, berpupa menjadi kepompong bersudut mirip ranting kering, lalu menetas menjadi master penyamaran daun gugur.",
+      "ecologicalRoleSummary": "Penyerbuk sekaligus pemakan cairan buah masak lantai hutan berkabut yang menjadi tolok ukur keberlanjutan semak pegunungan.",
+      "microclimateReason": "Sebagai penghuni lereng berkabut, Kallima membutuhkan kehangatan sedang 22–27°C dan kelembapan tinggi 68–86% agar pigmen pelindungnya lentur saat menutup sayap.",
+      "conservationNote": "Ketergantungan ulat pada tanaman semak hutan primer membuat populasinya rentan akibat pembukaan lereng pegunungan.",
+      "funFact": "Saat sayapnya terlipat rapat di ranting, garis tengah sayap bawahnya membentuk tulang daun lengkap dengan pola bercak jamur!",
+      "anatomyHotspots": [
+        {
+          "id": "leaf_midrib_camo",
+          "label": "Pola Tulang Daun Kering",
+          "u": 0.56,
+          "v": 0.54,
+          "bioFunction": "Garis coklat gelap melintang dari puncak ke ekor sayap bawah meniru tulang tengah daun kering untuk menipu burung pemangsa."
+        },
+        {
+          "id": "sapphire_flash_band",
+          "label": "Pita Safir & Oranye Atas",
+          "u": 0.44,
+          "v": 0.34,
+          "bioFunction": "Warna kontras pada sisi atas sayap yang mengejutkan predator sesaat ketika sayap dibuka terbang (*flash coloration*)."
+        },
+        {
+          "id": "tail_petiole",
+          "label": "Ekor Penyerupai Tangkai Daun",
+          "u": 0.78,
+          "v": 0.78,
+          "bioFunction": "Ujung runcing sayap belakang yang menempel di ranting sehingga seluruh siluet kupu-kupu persis daun bertangkai."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Strategi pertahanan ganda apa yang dimiliki Kupu Sayap Daun?",
+          "options": [
+            "Kamuflase mirip daun mati saat hinggap tertutup, lalu warna biru mencolok saat membuka sayap",
+            "Sengatan beracun di kaki depannya",
+            "Menghasilkan cahaya dingin di perutnya"
+          ],
+          "correctIndex": 0,
+          "explanation": "Kombinasi mimikri daun mati dan kejutan warna biru-oranye membuat pemangsa kehilangan jejak begitu ia kembali menutup sayap."
+        },
+        {
+          "question": "Selain nektar, cairan alami apa yang gemar diisap oleh Kallima inachus dewasa?",
+          "options": [
+            "Air laut asin",
+            "Getah kayu dan sari buah hutan yang mulai berfermentasi",
+            "Debu batu kapur kering"
+          ],
+          "correctIndex": 1,
+          "explanation": "Banyak kupu-kupu famili Nymphalidae memperoleh gula dan mineral dari buah jatuh di lantai hutan berkabut."
+        }
+      ]
+    },
+    "MRS_02": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Odonata",
+        "family": "Calopterygidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis tidak sempurna (Hemimetabola): nimfa akuatik (naiad) bernapas memakai tiga insang ekor di air rawa bersih sambil berburu jentik, lalu naik ke batang teratai untuk menetas menjadi capung jarum metalik.",
+      "ecologicalRoleSummary": "Predator alami jentik nyamuk di air (saat nimfa) dan serangga hama kecil di udara tepi rawa (saat dewasa).",
+      "microclimateReason": "Karena fase mudanya hidup di air rawa dan tubuh dewasanya tipis memanjang, rentang 22–28°C dengan 78–94% RH mencegah sayap serta membran tubuh cepat mengering.",
+      "conservationNote": "Pencemaran deterjen atau limbah pestisida di aliran air langsung memusnahkan fase nimfa akuatik sebelum sempat bersayap.",
+      "funFact": "Berbeda dari capung besar yang sayapnya selalu terlentang, capung jarum melipat sayapnya sejajar di atas punggung saat bertengger tenang.",
+      "anatomyHotspots": [
+        {
+          "id": "emerald_thorax",
+          "label": "Toraks Hijau Metalik Struktural",
+          "u": 0.36,
+          "v": 0.48,
+          "bioFunction": "Pantulan warna hijau zamrud akibat pembiasan struktur kutikula mikroskopis yang memikat pasangan di tepi aliran jernih."
+        },
+        {
+          "id": "sapphire_hindwings",
+          "label": "Sayap Belakang Warna Safir",
+          "u": 0.56,
+          "v": 0.34,
+          "bioFunction": "Sayap belakang jantan yang berkilau biru gelap dan dipakai dalam tarian udara di atas permukaan air."
+        },
+        {
+          "id": "slender_abdomen",
+          "label": "Abdomen Ramping Penyeimbang",
+          "u": 0.78,
+          "v": 0.56,
+          "bioFunction": "Ruas perut panjang ringan yang berfungsi sebagai kemudi presisi saat menyergap serangga kecil di udara."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Di mana fase nimfa (naiad) Capung Jarum Safir tumbuh sebelum menjadi dewasa?",
+          "options": [
+            "Di dalam aliran air jernih dan rawa beroksigen baik",
+            "Di dalam kayu mati puncak gunung kering",
+            "Di dalam kepompong sutra di dahan anggrek"
+          ],
+          "correctIndex": 0,
+          "explanation": "Odonata mengalami Hemimetabola dengan nimfa akuatik pemburu jentik yang sensitif terhadap polusi air."
+        },
+        {
+          "question": "Bagaimana ciri khas sikap istirahat sayap capung jarum dibanding capung sejati?",
+          "options": [
+            "Melipat sayap sejajar ke belakang di atas tubuh",
+            "Menggulung sayap ke dalam perut",
+            "Melepaskan sayap setelah mendarat"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sebagian besar capung jarum (Zygoptera) melipat keempat sayapnya rapat ke belakang sejajar abdomen saat hinggap."
+        }
+      ]
+    },
+    "AMB_01": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Coleoptera",
+        "family": "Buprestidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis sempurna (Holometabola): larva pipih memanjang menggali lorong bawah kulit kayu tua pohon damar selama setahun, membentuk pupa di ruang kayu, lalu muncul berkilau bagai permata zamrud di tajuk kanopi hangat.",
+      "ecologicalRoleSummary": "Penghuni kanopi pohon damar tua yang mendaur ulang cabang menua sekaligus mengonsumsi dedaunan muda kanopi sinar matahari.",
+      "microclimateReason": "Kumbang permata adalah pencinta hangat sejati (24–30°C, 60–80% RH); sinar matahari puncak kanopi memanaskan otot terbangnya sekaligus memantulkan kilau struktural elitra.",
+      "conservationNote": "Penebangan pohon tua kanopi memutus siklus hidup panjang larvanya, sementara cangkang metaliknya kerap diburu untuk kerajinan hias.",
+      "funFact": "Warna hijau metalik dan garis merahnya tidak berasal dari cat pigmen yang mudah pudar—melainkan kristal fotonik alami yang bertahan selamanya!",
+      "anatomyHotspots": [
+        {
+          "id": "photonic_elytra",
+          "label": "Elitra Kristal Fotonik Zamrud",
+          "u": 0.58,
+          "v": 0.44,
+          "bioFunction": "Lapisan kitin mikro-lamelar pemantul cahaya hijau-merah cemerlang tanpa pigmen yang membingungkan burung pemburu kanopi."
+        },
+        {
+          "id": "serrated_antennae",
+          "label": "Antena Sensor Getah Damar",
+          "u": 0.16,
+          "v": 0.50,
+          "bioFunction": "Antena bergerigi halus pendeteksi aroma pohon damar tua tempat betina meletakkan telur."
+        },
+        {
+          "id": "streamlined_pronotum",
+          "label": "Leher Aerodinamis Kanopi",
+          "u": 0.34,
+          "v": 0.46,
+          "bioFunction": "Bentuk peluru ramping yang mengurangi hambatan angin saat meluncur antar puncak pohon."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Dari mana asal kilau hijau zamrud cemerlang pada Kumbang Permata (Buprestidae)?",
+          "options": [
+            "Pembiasan cahaya oleh struktur nano kitin (pewarnaan struktural), bukan sekadar pigmen biasa",
+            "Debu lumut yang menempel di punggungnya",
+            "Cairan lampu fotofor di perutnya"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lapisan kitin mikroskopis memantulkan panjang gelombang cahaya tertentu sehingga berkilau seperti permata abadi."
+        },
+        {
+          "question": "Mengapa bioma Kanopi Damar Tua cocok untuk Chrysochroa fulgidissima?",
+          "options": [
+            "Suhu puncak tajuk lebih hangat (24–30°C) dengan pohon tua berlimpah untuk larvanya",
+            "Karena tidak ada sinar matahari sama sekali",
+            "Karena tanahnya terendam air es"
+          ],
+          "correctIndex": 0,
+          "explanation": "Kumbang permata sangat aktif saat suhu tajuk hangat terkena matahari dan bergantung pada pohon kayu keras tua."
+        }
+      ]
+    },
+    "AMB_02": {
+      "taxonomy": {
+        "className": "Insecta",
+        "order": "Phasmatodea",
+        "family": "Phasmatidae"
+      },
+      "lifecycleExplanation": "Mengalami metamorfosis tidak sempurna (Hemimetabola): telur mirip biji tumbuhan jatuh ke lantai hutan, menetas menjadi nimfa kecil yang memanjat ke kanopi dan berganti kulit berulang hingga mencapai panjang ranting dewasa.",
+      "ecologicalRoleSummary": "Spesies indikator kanopi primer yang membantu menjarangkan daun tajuk tua tanpa menggunduli pohon, sekaligus menjadi tolok ukur keutuhan pohon inang.",
+      "microclimateReason": "Karena permukaan tubuhnya sangat panjang dan ramping, kelembapan stabil 65–85% pada suhu 22–28°C krusial agar proses pelepasan kulit panjangnya berhasil tanpa cacat kaki.",
+      "conservationNote": "Fragmentasi kanopi hutan dan penggunaan insektisida angin memusnahkan spesies indikator pemanjat lambat ini dengan cepat.",
+      "funFact": "Bahkan saat angin bertiup pelan, Belalang Ranting akan berayun maju-mundur secara ritmis agar makin identik dengan dahan bergoyang!",
+      "anatomyHotspots": [
+        {
+          "id": "twig_thorax",
+          "label": "Mesotoraks Berbuku Seperti Ranting",
+          "u": 0.52,
+          "v": 0.46,
+          "bioFunction": "Ruas badan memanjang bertekstur kulit kayu yang menyembunyikan garis tubuh serangga sempurna di dahan damar."
+        },
+        {
+          "id": "outstretched_forelegs",
+          "label": "Kaki Depan Penyamaran Lurus",
+          "u": 0.24,
+          "v": 0.38,
+          "bioFunction": "Saat diam di siang hari, sepasang kaki depan diluruskan tepat di depan kepala membentuk ujung tunas dan menyembunyikan antena."
+        },
+        {
+          "id": "tactile_antennae",
+          "label": "Antena Nokturnal Kanopi",
+          "u": 0.14,
+          "v": 0.44,
+          "bioFunction": "Digunakan pada malam hari untuk meraba tepi daun muda kanopi saat mulai makan dengan aman dari burung."
+        }
+      ],
+      "fieldQuiz": [
+        {
+          "question": "Mengapa Belalang Ranting meluruskan kedua kaki depannya sejajar kepala pada siang hari?",
+          "options": [
+            "Menyamarkan bentuk kepala & antena sehingga siluetnya tampak seperti satu tangkai ranting utuh",
+            "Untuk memancing ikan di kolam rawa",
+            "Sebagai sayap peluncur berkecepatan tinggi"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lekukan di pangkal kaki depan Phasmatodea bahkan membentuk ceruk khusus untuk membungkus kepala saat penyamaran pasif."
+        },
+        {
+          "question": "Mengapa Belalang Ranting Damar berstatus Spesies Indikator di AMBER_CANOPY?",
+          "options": [
+            "Daya jelajahnya lambat & sangat sensitif terhadap pemotongan kanopi serta hilangnya kelembapan ecdysis",
+            "Karena berkembang biak setiap 5 menit",
+            "Karena bisa terbang melintasi samudra"
+          ],
+          "correctIndex": 0,
+          "explanation": "Serangga kanopi tak bersayap besar sulit berpindah bila pohon ditebang, menjadikannya penanda jujur kelestarian hutan kanopi."
+        }
+      ]
+    }
+  }
+}

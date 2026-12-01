@@ -1,0 +1,267 @@
+name: Build & Publish Release Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: 'Release Version Tag (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+      is_prerelease:
+        description: 'Mark as Pre-release'
+        type: boolean
+        default: false
+
+env:
+  GODOT_VERSION: "4.3"
+
+jobs:
+  verify:
+    name: Verify Tests & Asset Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python Dependencies
+        run: pip install pillow
+
+      - name: Setup Bun Environment
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install Node Dependencies
+        run: bun install
+
+      - name: Synchronize Runtime Assets
+        run: bun run sync:assets
+
+      - name: Run TypeScript Tests
+        run: bun run test
+
+  build-windows:
+    name: Build Windows Standalone (.zip)
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python & Sync Assets
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install pillow
+          python scripts/pipeline/sync_godot_assets.py
+
+      - name: Setup Godot & Export Templates
+        run: |
+          mkdir -p /opt/godot
+          curl -L -o /opt/godot/godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip /opt/godot/godot.zip -d /opt/godot/
+          sudo mv /opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+
+          # Setup export templates
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          curl -L -o /opt/godot/templates.tpz https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip /opt/godot/templates.tpz -d /opt/godot/templates/
+          mv /opt/godot/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - name: Export Windows Desktop Binary
+        run: |
+          mkdir -p builds/windows
+          godot --headless --path godot --export-release "Windows Desktop" ../builds/windows/TheAmberTerrarium.exe
+
+      - name: Package Windows Release Archive
+        run: |
+          cd builds/windows
+          cp ../../README.md ./README.txt || true
+          zip -r ../TheAmberTerrarium-Windows-x86_64.zip .
+          cd ../..
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheAmberTerrarium-Windows-x86_64
+          path: builds/TheAmberTerrarium-Windows-x86_64.zip
+          retention-days: 7
+
+  build-android:
+    name: Build Android Packages (.apk & .aab)
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Python & Sync Assets
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install pillow
+          python scripts/pipeline/sync_godot_assets.py
+
+      - name: Setup Godot & Export Templates
+        run: |
+          mkdir -p /opt/godot
+          curl -L -o /opt/godot/godot.zip https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip /opt/godot/godot.zip -d /opt/godot/
+          sudo mv /opt/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          curl -L -o /opt/godot/templates.tpz https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip /opt/godot/templates.tpz -d /opt/godot/templates/
+          mv /opt/godot/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+
+      - name: Setup Signing Keystore
+        id: keystore
+        run: |
+          mkdir -p builds/android
+          KEYSTORE_PATH="builds/android/release.keystore"
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "Using repository secret keystore..."
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$KEYSTORE_PATH"
+            echo "KEY_ALIAS=${{ secrets.ANDROID_KEY_ALIAS }}" >> $GITHUB_ENV
+            echo "KEY_PASS=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+          else
+            echo "Generating automated release signing key..."
+            keytool -genkey -v -keystore "$KEYSTORE_PATH" -alias "amber_release_key" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "amberterrarium" -keypass "amberterrarium" \
+              -dname "CN=The Amber Terrarium, OU=Game, O=Lembah Kabut Studio, C=ID"
+            echo "KEY_ALIAS=amber_release_key" >> $GITHUB_ENV
+            echo "KEY_PASS=amberterrarium" >> $GITHUB_ENV
+          fi
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> $GITHUB_ENV
+
+      - name: Export Android APK (Direct Mobile Install)
+        run: |
+          godot --headless --path godot --export-release "Android APK" ../builds/android/TheAmberTerrarium.apk
+
+      - name: Export Android AAB (Google Play Store Bundle)
+        run: |
+          godot --headless --path godot --export-release "Android" ../builds/android/TheAmberTerrarium.aab
+
+      - name: Upload Android Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheAmberTerrarium-Android-Packages
+          path: |
+            builds/android/TheAmberTerrarium.apk
+            builds/android/TheAmberTerrarium.aab
+          retention-days: 7
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Determine Release Tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "RELEASE_TAG=${{ github.event.inputs.version_tag }}" >> $GITHUB_OUTPUT
+            echo "IS_PRERELEASE=${{ github.event.inputs.is_prerelease }}" >> $GITHUB_OUTPUT
+          else
+            TAG_NAME="${GITHUB_REF#refs/tags/}"
+            echo "RELEASE_TAG=$TAG_NAME" >> $GITHUB_OUTPUT
+            echo "IS_PRERELEASE=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Download Windows Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: TheAmberTerrarium-Windows-x86_64
+          path: release_assets/
+
+      - name: Download Android Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: TheAmberTerrarium-Android-Packages
+          path: release_assets/
+
+      - name: Compute SHA256 Checksums
+        run: |
+          cd release_assets
+          sha256sum * > checksums.txt
+          cat checksums.txt
+          cd ..
+
+      - name: Create GitHub Release & Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.RELEASE_TAG }}
+          name: The Amber Terrarium ${{ steps.tag.outputs.RELEASE_TAG }}
+          prerelease: ${{ steps.tag.outputs.IS_PRERELEASE == 'true' }}
+          files: |
+            release_assets/TheAmberTerrarium.apk
+            release_assets/TheAmberTerrarium.aab
+            release_assets/TheAmberTerrarium-Windows-x86_64.zip
+            release_assets/checksums.txt
+          body: |
+            # 🌿 The Amber Terrarium — ${{ steps.tag.outputs.RELEASE_TAG }}
+
+            Selamat datang di rilis **The Amber Terrarium**! Game eksplorasi naturalist conservatory dan overworld pixel bioma siap dimainkan di perangkat **Android Mobile** dan **Windows Desktop**.
+
+            ---
+
+            ## 📥 Cara Instalasi di Android Mobile (1-Klik via GitHub)
+
+            1. **Unduh File APK:**
+               - Unduh file `TheAmberTerrarium.apk` langsung dari bagian **Assets** di bawah melalui browser HP Anda.
+            2. **Buka / Install APK:**
+               - Buka file yang telah diunduh dari notifikasi atau folder *Downloads*.
+               - Jika muncul peringatan *"Install unknown apps"* (*Izinkan instalasi dari sumber ini*), aktifkan izin tersebut di pengaturan HP (Settings > Security > Install Unknown Apps).
+            3. **Mainkan Game:**
+               - Buka ikon **The Amber Terrarium** di launcher HP Anda!
+               - Orientasi layar akan otomatis mengunci ke **Landscape**, dengan kontrol sentuh D-Pad / Joystick virtual dan layout safe-area notch.
+
+            ---
+
+            ## 💻 Cara Menjalankan di Windows Desktop
+
+            1. Unduh `TheAmberTerrarium-Windows-x86_64.zip`.
+            2. Ekstrak file zip ke folder mana saja di komputer Anda.
+            3. Klik dua kali `TheAmberTerrarium.exe` untuk memulai permainan. Tidak memerlukan instalasi tambahan.
+
+            ---
+
+            ## 📦 Aset Rilis Resmi (*Release Assets*)
+
+            | File | Target Platform | Deskripsi |
+            |---|---|---|
+            | `TheAmberTerrarium.apk` | **Android 8.0+ (ARM64 & ARM32)** | **Instalasi langsung di HP Android** (Sideloading) |
+            | `TheAmberTerrarium.aab` | **Google Play Console** | Android App Bundle untuk toko aplikasi resmi |
+            | `TheAmberTerrarium-Windows-x86_64.zip` | **Windows 10 / 11 (64-bit)** | Paket binary mandiri (standalone executable) |
+            | `checksums.txt` | **Security / Integrity** | Ringkasan hash SHA256 seluruh file biner |
+
+            ---
+            *Dibangun secara otomatis oleh GitHub Actions CI/CD Pipeline.*

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="MDW_02_charidotella_sexpunctata" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Charidotella sexpunctata — Anatomical Rigged Specimen</title>
+  <defs>
+    <pattern id="inkHatch" width="5" height="5" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#2B2118" stroke-width="0.6" stroke-opacity="0.22" />
+    </pattern>
+    <radialGradient id="beetleSheen" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="35%" stop-color="#FDE68A" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g id="perch">
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#2B2118" stroke-width="11" stroke-linecap="round" fill="none" />
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#7A5B43" stroke-width="7.5" stroke-linecap="round" fill="none" />
+    <path d="M182,146 C202,114 260,116 286,148 C254,168 206,163 182,146 Z" fill="#7CA360" stroke="#2B2118" stroke-width="1.8" />
+    <path d="M185,146 Q230,141 280,147" stroke="#2B2118" stroke-width="1" fill="none" opacity="0.55" />
+    <ellipse cx="228" cy="144" rx="44" ry="12" fill="#2B2118" opacity="0.2" />
+  </g>
+
+  <g id="beetle-body" data-pivot="228 132">
+    <g id="legs" stroke="#2B2118" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M202,118 L190,113 L184,120 L179,125" stroke-width="2.2" />
+      <path d="M254,116 L266,111 L272,118 L277,123" stroke-width="2.2" />
+      <path d="M196,132 L182,134 L178,143 L174,149" stroke-width="2.2" />
+      <path d="M260,130 L274,132 L278,141 L282,147" stroke-width="2.2" />
+      <path d="M208,144 L199,152 L197,158 L195,163" stroke-width="2.2" />
+      <path d="M250,142 L259,150 L261,156 L263,161" stroke-width="2.2" />
+    </g>
+    <g id="body">
+      <ellipse cx="228" cy="126" rx="49" ry="35" transform="rotate(-10 228 126)" fill="#FDE68A" fill-opacity="0.52" stroke="#2B2118" stroke-width="2.2" />
+      <ellipse cx="228" cy="122" rx="35" ry="25" transform="rotate(-10 228 122)" fill="#D97706" stroke="#2B2118" stroke-width="2" />
+      <ellipse cx="228" cy="122" rx="35" ry="25" transform="rotate(-10 228 122)" fill="url(#inkHatch)" />
+      <path d="M206,123 Q234,118 262,118" stroke="#2B2118" stroke-width="1.8" fill="none" />
+      <g fill="#78350F" stroke="#2B2118" stroke-width="0.7">
+        <circle cx="215" cy="112" r="3.6" /><circle cx="242" cy="109" r="3.6" />
+        <circle cx="219" cy="130" r="4" /><circle cx="246" cy="127" r="4" />
+        <circle cx="233" cy="114" r="2.8" /><circle cx="235" cy="133" r="2.8" />
+      </g>
+      <ellipse cx="226" cy="118" rx="38" ry="26" transform="rotate(-10 226 118)" fill="url(#beetleSheen)" />
+    </g>
+    <g id="head">
+      <circle cx="192" cy="126" r="7" fill="#78350F" stroke="#2B2118" stroke-width="1.8" />
+      <circle cx="189" cy="123" r="1.8" fill="#1C1917" />
+      <path id="ant-left" data-pivot="187 122" d="M187,122 Q174,110 165,113" stroke="#2B2118" stroke-width="1.4" fill="none" stroke-linecap="round" />
+      <path id="ant-right" data-pivot="186 129" d="M186,129 Q172,130 165,136" stroke="#2B2118" stroke-width="1.4" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

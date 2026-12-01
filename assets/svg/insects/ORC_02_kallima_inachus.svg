@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="ORC_02_kallima_inachus" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Kallima inachus — Oakleaf Butterfly Specimen</title>
+  <g id="leaf-body" data-pivot="168 124">
+    <path id="wing-near" data-pivot="164 114" d="M164,114 C192,66 238,88 228,136 C214,158 182,150 164,126 Z" fill="#92400E" stroke="#2B2118" stroke-width="2" />
+    <path id="wing-far" data-pivot="160 112" d="M160,112 C180,74 220,90 212,126 Z" fill="#2563EB" fill-opacity="0.7" stroke="#2B2118" stroke-width="1.6" />
+    <path id="ant-left" data-pivot="148 104" d="M148,104 Q134,86 124,84" stroke="#2B2118" stroke-width="1.8" fill="none" />
+  </g>
+</svg>

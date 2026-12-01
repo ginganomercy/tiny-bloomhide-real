@@ -1,0 +1,224 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/overworld/OverworldController.gd" id="1_ow"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MobileDPadOverlay.tscn" id="2_dpad"]
+[ext_resource type="PackedScene" path="res://scenes/ui/OverworldEncounterModal.tscn" id="3_modal"]
+[ext_resource type="Script" path="res://scripts/overworld/CircadianLighting2D.gd" id="4_circ"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InkDialogueBox.tscn" id="5_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MobileSettingsModal.tscn" id="6_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/QuitConfirmModal.tscn" id="7_quit"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_pill"]
+bg_color = Color(0.996, 0.984, 0.949, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.306, 0.173, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 12
+content_margin_top = 6
+content_margin_right = 12
+content_margin_bottom = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_btn"]
+bg_color = Color(0.549, 0.247, 0.145, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 6
+content_margin_right = 10
+content_margin_bottom = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sage_btn"]
+bg_color = Color(0.20, 0.43, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 6
+content_margin_right = 10
+content_margin_bottom = 6
+
+[node name="OverworldWorld" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_ow")
+
+[node name="GroundTileLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+
+[node name="DecorTileLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+
+[node name="WorldCollision" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="YSortActors" type="Node2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+texture_filter = 1
+
+[node name="CircadianLighting2D" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_circ")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="MobileDPadOverlay" parent="HudLayer" instance=ExtResource("2_dpad")]
+unique_name_in_owner = true
+
+[node name="TopMargin" type="MarginContainer" parent="HudLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+
+[node name="TopNavRow" type="HBoxContainer" parent="HudLayer/TopMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LocationBadge" type="PanelContainer" parent="HudLayer/TopMargin/TopNavRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_pill")
+
+[node name="LocationLabel" type="Label" parent="HudLayer/TopMargin/TopNavRow/LocationBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+theme_override_font_sizes/font_size = 12
+text = "Lembah Kabut"
+
+[node name="StatsBadge" type="PanelContainer" parent="HudLayer/TopMargin/TopNavRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_pill")
+
+[node name="StatsLabel" type="Label" parent="HudLayer/TopMargin/TopNavRow/StatsBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.21, 0.10, 1)
+theme_override_font_sizes/font_size = 12
+text = "H1 · 350k · 2/4"
+
+[node name="CompassBadge" type="PanelContainer" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_pill")
+
+[node name="CompassLabel" type="Label" parent="HudLayer/TopMargin/TopNavRow/CompassBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.25, 0.10, 1)
+theme_override_font_sizes/font_size = 12
+text = "🧭 ▲ 12m"
+
+[node name="Spacer" type="Control" parent="HudLayer/TopMargin/TopNavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MuteAudioBtn" type="Button" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud_pill")
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+text = "Audio"
+
+[node name="TimePhaseBtn" type="Button" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud_pill")
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+text = "Siang"
+
+[node name="TerrariumBtn" type="Button" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_sage_btn")
+text = "Terarium"
+
+[node name="LabShopBtn" type="Button" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud_btn")
+text = "Lab"
+
+[node name="CatalogBtn" type="Button" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud_btn")
+text = "Atlas"
+
+[node name="SettingsBtn" type="Button" parent="HudLayer/TopMargin/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud_btn")
+text = "⚙"
+
+[node name="PromptDock" type="CenterContainer" parent="HudLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -152.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PromptPanel" type="PanelContainer" parent="HudLayer/PromptDock"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_pill")
+
+[node name="PromptLabel" type="Label" parent="HudLayer/PromptDock/PromptPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+theme_override_font_sizes/font_size = 13
+text = "Pesan / Interaksi..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OverworldEncounterModal" parent="HudLayer" instance=ExtResource("3_modal")]
+unique_name_in_owner = true
+
+[node name="InkDialogueBox" parent="HudLayer" instance=ExtResource("5_dlg")]
+unique_name_in_owner = true
+
+[node name="MobileSettingsModal" parent="HudLayer" instance=ExtResource("6_settings")]
+unique_name_in_owner = true
+
+[node name="QuitConfirmModal" parent="HudLayer" instance=ExtResource("7_quit")]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="HudLayer/TopMargin/TopNavRow/MuteAudioBtn" to="." method="_on_toggle_audio_mute_pressed"]
+[connection signal="pressed" from="HudLayer/TopMargin/TopNavRow/TimePhaseBtn" to="." method="_on_cycle_time_phase_pressed"]
+[connection signal="pressed" from="HudLayer/TopMargin/TopNavRow/TerrariumBtn" to="." method="_on_open_terrarium_pressed"]
+[connection signal="pressed" from="HudLayer/TopMargin/TopNavRow/LabShopBtn" to="." method="_on_open_lab_shop_pressed"]
+[connection signal="pressed" from="HudLayer/TopMargin/TopNavRow/CatalogBtn" to="." method="_on_open_catalog_pressed"]
+[connection signal="pressed" from="HudLayer/TopMargin/TopNavRow/SettingsBtn" to="." method="_on_open_settings_pressed"]

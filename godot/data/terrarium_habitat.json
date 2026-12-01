@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "horizonY": 0.56,
+  "maxFloorY": 0.88,
+  "defaultFootAnchorV": 0.94,
+  "footAnchorBySpecies": {
+    "MDW_01": { "default": 0.984, "IDLE_PERCHED": 0.984, "WINGS_OPEN": 0.981, "FLIGHT_GLIDE": 0.68 },
+    "ORC_01": { "default": 0.985, "SWAY_REST": 0.986, "ALERT_GLANCE": 0.983, "STRIKE_DISPLAY": 0.983 },
+    "MSH_03": { "default": 0.966, "STEP_A": 0.966, "STEP_B": 0.966 },
+    "MDW_02": { "default": 0.967, "STEP_A": 0.967, "STEP_B": 0.967 },
+    "MSH_01": { "default": 0.965, "STEP_A": 0.965, "STEP_B": 0.965 },
+    "MRS_01": { "default": 0.967, "PERCHED_GLOW": 0.967, "FLIGHT_GLOW": 0.56 },
+    "MDW_03": { "default": 0.950, "IDLE_PERCHED": 0.950 },
+    "MSH_02": { "default": 0.966, "STEP_A": 0.966 },
+    "ORC_02": { "default": 0.975, "IDLE_PERCHED": 0.975 },
+    "MRS_02": { "default": 0.955, "IDLE_PERCHED": 0.955 },
+    "AMB_01": { "default": 0.966, "STEP_A": 0.966 },
+    "AMB_02": { "default": 0.980, "SWAY_REST": 0.980 }
+  },
+  "hardscapeProps": [
+    { "id": "back_conservatory_bg", "layer": "BACK", "texture": "assets/sprites/backgrounds/terrarium_conservatory_bg.webp" },
+    { "id": "host_lantana_left", "layer": "MID", "speciesRef": "MDW_01", "x": 0.145, "y": 0.455, "scale": 0.25 },
+    { "id": "shallow_dew_pool", "layer": "FLOOR", "center": [0.50, 0.85], "rx": 0.14, "ry": 0.036 }
+  ],
+  "walkableSplines": {
+    "BRANCH_ORCHID_PERCH": {
+      "species": ["ORC_01"],
+      "stages": ["IMAGO", "PUPA"],
+      "uMin": 0.24,
+      "uMax": 0.85,
+      "points": [
+        [0.67, 0.655],
+        [0.745, 0.60],
+        [0.815, 0.535],
+        [0.856, 0.44],
+        [0.885, 0.33]
+      ]
+    },
+    "LOG_BARK_MAIN": {
+      "species": ["MSH_03"],
+      "stages": ["IMAGO", "JUVENILE", "EGG"],
+      "uMin": 0.14,
+      "uMax": 0.84,
+      "points": [
+        [0.32, 0.548],
+        [0.41, 0.606],
+        [0.495, 0.668]
+      ]
+    },
+    "FOLIAGE_MEADOW_LEFT": {
+      "species": ["MDW_02"],
+      "stages": ["IMAGO", "JUVENILE", "EGG"],
+      "uMin": 0.12,
+      "uMax": 0.88,
+      "points": [
+        [0.17, 0.722],
+        [0.24, 0.732],
+        [0.31, 0.742]
+      ]
+    },
+    "MOSS_FLOOR_WIDE": {
+      "species": ["MSH_01", "MDW_02"],
+      "stages": ["IMAGO", "JUVENILE", "EGG"],
+      "uMin": 0.14,
+      "uMax": 0.86,
+      "points": [
+        [0.69, 0.75],
+        [0.77, 0.735],
+        [0.85, 0.705],
+        [0.91, 0.685]
+      ]
+    }
+  },
+  "airPerches": [
+    { "id": "lantana_top_a", "x": 0.115, "y": 0.375 },
+    { "id": "lantana_top_b", "x": 0.175, "y": 0.395 },
+    { "id": "arch_left_drift", "x": 0.39, "y": 0.27 },
+    { "id": "arch_mid_right", "x": 0.54, "y": 0.26 },
+    { "id": "orchid_buds_hover", "x": 0.79, "y": 0.24 },
+    { "id": "moss_pebble_right", "x": 0.72, "y": 0.55 }
+  ]
+}

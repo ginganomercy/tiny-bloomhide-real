@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="MDW_01_papilio_polytes" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Papilio polytes — Anatomical Rigged Specimen</title>
+  <defs>
+    <pattern id="inkHatch" width="5" height="5" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#2B2118" stroke-width="0.6" stroke-opacity="0.24" />
+    </pattern>
+    <pattern id="inkCross" width="6" height="6" patternTransform="rotate(-25)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2B2118" stroke-width="0.5" stroke-opacity="0.18" />
+      <line x1="0" y1="0" x2="6" y2="0" stroke="#2B2118" stroke-width="0.45" stroke-opacity="0.13" />
+    </pattern>
+  </defs>
+
+  <!-- Layer 1: Botanical Perch -->
+  <g id="perch">
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#2B2118" stroke-width="11" stroke-linecap="round" fill="none" />
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#7A5B43" stroke-width="7.5" stroke-linecap="round" fill="none" />
+    <path d="M182,146 C202,114 260,116 286,148 C254,168 206,163 182,146 Z" fill="#749B58" stroke="#2B2118" stroke-width="1.8" />
+    <path d="M185,146 Q230,141 280,147" stroke="#2B2118" stroke-width="1" fill="none" opacity="0.55" />
+    <ellipse cx="164" cy="147" rx="26" ry="4.5" fill="#2B2118" opacity="0.2" />
+  </g>
+
+  <!-- Layer 2: Far Wing (Pivot fixed at thorax socket x=166, y=112) -->
+  <g id="wing-far" data-pivot="166 112">
+    <path d="M166,112 C196,54 247,42 253,82 C256,108 214,122 166,118 Z" fill="#291E19" stroke="#2B2118" stroke-width="2" stroke-linejoin="round" />
+    <path d="M166,112 C196,54 247,42 253,82 C256,108 214,122 166,118 Z" fill="url(#inkHatch)" />
+    <path d="M166,116 C204,118 238,136 226,158 C222,168 230,175 224,182 C214,174 202,166 178,150 Z" fill="#291E19" stroke="#2B2118" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M174,104 L218,74 M176,110 L234,88 M178,116 L224,108" stroke="#FDE8D7" stroke-width="0.9" opacity="0.5" />
+    <circle cx="218" cy="148" r="4.5" fill="#E11D48" stroke="#2B2118" stroke-width="1" />
+  </g>
+
+  <!-- Layer 3: Articulated Gripping Legs (Femur -> Tibia -> Tarsus Claws) -->
+  <g id="legs" stroke="#2B2118" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M157,121 L152,132 L151,141 L147,146" stroke-width="2" />
+    <path d="M165,124 L163,134 L163,143 L159,147" stroke-width="2" />
+    <path d="M173,125 L177,135 L179,142 L184,145" stroke-width="2" />
+  </g>
+
+  <!-- Layer 4: Thorax & Segmented Abdomen -->
+  <g id="body">
+    <ellipse cx="160" cy="112" rx="7.2" ry="13.5" transform="rotate(-24 160 112)" fill="#2F241D" stroke="#2B2118" stroke-width="1.8" />
+    <path d="M164,122 Q184,142 199,144 Q182,130 170,118 Z" fill="#3E3026" stroke="#2B2118" stroke-width="1.6" />
+    <path d="M169,126 L173,123 M174,131 L178,128 M179,135 L183,132 M185,139 L188,136" stroke="#FDE8D7" stroke-width="0.85" opacity="0.55" />
+  </g>
+
+  <!-- Layer 5: Head, Proboscis & Socketed Antennae -->
+  <g id="head">
+    <circle cx="151" cy="98" r="5.6" fill="#2A2018" stroke="#2B2118" stroke-width="1.8" />
+    <circle cx="149" cy="97" r="2.6" fill="#18120E" />
+    <circle cx="148" cy="96" r="0.8" fill="#FFFFFF" opacity="0.8" />
+    <path id="proboscis" d="M149,103 Q144,108 147,111 Q150,111 149,108" stroke="#2B2118" stroke-width="1.2" fill="none" stroke-linecap="round" />
+    <g id="ant-left" data-pivot="148 95">
+      <path d="M148,95 Q128,74 114,72" stroke="#2B2118" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      <ellipse cx="113" cy="72" rx="2.6" ry="1.4" transform="rotate(15 113 72)" fill="#2B2118" />
+    </g>
+    <g id="ant-right" data-pivot="152 93">
+      <path d="M152,93 Q138,66 128,58" stroke="#2B2118" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      <ellipse cx="127" cy="57" rx="2.6" ry="1.4" transform="rotate(35 127 57)" fill="#2B2118" />
+    </g>
+  </g>
+
+  <!-- Layer 6: Near Wing (Pivot pinned strictly at thorax socket x=158, y=112) -->
+  <g id="wing-near" data-pivot="158 112">
+    <path d="M158,110 C144,38 78,24 72,74 C70,90 78,104 94,113 C114,124 138,122 158,116 Z" fill="#291E19" stroke="#2B2118" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M158,110 C144,38 78,24 72,74 C70,90 78,104 94,113 C114,124 138,122 158,116 Z" fill="url(#inkCross)" />
+    <path d="M155,109 C138,85 118,74 106,82 C112,96 132,106 154,111 Z" stroke="#FDE8D7" stroke-width="1.15" fill="none" opacity="0.72" />
+    <path d="M118,77 L96,46 M111,79 L82,58 M106,82 L75,74 M110,91 L76,92 M122,100 L92,109" stroke="#FDE8D7" stroke-width="1" fill="none" opacity="0.68" />
+    <ellipse cx="98" cy="62" rx="6.5" ry="3.8" transform="rotate(-22 98 62)" fill="#FDE8D7" />
+    <ellipse cx="89" cy="83" rx="5.5" ry="3.2" fill="#E11D48" />
+    <path d="M158,114 C122,124 94,146 104,174 C109,184 102,193 110,196 C118,186 130,180 146,164 C156,152 160,132 158,114 Z" fill="#291E19" stroke="#2B2118" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M155,120 L114,158 M155,126 L124,169 M156,132 L141,164" stroke="#FDE8D7" stroke-width="1" fill="none" opacity="0.68" />
+    <circle cx="116" cy="168" r="4.8" fill="#E11D48" stroke="#2B2118" stroke-width="1" />
+    <circle cx="130" cy="162" r="3.6" fill="#FDE8D7" stroke="#2B2118" stroke-width="1" />
+  </g>
+</svg>

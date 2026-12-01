@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WingspanMeshRigs schemaVersion="1">
+  <!-- Named Shader & Hierarchical Mesh Constants -->
+  <MeshConstants>
+    <Constant name="MESH_GRID_SUBDIVISIONS" value="64" unit="segments" />
+    <Constant name="PAPER_LUMA_THRESHOLD" value="0.94" unit="normalized" />
+    <Constant name="PAPER_CHROMA_TOLERANCE" value="0.10" unit="normalized" />
+    <Constant name="REACTIVE_BOOST_MULTIPLIER" value="2.10" unit="multiplier" />
+    <Constant name="DEFAULT_TAP_REACT_MS" value="1400" unit="milliseconds" />
+    <Constant name="MAX_RIG_BONES" value="6" unit="bones" />
+    <Constant name="POSE_BLEND_MS" value="220" unit="milliseconds" />
+    <Constant name="SPRING_DAMPING_HZ" value="9.5" unit="hertz" />
+  </MeshConstants>
+
+  <Specimens>
+    <!-- 1. Belalang Anggrek — Punggung Anggrek (Orchid Mist Ridge) -->
+    <Specimen id="ORC_01" speciesRef="ORC_01" title="Belalang Anggrek" scientific="Hymenopus coronatus" imagePath="assets/sprites/ORC_01_cutout.webp" width="896" height="1200">
+      <BiomeBackdrop biomeId="ORCHID_MIST_RIDGE" label="Punggung Anggrek · Kabut Pagi" bgTop="#EFE9F2" bgMid="#E6DAE8" bgBottom="#CDBECF" silhouetteColor="#8C7699" ambientTint="#F3DFEE" atmosphere="ORCHID_MIST" particleStyle="DEW_MIST" particleColor="#EC4899" />
+      <Bones>
+        <Bone id="orchid_feet_anchor" mode="RIGID" motion="BODY_BREATH" pinRoot="true" pivotX="0.53" pivotY="0.82" targetX="0.54" targetY="0.62" radius="0.30" ampDeg="1.4" freqHz="0.48" phase="0.0" squash="0.01" />
+        <Bone id="orchid_thorax_sway" mode="SOFT" motion="SWAY" parentId="orchid_feet_anchor" pivotX="0.55" pivotY="0.62" targetX="0.50" targetY="0.34" radius="0.34" ampDeg="3.6" freqHz="0.45" phase="0.2" squash="0.02" />
+        <Bone id="orchid_head" mode="SOFT" motion="HEAD_NOD" parentId="orchid_thorax_sway" pivotX="0.49" pivotY="0.28" targetX="0.48" targetY="0.18" radius="0.18" ampDeg="6.2" freqHz="0.72" phase="0.9" squash="0.01" />
+        <Bone id="head_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="orchid_head" pivotX="0.49" pivotY="0.22" targetX="0.49" targetY="0.08" radius="0.15" ampDeg="7.5" freqHz="1.40" phase="1.4" squash="0.0" />
+        <Bone id="forelegs_raptorial" mode="SOFT" motion="PREDATOR_LUNGE" parentId="orchid_thorax_sway" pivotX="0.46" pivotY="0.35" targetX="0.29" targetY="0.34" radius="0.22" ampDeg="7.4" freqHz="0.70" phase="0.5" squash="0.03" />
+      </Bones>
+    </Specimen>
+
+    <!-- 2. Kupu-kupu Ekor Layang — Padang Semanggi (Sunlit Meadow) -->
+    <Specimen id="MDW_01" speciesRef="MDW_01" title="Kupu-kupu Ekor Layang" scientific="Papilio polytes" imagePath="assets/sprites/MDW_01_cutout.webp" width="1024" height="1024">
+      <BiomeBackdrop biomeId="SUNLIT_MEADOW" label="Padang Semanggi · Sinar Pagi" bgTop="#FBF3D9" bgMid="#F0E2BA" bgBottom="#C9C58E" silhouetteColor="#748A4E" ambientTint="#FFF2CC" atmosphere="SUN_RAYS" particleStyle="GOLDEN_POLLEN" particleColor="#D97706" />
+      <Bones>
+        <Bone id="thorax_float" mode="RIGID" motion="BODY_BREATH" pivotX="0.44" pivotY="0.50" targetX="0.40" targetY="0.44" radius="0.25" ampDeg="1.9" freqHz="0.95" phase="0.0" squash="0.015" />
+        <Bone id="wing_upper_tip" mode="SOFT" motion="WING_FLAP" parentId="thorax_float" pivotX="0.46" pivotY="0.46" targetX="0.58" targetY="0.16" radius="0.36" ampDeg="4.5" freqHz="1.35" phase="0.0" squash="0.12" />
+        <Bone id="wing_lower_tail" mode="SOFT" motion="WING_FLAP" parentId="wing_upper_tip" pivotX="0.51" pivotY="0.53" targetX="0.78" targetY="0.60" radius="0.30" ampDeg="3.2" freqHz="1.35" phase="0.55" squash="0.06" />
+        <Bone id="head_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="thorax_float" pivotX="0.37" pivotY="0.45" targetX="0.26" targetY="0.30" radius="0.16" ampDeg="5.2" freqHz="1.45" phase="1.1" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 3. Kumbang Kura-kura Emas — Padang Semanggi (Sunlit Meadow) -->
+    <Specimen id="MDW_02" speciesRef="MDW_02" title="Kumbang Kura-kura Emas" scientific="Charidotella sexpunctata" imagePath="assets/sprites/MDW_02_cutout.webp" width="1024" height="1024">
+      <BiomeBackdrop biomeId="SUNLIT_MEADOW" label="Padang Semanggi · Daun Berembun" bgTop="#FBF3D9" bgMid="#F0E2BA" bgBottom="#C9C58E" silhouetteColor="#748A4E" ambientTint="#FFF2CC" atmosphere="SUN_RAYS" particleStyle="GOLDEN_POLLEN" particleColor="#D97706" />
+      <Bones>
+        <Bone id="beetle_rigid_dome" mode="RIGID" motion="STEP_CYCLE" pinRoot="true" pivotX="0.52" pivotY="0.54" targetX="0.52" targetY="0.36" radius="0.36" ampDeg="2.1" freqHz="1.05" phase="0.0" squash="0.015" />
+        <Bone id="head_peeker" mode="SOFT" motion="HEAD_NOD" parentId="beetle_rigid_dome" pivotX="0.34" pivotY="0.49" targetX="0.24" targetY="0.49" radius="0.16" ampDeg="4.2" freqHz="0.85" phase="0.4" squash="0.01" />
+        <Bone id="antennae_feelers" mode="SOFT" motion="ANTENNA_TWITCH" parentId="head_peeker" pivotX="0.28" pivotY="0.49" targetX="0.14" targetY="0.47" radius="0.15" ampDeg="6.8" freqHz="1.55" phase="0.9" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 4. Isopod Bebek Karet — Relung Lumut (Mossy Hollow) -->
+    <Specimen id="MSH_01" speciesRef="MSH_01" title="Isopod Bebek Karet" scientific="Cubaris sp. Rubber Ducky" imagePath="assets/sprites/MSH_01_cutout.webp" width="1200" height="896">
+      <BiomeBackdrop biomeId="MOSSY_HOLLOW" label="Relung Lumut · Kayu Lapuk" bgTop="#DCE5D8" bgMid="#C8D6C2" bgBottom="#9EB398" silhouetteColor="#445E46" ambientTint="#D7E8D1" atmosphere="BAMBOO_CANOPY" particleStyle="FOREST_SPORES" particleColor="#65A30D" />
+      <Bones>
+        <Bone id="isopod_rigid_shell" mode="RIGID" motion="STEP_CYCLE" pinRoot="true" pivotX="0.50" pivotY="0.58" targetX="0.48" targetY="0.38" radius="0.38" ampDeg="2.0" freqHz="1.15" phase="0.0" squash="0.02" />
+        <Bone id="ducky_hood" mode="SOFT" motion="HEAD_NOD" parentId="isopod_rigid_shell" pivotX="0.32" pivotY="0.48" targetX="0.20" targetY="0.46" radius="0.20" ampDeg="4.8" freqHz="0.90" phase="0.5" squash="0.01" />
+        <Bone id="antennae_elbow" mode="SOFT" motion="ANTENNA_TWITCH" parentId="ducky_hood" pivotX="0.25" pivotY="0.46" targetX="0.12" targetY="0.42" radius="0.16" ampDeg="7.2" freqHz="1.50" phase="0.6" squash="0.0" />
+        <Bone id="pleon_tail" mode="SOFT" motion="SWAY" parentId="isopod_rigid_shell" pivotX="0.65" pivotY="0.48" targetX="0.80" targetY="0.48" radius="0.22" ampDeg="3.2" freqHz="1.15" phase="1.4" squash="0.01" />
+      </Bones>
+    </Specimen>
+
+    <!-- 5. Kumbang Tanduk Kabuto — Relung Lumut (Mossy Hollow) -->
+    <Specimen id="MSH_03" speciesRef="MSH_03" title="Kumbang Tanduk Kabuto" scientific="Trypoxylus dichotomus" imagePath="assets/sprites/MSH_03_cutout.webp" width="1200" height="896">
+      <BiomeBackdrop biomeId="MOSSY_HOLLOW" label="Relung Lumut · Hutan Bambu" bgTop="#DCE5D8" bgMid="#C8D6C2" bgBottom="#9EB398" silhouetteColor="#445E46" ambientTint="#D7E8D1" atmosphere="BAMBOO_CANOPY" particleStyle="FOREST_SPORES" particleColor="#65A30D" />
+      <Bones>
+        <Bone id="beetle_rigid_stance" mode="RIGID" motion="STEP_CYCLE" pinRoot="true" pivotX="0.52" pivotY="0.60" targetX="0.54" targetY="0.38" radius="0.40" ampDeg="2.1" freqHz="0.85" phase="0.0" squash="0.015" />
+        <Bone id="pronotum_horn" mode="RIGID" motion="PREDATOR_LUNGE" parentId="beetle_rigid_stance" pivotX="0.43" pivotY="0.45" targetX="0.18" targetY="0.22" radius="0.30" ampDeg="5.6" freqHz="0.68" phase="0.6" squash="0.0" />
+        <Bone id="elytra_shell" mode="RIGID" motion="BODY_BREATH" parentId="beetle_rigid_stance" pivotX="0.52" pivotY="0.42" targetX="0.76" targetY="0.42" radius="0.28" ampDeg="1.9" freqHz="0.58" phase="1.2" squash="0.01" />
+        <Bone id="front_tarsus" mode="SOFT" motion="ANTENNA_TWITCH" parentId="pronotum_horn" pivotX="0.24" pivotY="0.40" targetX="0.14" targetY="0.36" radius="0.13" ampDeg="5.5" freqHz="1.45" phase="2.1" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 6. Kunang-kunang Sinkron — Rawa Lentera (Lantern Marsh) -->
+    <Specimen id="MRS_01" speciesRef="MRS_01" title="Kunang-kunang Sinkron" scientific="Pteroptyx malaccae" imagePath="assets/sprites/MRS_01_cutout.webp" width="1024" height="1024">
+      <BiomeBackdrop biomeId="LANTERN_MARSH" label="Rawa Lentera · Senja Malam" bgTop="#162532" bgMid="#203744" bgBottom="#0F1F26" silhouetteColor="#3F626E" ambientTint="#FDE68A" atmosphere="NIGHT_MARSH" particleStyle="FIREFLY_SPARKS" particleColor="#FDE047" />
+      <Bones>
+        <Bone id="firefly_hover_body" mode="RIGID" motion="BODY_BREATH" pivotX="0.46" pivotY="0.46" targetX="0.50" targetY="0.58" radius="0.30" ampDeg="2.4" freqHz="0.92" phase="0.0" squash="0.02" />
+        <Bone id="hindwing_flutter" mode="SOFT" motion="WING_FLAP" parentId="firefly_hover_body" pivotX="0.46" pivotY="0.40" targetX="0.75" targetY="0.35" radius="0.30" ampDeg="5.2" freqHz="3.80" phase="0.4" squash="0.10" />
+        <Bone id="elytra_cover" mode="RIGID" motion="WING_FLAP" parentId="firefly_hover_body" pivotX="0.45" pivotY="0.37" targetX="0.72" targetY="0.24" radius="0.24" ampDeg="2.8" freqHz="1.90" phase="0.1" squash="0.03" />
+        <Bone id="lantern_abdomen" mode="SOFT" motion="LANTERN_PULSE" parentId="firefly_hover_body" pivotX="0.52" pivotY="0.52" targetX="0.66" targetY="0.66" radius="0.22" ampDeg="2.6" freqHz="1.15" phase="0.7" squash="0.03" />
+        <Bone id="antennae_sense" mode="SOFT" motion="ANTENNA_TWITCH" parentId="firefly_hover_body" pivotX="0.34" pivotY="0.37" targetX="0.20" targetY="0.24" radius="0.16" ampDeg="6.4" freqHz="1.55" phase="1.1" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 7. Lebah Kayu Biru — Padang Semanggi -->
+    <Specimen id="MDW_03" speciesRef="MDW_03" title="Lebah Kayu Biru" scientific="Xylocopa caerulea" imagePath="assets/sprites/MDW_03_cutout.webp" width="640" height="395">
+      <BiomeBackdrop biomeId="SUNLIT_MEADOW" label="Padang Semanggi · Bunga Liar" bgTop="#FBF3D9" bgMid="#F0E2BA" bgBottom="#C9C58E" silhouetteColor="#748A4E" ambientTint="#FFF2CC" atmosphere="SUN_RAYS" particleStyle="GOLDEN_POLLEN" particleColor="#D97706" />
+      <Bones>
+        <Bone id="bee_thorax" mode="RIGID" motion="BODY_BREATH" pivotX="0.48" pivotY="0.52" targetX="0.48" targetY="0.44" radius="0.28" ampDeg="2.0" freqHz="1.0" phase="0.0" squash="0.015" />
+        <Bone id="bee_wing" mode="SOFT" motion="WING_FLAP" parentId="bee_thorax" pivotX="0.52" pivotY="0.40" targetX="0.72" targetY="0.22" radius="0.32" ampDeg="5.0" freqHz="3.2" phase="0.2" squash="0.08" />
+        <Bone id="bee_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="bee_thorax" pivotX="0.32" pivotY="0.44" targetX="0.18" targetY="0.36" radius="0.18" ampDeg="6.0" freqHz="1.6" phase="0.6" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 8. Kumbang Rusa Rahang — Relung Lumut -->
+    <Specimen id="MSH_02" speciesRef="MSH_02" title="Kumbang Rusa Rahang" scientific="Dorcus titanus" imagePath="assets/sprites/MSH_02_cutout.webp" width="640" height="346">
+      <BiomeBackdrop biomeId="MOSSY_HOLLOW" label="Relung Lumut · Kulit Kayu Tua" bgTop="#DCE5D8" bgMid="#C8D6C2" bgBottom="#9EB398" silhouetteColor="#445E46" ambientTint="#D7E8D1" atmosphere="BAMBOO_CANOPY" particleStyle="FOREST_SPORES" particleColor="#65A30D" />
+      <Bones>
+        <Bone id="stag_shell" mode="RIGID" motion="STEP_CYCLE" pinRoot="true" pivotX="0.54" pivotY="0.56" targetX="0.54" targetY="0.38" radius="0.38" ampDeg="2.0" freqHz="0.9" phase="0.0" squash="0.01" />
+        <Bone id="stag_mandibles" mode="RIGID" motion="PREDATOR_LUNGE" parentId="stag_shell" pivotX="0.34" pivotY="0.48" targetX="0.14" targetY="0.44" radius="0.24" ampDeg="5.2" freqHz="0.65" phase="0.4" squash="0.0" />
+        <Bone id="stag_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="stag_shell" pivotX="0.30" pivotY="0.42" targetX="0.20" targetY="0.32" radius="0.16" ampDeg="5.5" freqHz="1.4" phase="0.9" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 9. Kupu Sayap Daun — Punggung Anggrek -->
+    <Specimen id="ORC_02" speciesRef="ORC_02" title="Kupu Sayap Daun" scientific="Kallima inachus" imagePath="assets/sprites/ORC_02_cutout.webp" width="623" height="640">
+      <BiomeBackdrop biomeId="ORCHID_MIST_RIDGE" label="Punggung Anggrek · Ranting Daun" bgTop="#EFE9F2" bgMid="#E6DAE8" bgBottom="#CDBECF" silhouetteColor="#8C7699" ambientTint="#F3DFEE" atmosphere="ORCHID_MIST" particleStyle="DEW_MIST" particleColor="#EC4899" />
+      <Bones>
+        <Bone id="oakleaf_body" mode="RIGID" motion="BODY_BREATH" pinRoot="true" pivotX="0.46" pivotY="0.66" targetX="0.46" targetY="0.50" radius="0.28" ampDeg="1.8" freqHz="0.7" phase="0.0" squash="0.01" />
+        <Bone id="oakleaf_wing" mode="SOFT" motion="WING_FLAP" parentId="oakleaf_body" pivotX="0.50" pivotY="0.50" targetX="0.72" targetY="0.24" radius="0.36" ampDeg="4.2" freqHz="1.15" phase="0.3" squash="0.08" />
+        <Bone id="oakleaf_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="oakleaf_body" pivotX="0.36" pivotY="0.46" targetX="0.24" targetY="0.32" radius="0.18" ampDeg="4.8" freqHz="1.25" phase="0.7" squash="0.0" />
+      </Bones>
+    </Specimen>
+
+    <!-- 10. Capung Jarum Safir — Rawa Lentera -->
+    <Specimen id="MRS_02" speciesRef="MRS_02" title="Capung Jarum Safir" scientific="Neurobasis chinensis" imagePath="assets/sprites/MRS_02_cutout.webp" width="640" height="394">
+      <BiomeBackdrop biomeId="LANTERN_MARSH" label="Rawa Lentera · Aliran Air Jernih" bgTop="#162532" bgMid="#203744" bgBottom="#0F1F26" silhouetteColor="#3F626E" ambientTint="#BAE6FD" atmosphere="NIGHT_MARSH" particleStyle="FIREFLY_SPARKS" particleColor="#38BDF8" />
+      <Bones>
+        <Bone id="damsel_thorax" mode="RIGID" motion="BODY_BREATH" pivotX="0.42" pivotY="0.52" targetX="0.66" targetY="0.58" radius="0.30" ampDeg="2.0" freqHz="1.1" phase="0.0" squash="0.01" />
+        <Bone id="damsel_wings" mode="SOFT" motion="WING_FLAP" parentId="damsel_thorax" pivotX="0.46" pivotY="0.44" targetX="0.72" targetY="0.24" radius="0.32" ampDeg="4.8" freqHz="2.4" phase="0.2" squash="0.06" />
+        <Bone id="damsel_abdomen" mode="SOFT" motion="SWAY" parentId="damsel_thorax" pivotX="0.56" pivotY="0.56" targetX="0.86" targetY="0.62" radius="0.26" ampDeg="3.2" freqHz="0.95" phase="0.5" squash="0.01" />
+      </Bones>
+    </Specimen>
+
+    <!-- 11. Kumbang Permata Zamrud — Kanopi Damar Tua (Amber Canopy) -->
+    <Specimen id="AMB_01" speciesRef="AMB_01" title="Kumbang Permata Zamrud" scientific="Chrysochroa fulgidissima" imagePath="assets/sprites/AMB_01_cutout.webp" width="640" height="482">
+      <BiomeBackdrop biomeId="AMBER_CANOPY" label="Kanopi Damar Tua · Sinar Resin" bgTop="#FEF3C7" bgMid="#FDE68A" bgBottom="#D97706" silhouetteColor="#78350F" ambientTint="#FEF08A" atmosphere="SUN_RAYS" particleStyle="GOLDEN_POLLEN" particleColor="#F59E0B" />
+      <Bones>
+        <Bone id="jewel_carapace" mode="RIGID" motion="STEP_CYCLE" pinRoot="true" pivotX="0.52" pivotY="0.56" targetX="0.52" targetY="0.42" radius="0.38" ampDeg="2.0" freqHz="1.05" phase="0.0" squash="0.015" />
+        <Bone id="jewel_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="jewel_carapace" pivotX="0.28" pivotY="0.46" targetX="0.16" targetY="0.42" radius="0.16" ampDeg="6.2" freqHz="1.5" phase="0.8" squash="0.0" />
+        <Bone id="jewel_elytra" mode="SOFT" motion="BODY_BREATH" parentId="jewel_carapace" pivotX="0.58" pivotY="0.54" targetX="0.78" targetY="0.58" radius="0.28" ampDeg="2.4" freqHz="1.1" phase="0.3" squash="0.02" />
+      </Bones>
+    </Specimen>
+
+    <!-- 12. Belalang Ranting Damar — Kanopi Damar Tua (Amber Canopy) -->
+    <Specimen id="AMB_02" speciesRef="AMB_02" title="Belalang Ranting Damar" scientific="Phobaeticus serratipes" imagePath="assets/sprites/AMB_02_cutout.webp" width="640" height="350">
+      <BiomeBackdrop biomeId="AMBER_CANOPY" label="Kanopi Damar Tua · Ranting Tinggi" bgTop="#FEF3C7" bgMid="#FDE68A" bgBottom="#D97706" silhouetteColor="#78350F" ambientTint="#FEF08A" atmosphere="SUN_RAYS" particleStyle="GOLDEN_POLLEN" particleColor="#F59E0B" />
+      <Bones>
+        <Bone id="stick_trunk" mode="RIGID" motion="BODY_BREATH" pinRoot="true" pivotX="0.54" pivotY="0.58" targetX="0.48" targetY="0.46" radius="0.34" ampDeg="1.8" freqHz="0.52" phase="0.0" squash="0.01" />
+        <Bone id="stick_sway" mode="SOFT" motion="SWAY" parentId="stick_trunk" pivotX="0.40" pivotY="0.48" targetX="0.22" targetY="0.38" radius="0.28" ampDeg="4.2" freqHz="0.48" phase="0.5" squash="0.01" />
+        <Bone id="stick_antennae" mode="SOFT" motion="ANTENNA_TWITCH" parentId="stick_trunk" pivotX="0.26" pivotY="0.44" targetX="0.12" targetY="0.34" radius="0.18" ampDeg="5.0" freqHz="1.2" phase="0.8" squash="0.0" />
+      </Bones>
+    </Specimen>
+  </Specimens>
+
+  <!-- 3 Bold-Ink Chibi NPC Portraits (Act I Vertical Slice) -->
+  <Characters>
+    <Character id="NPC_mira" name="Dr. Mira Halim" role="Peneliti Ekologi Muda" imagePath="assets/sprites/characters/NPC_mira_cutout.webp" quote="Kalau spesimen hidupnya cukup, dewan kota tak bisa lagi menyangkal nilai lembah ini!" />
+    <Character id="NPC_bram" name="Pak Bram" role="Pengrajin Terarium Tua" imagePath="assets/sprites/characters/NPC_bram_cutout.webp" quote="Terarium yang baik itu seperti rumah—hangat, lembab secukupnya, dan sabar menunggu." />
+    <Character id="NPC_sekar" name="Bu Sekar" role="Pemilik Toko Kue &amp; Kebun Herbal" imagePath="assets/sprites/characters/NPC_sekar_cutout.webp" quote="Sejak penyerbuk kembali, bunga telang dan madu kebunku mekar dua kali lebih wangi." />
+  </Characters>
+</WingspanMeshRigs>

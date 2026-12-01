@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="ORC_01_hymenopus_coronatus" viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+  <title>Hymenopus coronatus — Anatomical Rigged Specimen</title>
+  <defs>
+    <pattern id="inkHatch" width="5" height="5" patternTransform="rotate(38)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#2B2118" stroke-width="0.6" stroke-opacity="0.22" />
+    </pattern>
+  </defs>
+
+  <!-- Layer 1: Botanical Perch -->
+  <g id="perch">
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#2B2118" stroke-width="11" stroke-linecap="round" fill="none" />
+    <path d="M-10,188 Q105,152 248,142 Q295,138 320,126" stroke="#7A5B43" stroke-width="7.5" stroke-linecap="round" fill="none" />
+    <ellipse cx="172" cy="152" rx="30" ry="5.5" fill="#2B2118" opacity="0.2" />
+  </g>
+
+  <!-- Layer 2: Rigged Mantis Root (Anchor at branch contact x=170, y=150) -->
+  <g id="mantis-body" data-pivot="170 150">
+    <!-- Back Petal Walking Legs -->
+    <g id="legs-back">
+      <path d="M174,121 C198,108 220,120 218,140 C203,142 188,134 176,127 Z" fill="#EC4899" stroke="#2B2118" stroke-width="1.6" />
+      <path d="M218,139 L226,144 L230,143 M226,144 L228,147" stroke="#2B2118" stroke-width="1.5" fill="none" stroke-linecap="round" />
+      <path d="M167,123 C142,115 124,129 128,146 C142,146 155,135 165,127 Z" fill="#EC4899" stroke="#2B2118" stroke-width="1.6" />
+      <path d="M128,145 L121,150 L117,149 M121,150 L120,154" stroke="#2B2118" stroke-width="1.5" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Segmented Petal Abdomen -->
+    <g id="abdomen">
+      <path d="M164,121 C194,96 228,108 219,141 C202,158 175,148 164,132 Z" fill="#FBCFE8" stroke="#2B2118" stroke-width="1.9" />
+      <path d="M164,121 C194,96 228,108 219,141 C202,158 175,148 164,132 Z" fill="url(#inkHatch)" />
+      <g stroke="#831843" stroke-width="1.1" fill="none" opacity="0.7">
+        <path d="M172,122 Q184,116 192,126" /><path d="M179,117 Q193,113 203,124" />
+        <path d="M187,114 Q202,114 212,126" /><path d="M174,133 Q191,134 205,144" />
+      </g>
+    </g>
+
+    <!-- Foreground Petal Walking Legs -->
+    <g id="legs-front">
+      <path d="M163,124 C143,132 138,150 152,156 C162,150 166,136 165,127 Z" fill="#FBCFE8" stroke="#2B2118" stroke-width="1.8" />
+      <path d="M151,155 L146,162 L141,164 M146,162 L148,166" stroke="#2B2118" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      <path d="M171,124 C188,135 190,152 178,156 C168,150 167,136 169,127 Z" fill="#FBCFE8" stroke="#2B2118" stroke-width="1.8" />
+      <path d="M178,155 L182,162 L187,163 M182,162 L181,166" stroke="#2B2118" stroke-width="1.6" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Prothorax -->
+    <g id="thorax">
+      <path d="M164,122 L149,80 L158,77 L170,119 Z" fill="#FBCFE8" stroke="#2B2118" stroke-width="1.9" />
+      <path d="M162,108 Q174,104 176,116 Q168,118 163,114 Z" fill="#EC4899" stroke="#2B2118" stroke-width="1.2" />
+    </g>
+
+    <!-- Raptorial Forelegs (Shoulder Pivot x=152, y=85) -->
+    <g id="forelegs-raptorial" data-pivot="152 85">
+      <path d="M154,84 L138,94" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M138,94 C124,80 124,66 134,66 C140,74 142,84 138,94 Z" fill="#EC4899" stroke="#2B2118" stroke-width="1.5" />
+      <path d="M150,86 L134,98" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+      <path d="M134,98 C117,84 115,67 126,64 C134,71 138,85 134,98 Z" fill="#FBCFE8" stroke="#2B2118" stroke-width="1.7" />
+      <path d="M124,72 l-3,-2 M122,78 l-3.5,-1.5 M123,84 l-3,-1 M126,90 l-3,-0.5" stroke="#2B2118" stroke-width="1.1" stroke-linecap="round" />
+      <path d="M126,64 L138,83" stroke="#2B2118" stroke-width="2.1" stroke-linecap="round" />
+      <path d="M138,83 L143,89 L146,87" stroke="#2B2118" stroke-width="1.2" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Head, Compound Eyes, Ocelli & Antennae -->
+    <g id="head">
+      <polygon points="136,61 161,56 151,78" fill="#FBCFE8" stroke="#2B2118" stroke-width="1.9" stroke-linejoin="round" />
+      <ellipse cx="136" cy="62" rx="4.2" ry="4.8" transform="rotate(-18 136 62)" fill="#831843" stroke="#2B2118" stroke-width="1.3" />
+      <circle cx="135" cy="60.5" r="1.2" fill="#FFFFFF" opacity="0.85" />
+      <ellipse cx="160" cy="57" rx="4.2" ry="4.8" transform="rotate(15 160 57)" fill="#831843" stroke="#2B2118" stroke-width="1.3" />
+      <circle cx="159" cy="55.5" r="1.2" fill="#FFFFFF" opacity="0.85" />
+      <path id="ant-left" data-pivot="144 59" d="M144,59 Q131,37 117,33" stroke="#2B2118" stroke-width="1.3" fill="none" stroke-linecap="round" />
+      <path id="ant-right" data-pivot="151 57" d="M151,57 Q152,33 163,26" stroke="#2B2118" stroke-width="1.3" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "maxTerrariumDimensionPx": 640,
+  "totalPoseWebpBytes": 1442092,
+  "maxBundleBytes": 3145728,
+  "sharedStages": {
+    "egg_lepidoptera": "assets/sprites/shared/egg_lepidoptera.webp",
+    "egg_beetle_cluster": "assets/sprites/shared/egg_beetle_cluster.webp",
+    "stage_caterpillar": "assets/sprites/shared/stage_caterpillar.webp",
+    "stage_mantis_nymph": "assets/sprites/shared/stage_mantis_nymph.webp",
+    "stage_beetle_grub": "assets/sprites/shared/stage_beetle_grub.webp",
+    "stage_isopod_baby": "assets/sprites/shared/stage_isopod_baby.webp",
+    "stage_chrysalis": "assets/sprites/shared/stage_chrysalis.webp"
+  },
+  "speciesSprites": {
+    "MDW_01": {
+      "behavior": "FLYER_GLIDE",
+      "hostPlant": "assets/sprites/MDW_01/host_lantana.webp",
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_lepidoptera.webp",
+        "JUVENILE": "assets/sprites/shared/stage_caterpillar.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "IDLE_PERCHED",
+      "imagoPoses": {
+        "IDLE_PERCHED": "assets/sprites/MDW_01/imago_perched.webp",
+        "WINGS_OPEN": "assets/sprites/MDW_01/imago_wings_open.webp",
+        "FLIGHT_GLIDE": "assets/sprites/MDW_01/imago_flight.webp"
+      }
+    },
+    "ORC_01": {
+      "behavior": "AMBUSH_STALKER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_lepidoptera.webp",
+        "JUVENILE": "assets/sprites/shared/stage_mantis_nymph.webp"
+      },
+      "defaultPose": "SWAY_REST",
+      "imagoPoses": {
+        "SWAY_REST": "assets/sprites/ORC_01/imago_sway.webp",
+        "ALERT_GLANCE": "assets/sprites/ORC_01/imago_alert.webp",
+        "STRIKE_DISPLAY": "assets/sprites/ORC_01/imago_strike.webp"
+      }
+    },
+    "MSH_03": {
+      "behavior": "PATROL_CRAWLER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_beetle_grub.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "STEP_A",
+      "imagoPoses": {
+        "STEP_A": "assets/sprites/MSH_03/imago_step_a.webp",
+        "STEP_B": "assets/sprites/MSH_03/imago_step_b.webp"
+      }
+    },
+    "MDW_02": {
+      "behavior": "PATROL_CRAWLER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_beetle_grub.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "STEP_A",
+      "imagoPoses": {
+        "STEP_A": "assets/sprites/MDW_02/imago_step_a.webp",
+        "STEP_B": "assets/sprites/MDW_02/imago_step_b.webp"
+      }
+    },
+    "MSH_01": {
+      "behavior": "PATROL_CRAWLER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_isopod_baby.webp"
+      },
+      "defaultPose": "STEP_A",
+      "imagoPoses": {
+        "STEP_A": "assets/sprites/MSH_01/imago_step_a.webp",
+        "STEP_B": "assets/sprites/MSH_01/imago_step_b.webp"
+      }
+    },
+    "MRS_01": {
+      "behavior": "FLYER_GLIDE",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_beetle_grub.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "PERCHED_GLOW",
+      "imagoPoses": {
+        "PERCHED_GLOW": "assets/sprites/MRS_01/imago_perched_glow.webp",
+        "FLIGHT_GLOW": "assets/sprites/MRS_01/imago_flight_glow.webp"
+      }
+    },
+    "MDW_03": {
+      "behavior": "FLYER_GLIDE",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_beetle_grub.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "IDLE_PERCHED",
+      "imagoPoses": {
+        "IDLE_PERCHED": "assets/sprites/MDW_03/imago_perched.webp"
+      }
+    },
+    "MSH_02": {
+      "behavior": "PATROL_CRAWLER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_beetle_grub.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "STEP_A",
+      "imagoPoses": {
+        "STEP_A": "assets/sprites/MSH_02/imago_step_a.webp"
+      }
+    },
+    "ORC_02": {
+      "behavior": "AMBUSH_STALKER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_lepidoptera.webp",
+        "JUVENILE": "assets/sprites/shared/stage_caterpillar.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "IDLE_PERCHED",
+      "imagoPoses": {
+        "IDLE_PERCHED": "assets/sprites/ORC_02/imago_perched.webp"
+      }
+    },
+    "MRS_02": {
+      "behavior": "FLYER_GLIDE",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_lepidoptera.webp",
+        "JUVENILE": "assets/sprites/shared/stage_mantis_nymph.webp"
+      },
+      "defaultPose": "IDLE_PERCHED",
+      "imagoPoses": {
+        "IDLE_PERCHED": "assets/sprites/MRS_02/imago_perched.webp"
+      }
+    },
+    "AMB_01": {
+      "behavior": "PATROL_CRAWLER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_beetle_cluster.webp",
+        "JUVENILE": "assets/sprites/shared/stage_beetle_grub.webp",
+        "PUPA": "assets/sprites/shared/stage_chrysalis.webp"
+      },
+      "defaultPose": "STEP_A",
+      "imagoPoses": {
+        "STEP_A": "assets/sprites/AMB_01/imago_step_a.webp"
+      }
+    },
+    "AMB_02": {
+      "behavior": "AMBUSH_STALKER",
+      "hostPlant": null,
+      "stages": {
+        "EGG": "assets/sprites/shared/egg_lepidoptera.webp",
+        "JUVENILE": "assets/sprites/shared/stage_mantis_nymph.webp"
+      },
+      "defaultPose": "SWAY_REST",
+      "imagoPoses": {
+        "SWAY_REST": "assets/sprites/AMB_02/imago_sway.webp"
+      }
+    }
+  }
+}

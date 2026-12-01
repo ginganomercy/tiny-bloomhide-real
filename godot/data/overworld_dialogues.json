@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "npcs": {
+    "NPC_sekar": {
+      "displayName": "Bu Sekar",
+      "role": "Pemilik Toko Kue & Kebun Herbal",
+      "portraitPath": "res://assets/sprites/characters/NPC_sekar_cutout.webp",
+      "greetingsByTime": {
+        "DAY": "Kebun bunga timur sedang bermekaran! Kupu-kupu ekor layang (Papilio polytes) suka mengisap nektar Lantana di siang hari.",
+        "DUSK": "Menjelang senja penyerbuk mulai beristirahat di balik daun. Jangan lupa semprot embun terariummu!",
+        "NIGHT": "Malam sudah larut—kebun bunga tidur, tapi rawa lentera di selatan justru menyala terang."
+      }
+    },
+    "NPC_bram": {
+      "displayName": "Pak Bram",
+      "role": "Pengrajin Terarium Tua",
+      "portraitPath": "res://assets/sprites/characters/NPC_bram_cutout.webp",
+      "greetingsByTime": {
+        "DAY": "Di barat ada Relung Lumut penuh kayu lapuk—tempat kumbang tanduk dan isopod mengurai serasah hutan.",
+        "DUSK": "Kayu lapuk menyimpan kelembapan lama. Kalau ada kumbang Uncommon, bawalah kepadaku untuk memperluas rak terarium!",
+        "NIGHT": "Kumbang tanduk Kabuto sering lebih aktif saat gelap turun di balik kulit kayu."
+      }
+    },
+    "NPC_mira": {
+      "displayName": "Dr. Mira Halim",
+      "role": "Peneliti Ekologi Muda",
+      "portraitPath": "res://assets/sprites/characters/NPC_mira_cutout.webp",
+      "greetingsByTime": {
+        "DAY": "Punggung Anggrek di utara rumah Belalang Anggrek—spesies indikator yang hanya muncul subur jika ekosistem pulih >= 80%!",
+        "DUSK": "Perhatikan kelembapan terarium Belalang Anggrek (70–85% RH) agar proses ganti kulit nimfa lancar.",
+        "NIGHT": "Saat malam di Rawa Lentera selatan, sinyal cahaya Kunang-kunang Sinkron (Pteroptyx malaccae) bisa diamati dengan jelas."
+      }
+    },
+    "NPC_darmawan": {
+      "displayName": "Tuan Darmawan",
+      "role": "Pengembang Properti & Kolektor Pribadi",
+      "portraitPath": "",
+      "greetingsByTime": {
+        "DAY": "Spesimen Rare dalam bingkai kaca bernilai tinggi di galeri kota. Tawaranku 4x lipat masih berlaku.",
+        "DUSK": "Pikirkan baik-baik: dana renovasi cepat atau idealismemu menjaga lembah ini.",
+        "NIGHT": "Bahkan malam hari pun kolektor bersedia membayar mahal untuk kilau serangga langka."
+      }
+    }
+  }
+}

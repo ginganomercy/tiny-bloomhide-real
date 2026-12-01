@@ -1,0 +1,391 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/TerrariumSceneController.gd" id="1_ctrl"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pollen"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 320, 1)
+gravity = Vector3(4, -8, 0)
+scale_min = 2.0
+scale_max = 4.2
+color = Color(0.996, 0.953, 0.78, 0.42)
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+colors = PackedColorArray(0.824, 0.878, 0.788, 1, 0.694, 0.784, 0.671, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+bg_color = Color(0.996, 0.984, 0.949, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.451, 0.306, 0.173, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 12
+content_margin_top = 6
+content_margin_right = 12
+content_margin_bottom = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dock"]
+bg_color = Color(0.996, 0.984, 0.949, 0.90)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.678, 0.592, 0.467, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 10
+content_margin_top = 4
+content_margin_right = 10
+content_margin_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_navbtn"]
+bg_color = Color(0.549, 0.247, 0.145, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 4
+content_margin_right = 10
+content_margin_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sagebtn"]
+bg_color = Color(0.20, 0.43, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 4
+content_margin_right = 10
+content_margin_bottom = 4
+
+[node name="TerrariumMain" type="Node2D"]
+script = ExtResource("1_ctrl")
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="SkyBackdrop" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(20, 11.25)
+texture = SubResource("GradientTexture2D_sky")
+
+[node name="BackMossLayer" type="Node2D" parent="."]
+
+[node name="HostPlantLayer" type="Node2D" parent="."]
+
+[node name="RockForegroundLayer" type="Node2D" parent="."]
+
+[node name="DriftwoodBranchLayer" type="Node2D" parent="."]
+
+[node name="BranchOrchidPath" type="Path2D" parent="."]
+
+[node name="MossFloorPath" type="Path2D" parent="."]
+
+[node name="CreaturesYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ForegroundGrassLayer" type="Node2D" parent="."]
+
+[node name="PollenParticles" type="GPUParticles2D" parent="."]
+position = Vector2(640, 360)
+amount = 24
+process_material = SubResource("ParticleProcessMaterial_pollen")
+lifetime = 4.5
+preprocess = 2.0
+
+[node name="ConservatorySunLight" type="DirectionalLight2D" parent="."]
+rotation = 0.55
+color = Color(1, 0.96, 0.88, 1)
+energy = 0.03
+
+[node name="SimTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="TopHudLayer" type="CanvasLayer" parent="."]
+
+[node name="TopMargin" type="MarginContainer" parent="TopHudLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 68.0
+grow_horizontal = 1
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+
+[node name="TopRow" type="HBoxContainer" parent="TopHudLayer/TopMargin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TerrariumBadge" type="PanelContainer" parent="TopHudLayer/TopMargin/TopRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HeaderStatsLabel" type="Label" parent="TopHudLayer/TopMargin/TopRow/TerrariumBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+theme_override_font_sizes/font_size = 12
+text = "Hari 1 · 350 Koin · 2/4"
+
+[node name="ClimateBadge" type="PanelContainer" parent="TopHudLayer/TopMargin/TopRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="ClimateRow" type="HBoxContainer" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TempMinusBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+text = "-1°"
+
+[node name="TempLabel" type="Label" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.21, 0.10, 1)
+theme_override_font_sizes/font_size = 13
+text = "25°C"
+
+[node name="TempPlusBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+text = "+1°"
+
+[node name="Sep" type="Label" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.45, 0.35, 1)
+text = "|"
+
+[node name="HumMinusBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+text = "-5%"
+
+[node name="HumidityLabel" type="Label" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.42, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+text = "72% RH"
+
+[node name="HumPlusBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+text = "+5%"
+
+[node name="Spacer" type="Control" parent="TopHudLayer/TopMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MuteAudioBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_colors/font_color = Color(0.28, 0.20, 0.11, 1)
+text = "Audio"
+
+[node name="TickFastBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_colors/font_color = Color(0.28, 0.20, 0.11, 1)
+text = "+60d"
+
+[node name="OverworldBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sagebtn")
+text = "Peta"
+
+[node name="LabShopBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+custom_minimum_size = Vector2(52, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
+text = "Lab"
+
+[node name="CatalogBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+custom_minimum_size = Vector2(58, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
+text = "Atlas"
+
+[node name="BottomMargin" type="MarginContainer" parent="TopHudLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -78.0
+grow_horizontal = 1
+grow_vertical = 0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BottomDock" type="PanelContainer" parent="TopHudLayer/BottomMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dock")
+
+[node name="DockHBox" type="HBoxContainer" parent="TopHudLayer/BottomMargin/BottomDock"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpecimenScroll" type="ScrollContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox"]
+custom_minimum_size = Vector2(320, 44)
+layout_mode = 2
+size_flags_vertical = 4
+vertical_scroll_mode = 0
+
+[node name="SpecimenStrip" type="HBoxContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecimenScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="SpecInfoVBox" type="VBoxContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox"]
+clip_contents = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="SelectedTitleLabel" type="Label" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecInfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "Pilih serangga di terarium..."
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="StatsStatusRow" type="HBoxContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecInfoVBox"]
+clip_contents = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SelectedStatsLabel" type="Label" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecInfoVBox/StatsStatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.27, 0.20, 1)
+theme_override_font_sizes/font_size = 11
+text = "Hidrasi: -- · Kenyang: --"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ClimateReasonLabel" type="Label" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecInfoVBox/StatsStatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.46, 0.25, 1)
+theme_override_font_sizes/font_size = 11
+text = "Iklim Ideal ✓"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="GrowthProgress" type="ProgressBar" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecInfoVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="CareButtons" type="HBoxContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="MistBtn" type="Button" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons"]
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
+text = "Embun"
+
+[node name="FeedBtn" type="Button" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons"]
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
+text = "Pakan"
+
+[node name="MorphFeedBtn" type="Button" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons"]
+custom_minimum_size = Vector2(68, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
+text = "Morf (-35)"
+
+[node name="InfoAtlasBtn" type="Button" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sagebtn")
+text = "? Atlas"
+
+[node name="EvolutionModal" type="CenterContainer" parent="TopHudLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalCard" type="PanelContainer" parent="TopHudLayer/EvolutionModal"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="ModalVBox" type="VBoxContainer" parent="TopHudLayer/EvolutionModal/ModalCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EvoTitleLabel" type="Label" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
+theme_override_font_sizes/font_size = 18
+text = "Catatan Metamorfosis!"
+
+[node name="EvoBodyLabel" type="Label" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "Penjelasan siklus hidup..."
+autowrap_mode = 2
+
+[node name="EvoCloseBtn" type="Button" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
+text = "Oke, Lanjutkan Mengamati"
+
+[connection signal="timeout" from="SimTimer" to="." method="_on_sim_timer_timeout"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/TempMinusBtn" to="." method="_on_temp_minus_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/TempPlusBtn" to="." method="_on_temp_plus_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/HumMinusBtn" to="." method="_on_hum_minus_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/HumPlusBtn" to="." method="_on_hum_plus_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/MuteAudioBtn" to="." method="_on_toggle_audio_mute_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/TickFastBtn" to="." method="_on_fast_forward_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/OverworldBtn" to="." method="_on_open_overworld_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/LabShopBtn" to="." method="_on_open_lab_shop_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/CatalogBtn" to="." method="_on_open_catalog_pressed"]
+[connection signal="pressed" from="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons/MistBtn" to="." method="_on_mist_selected_pressed"]
+[connection signal="pressed" from="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons/FeedBtn" to="." method="_on_feed_selected_pressed"]
+[connection signal="pressed" from="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons/MorphFeedBtn" to="." method="_on_morph_feed_selected_pressed"]
+[connection signal="pressed" from="TopHudLayer/BottomMargin/BottomDock/DockHBox/CareButtons/InfoAtlasBtn" to="." method="_on_open_selected_in_atlas_pressed"]
+[connection signal="pressed" from="TopHudLayer/EvolutionModal/ModalCard/ModalVBox/EvoCloseBtn" to="." method="_on_close_evolution_modal_pressed"]
