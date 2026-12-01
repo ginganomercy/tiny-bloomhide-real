@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "build": "tsc",
-    "test": "tsc && node --test dist/tests",
+    "test": "tsc && node scripts/run_ts_tests.mjs",
     "preview": "tsc && node scripts/dev-server.mjs",
     "sync:assets": "python scripts/pipeline/sync_godot_assets.py",
     "build:icons": "python scripts/pipeline/build_logo_assets.py",
