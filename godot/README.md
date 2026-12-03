@@ -62,7 +62,7 @@ Cocok karena Node.js sudah terinstal di workspace ini:
 
 ## 3. Cara Membuat Gerakan Lebih Halus Lagi di Godot 4 (`Skeleton2D` / `Spine 2D`)
 
-Sistem yang sudah terpasang di `godot/` saat ini memakai **`wingspan_creature_rig.gdshader` + `InsectCreature2D.gd`** (otomatis menggerakkan sayap/antena/pegas ketuk + Rarity shader bahkan untuk sprite tunggal). Untuk level animasi **terbaik (anatomi persendian penuh)**:
+Sistem yang sudah terpasang di `godot/` saat ini memakai **`wingspan_creature_rig.gdshader` + `scripts/entities/InsectCreature2D.gd`** (otomatis menggerakkan sayap/antena/pegas ketuk + Rarity shader bahkan untuk sprite tunggal). Seluruh full-screen `.tscn` kini berada di `scenes/screens/` dan overlay reusable berada di `scenes/ui/`. Untuk level animasi **terbaik (anatomi persendian penuh)**:
 
 1. **Pisahkan Bagian Tubuh di Krita / Photoshop:** ekspor `body.png`, `head.png`, `wing_top.png`, `wing_bottom.png`, `leg_a.png` transparan, lalu pasang di node **`Skeleton2D` + `Bone2D` + `Polygon2D` + `SkeletonModification2DFABRIK` (IK)** langsung di Godot 4 — *atau* rig di **Spine 2D / DragonBones**.
 2. **Pasang `AnimationTree` (State Machine):** buat state `Idle`, `Walk`, `Fly`, `TapStrike` dengan *crossfade blend time* `0.22s`.

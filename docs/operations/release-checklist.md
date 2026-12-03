@@ -1,7 +1,7 @@
-# Release Checklist — *The Amber Terrarium* (v1.0.0 Production Release)
+# Release Checklist — *Tiny Bloomhide* (Production Release)
 
 ## 1. Spesifikasi Target & Kompatibilitas Mobile
-- **Resolusi Kanonis:** `1280×720` Mobile Landscape (`stretch/mode = "canvas_items"`, `aspect = "expand"`, `2d/snap/snap_2d_transforms_to_pixel = true`).
+- **Resolusi Kanonis:** `1280×720` Mobile Landscape (`stretch/mode = "canvas_items"`, `aspect = "expand"`, `physics_interpolation = true`).
 - **Target Renderer:** `gl_compatibility` (OpenGL ES 3.0 / ANGLE) — mencegah GPU TDR crashes pada integrated GPUs (Intel HD 620 & mobile Mali/Adreno).
 - **Aksesibilitas Sentuh & Safe Area:**
   - `TOUCH_TARGET_MIN_PX = 44` pada seluruh tombol navigasi HUD, kontrol Terarium, D-Pad/Joystick overlay, dan modal.
@@ -27,8 +27,8 @@
 ---
 
 ## 3. Suite Verifikasi Otomatis Wajib (Semua Wajib PASS)
-1. `bun run test` — 27 suite TypeScript pengujian aturan domain, breeding genetik, save atomik, resiliensi siklus hidup, dan kebersihan repositori.
-2. `bun run test:godot` (`python scripts/run_godot_tests.py`) — Seluruh 18 suite headless Godot Engine:
+1. `bun run test` — 42 suite TypeScript (`128` test) untuk aturan domain, breeding genetik, save atomik, resiliensi siklus hidup, dan kebersihan codebase (`codebase-hygiene.test.ts`).
+2. `bun run test:godot` (`python scripts/run_godot_tests.py`) — Seluruh 23 suite headless Godot Engine (`unit/`, `integration/`, `pipeline/`):
    - `unit/test_game_state_service.gd`: Save state atomik, registri XML, zero-permadeath, backup `.bak`
    - `integration/test_catalog_atlas_scene.gd`: Katalog & Atlas 12 spesies, hotspot UV, kuis entomologi
    - `integration/test_expedition_scene.gd`: Ekspedisi, vitalitas bioma, pelepasan konservasi

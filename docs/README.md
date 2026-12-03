@@ -70,11 +70,14 @@ bun run test:godot
 bun run verify:all
 ```
 
+### Rilis Binary & Download
+- Rilis resmi dipublikasikan melalui `.github/workflows/release.yml` di [GitHub Releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases) dengan memicu tag `v*` (`git tag v1.0.1 && git push origin v1.0.1`) atau **Actions → Build & Publish Release Packages → Run workflow**.
+
 ### Dokumen Operasional (`docs/operations/`)
-- [github-actions-cicd-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/github-actions-cicd-guide.md) — Pipeline CI/CD GitHub Actions (Windows & Android APK/AAB terpisah) serta panduan sideloading Android.
-- [android-keystore-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/android-keystore-guide.md) — Pembuatan RSA keytool, konfigurasi CI/CD secrets, dan Google Play App Signing.
-- [release-checklist.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/release-checklist.md) — Checklist rilis v1.0.0 (target sentuh 44px, safe-area margin 12px, anggaran WebP, Play Console).
+- [github-actions-cicd-guide.md](operations/github-actions-cicd-guide.md) — Pipeline CI/CD GitHub Actions (Windows & Android APK/AAB terpisah) serta panduan sideloading Android.
+- [android-keystore-guide.md](operations/android-keystore-guide.md) — Pembuatan RSA keytool, konfigurasi CI/CD secrets, dan Google Play App Signing.
+- [release-checklist.md](operations/release-checklist.md) — Checklist rilis v1.0.0 (target sentuh 44px, safe-area margin 12px, anggaran WebP, Play Console).
 
 ### Arsip Perencanaan (`docs/planning/`)
-- [sprint-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprint-plan.md), [sprint-plan-overworld-v2.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprint-plan-overworld-v2.md), [sprint-22-motion-polish-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprint-22-motion-polish-plan.md)
-- [sprite-expansion-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprite-expansion-plan.md), [terrarium-habitat-sprint-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/terrarium-habitat-sprint-plan.md), [playtest-vertical-slice-report.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/playtest-vertical-slice-report.md)
+- [sprint-plan.md](planning/sprint-plan.md), [sprint-plan-overworld-v2.md](planning/sprint-plan-overworld-v2.md), [sprint-22-motion-polish-plan.md](planning/sprint-22-motion-polish-plan.md)
+- [sprite-expansion-plan.md](planning/sprite-expansion-plan.md), [terrarium-habitat-sprint-plan.md](planning/terrarium-habitat-sprint-plan.md), [playtest-vertical-slice-report.md](planning/playtest-vertical-slice-report.md)

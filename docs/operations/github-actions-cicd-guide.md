@@ -48,11 +48,11 @@ Pipeline dibagi menjadi dua workflow otomatis di direktori `.github/workflows/`:
 Pemain atau penguji tidak perlu menunggu persetujuan toko aplikasi. Game dapat langsung dipasang ke HP Android:
 
 ### Langkah 1: Unduh File APK
-1. Buka halaman GitHub repositori proyek Anda di browser HP (Chrome / Firefox / Samsung Internet).
-2. Masuk ke tab **Releases** (atau buka `https://github.com/<owner>/<repo>/releases`).
+1. Buka halaman GitHub repositori proyek di browser HP (Chrome / Firefox / Samsung Internet).
+2. Masuk ke tab **Releases** ([https://github.com/ginganomercy/tiny-bloomhide-real/releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases)).
 3. Pada rilis terbaru, gulir ke bagian **Assets**.
 4. Ketuk dan unduh file:
-   **`TheAmberTerrarium.apk`**
+   **`TheAmberTerrarium.apk`** (atau tautan langsung: `https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TheAmberTerrarium.apk`).
 
 ### Langkah 2: Izinkan Pemasangan (*Install Unknown Apps*)
 1. Setelah unduhan selesai, ketuk notifikasi unduhan atau buka file melalui aplikasi **Files / Download**.
@@ -106,17 +106,19 @@ Jika Anda ingin biner `.apk` dan `.aab` ditandatangani menggunakan sertifikat ri
 
 ## 🚀 6. Cara Memicu Rilis Otomatis
 
-### Opsi A: Mendorong Git Tag (Otomatis)
-Cukup buat tag rilis baru dan push ke GitHub:
+### Opsi A: Mendorong Git Tag Baru (Otomatis)
+Buat tag versi baru (atau hapus tag lama yang gagal lebih dulu bila ingin memakai ulang nama tag) lalu push ke GitHub:
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.0.1
+git push origin v1.0.1
 ```
-Pipeline akan otomatis berjalan, memvalidasi 100% test, membangun binary Windows & Android, dan membuat halaman GitHub Release siap unduh.
+> **Catatan bila tag sudah pernah dipakai sebelum CI diperbaiki (mis. `v1.0.0` pada commit lama):** jangan langsung `git tag v1.0.0` tanpa memindahkannya; gunakan tag baru seperti `v1.0.1`, atau hapus tag lama dulu (`git push origin --delete v1.0.0 && git tag -d v1.0.0`) sebelum membuat tag baru pada commit terbaru.
 
-### Opsi B: Pemicu Manual via GitHub Web UI
-1. Buka tab **Actions** di repositori GitHub Anda.
-2. Di panel kiri, klik **Build & Publish Release Packages**.
-3. Klik tombol **Run workflow**.
+### Opsi B: Pemicu Manual via GitHub Web UI / CLI
+1. Buka tab **Actions** di repositori GitHub → pilih **Build & Publish Release Packages** → **Run workflow**.
+2. Atau lewat GitHub CLI:
+```bash
+gh workflow run release.yml -f version_tag=v1.0.1 -f is_prerelease=false
+```
 4. Masukkan tag versi (contoh: `v1.0.0`) dan centang apakah ini *pre-release*.
 5. Klik tombol hijau **Run workflow**.
