@@ -30,6 +30,7 @@ var needle_u: float = 0.5
 @onready var modal_status_label: Label = %ModalStatusLabel
 
 
+## Loads sprite manifest paths for post-capture specimen preview rendering.
 func _ready() -> void:
 	if FileAccess.file_exists(MANIFEST_JSON_PATH):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST_JSON_PATH))
@@ -45,6 +46,7 @@ func _process(delta: float) -> void:
 		net_needle.anchor_right = needle_u
 
 
+## Opens the wild encounter capture modal for a biome and populates ecological identification clues.
 func open_for_biome(gs: Node, biome_id: String, bait_tag: String, time_of_day: String, is_sneaking: bool) -> Dictionary:
 	var res: Dictionary = gs.preview_expedition_encounter(biome_id, bait_tag, time_of_day)
 	if not bool(res.get("ok", false)):
@@ -81,6 +83,7 @@ func open_for_biome(gs: Node, biome_id: String, bait_tag: String, time_of_day: S
 	return {"ok": true}
 
 
+## Records the player's species identification guess and grants clue purity feedback.
 func select_clue_species(opt_id: String, target_sp_id: String) -> void:
 	if clue_answered:
 		return
@@ -95,6 +98,7 @@ func _on_swing_net_pressed() -> void:
 	swing_with_needle(needle_u)
 
 
+## Resolves the capture attempt using the timing needle position and commits the wild catch.
 func swing_with_needle(u_val: float) -> Dictionary:
 	if active_encounter.is_empty():
 		return {"ok": false}

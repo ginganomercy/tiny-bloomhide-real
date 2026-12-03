@@ -1,7 +1,11 @@
-# 🌐 WebGL2 Standalone Preview Prototypes
+# 🌐 [LEGACY ARCHIVE] WebGL2 Standalone Preview Prototypes
 
-Direktori ini berisi prototipe eksperimental berbasis WebGL2 mandiri (HTML/Canvas) yang dibuat pada fase eksplorasi awal sebelum transisi ke Godot 4.
+> [!NOTE]
+> **Status Arsip:** Direktori ini berisi prototipe eksperimental WebGL2 (HTML/Canvas) dari fase eksplorasi awal sebelum migrasi penuh ke **Godot Engine 4.7**. Kode game produksi utama berada di direktori [godot/](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/godot/README.md).
 
-## Catatan:
-- Game komersial utama berada di direktori `godot/` (engine runtime utama).
-- Halaman prototipe web ini dapat dibuka secara lokal menggunakan perintah `bun run preview` (port 8080) untuk melihat studi visual pose anatomi dan simulator terarium di browser.
+## Catatan Pengembang
+- Tidak digunakan dalam build rilis mobile/desktop Godot.
+- Tetap dipertahankan sebagai referensi visual interaktif dan dapat dibuka secara lokal lewat server dev legacy:
+  ```bash
+  bun run preview
+  ```

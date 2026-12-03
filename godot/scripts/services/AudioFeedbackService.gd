@@ -27,6 +27,7 @@ var sfx_volume_pct: int = DEFAULT_SFX_VOL_PCT
 var bgm_volume_pct: int = DEFAULT_BGM_VOL_PCT
 
 
+## Initializes pooled audio players, synthesizes procedural SFX, and binds GameStateService signals.
 func _ready() -> void:
 	_build_sfx_pool()
 	_synthesize_acoustic_bank()
@@ -113,6 +114,7 @@ func _make_tone_wav(freqs: Array, duration_sec: float, amp: float, with_breath_n
 	return wav
 
 
+## Pulls mute state and SFX/BGM volumes from GameStateService and applies them to the mixer.
 func sync_from_game_state() -> void:
 	var gs := _get_game_state()
 	if not gs or not gs.has_method("get_audio_settings"):
@@ -125,6 +127,7 @@ func sync_from_game_state() -> void:
 	audio_settings_changed.emit(cfg)
 
 
+## Temporarily ducks or restores audio output when the OS app window loses focus.
 func mute_on_focus_loss(lost: bool) -> void:
 	focus_lost_muted = lost
 	_apply_mixer_volumes()
@@ -142,6 +145,7 @@ func _apply_mixer_volumes() -> void:
 		bgm_player.volume_db = bgm_db
 
 
+## Toggles global mute state via GameStateService when available, or locally as fallback.
 func toggle_mute() -> Dictionary:
 	var gs := _get_game_state()
 	if gs and gs.has_method("toggle_audio_mute"):
@@ -151,6 +155,7 @@ func toggle_mute() -> Dictionary:
 	return {"isMuted": is_muted, "sfxVolumePct": sfx_volume_pct, "bgmVolumePct": bgm_volume_pct}
 
 
+## Persists and applies new mute flag and SFX/BGM volume percentages (0-100).
 func set_volumes(new_muted: bool, new_sfx_pct: int, new_bgm_pct: int) -> Dictionary:
 	var gs := _get_game_state()
 	if gs and gs.has_method("set_audio_settings"):
@@ -162,10 +167,12 @@ func set_volumes(new_muted: bool, new_sfx_pct: int, new_bgm_pct: int) -> Diction
 	return {"isMuted": is_muted, "sfxVolumePct": sfx_volume_pct, "bgmVolumePct": bgm_volume_pct}
 
 
+## Returns a compact HUD toggle label reflecting the current mute state.
 func get_mute_button_label() -> String:
 	return "Mute" if is_muted else "Audio"
 
 
+## Plays a grass or stone footstep SFX subject to MIN_STEP_SFX_INTERVAL_SEC cooldown throttling.
 func play_step(on_grass: bool = true) -> bool:
 	var now_ms: int = Time.get_ticks_msec()
 	var min_ms: int = int(round(MIN_STEP_SFX_INTERVAL_SEC * 1000.0))
@@ -175,6 +182,7 @@ func play_step(on_grass: bool = true) -> bool:
 	return play_sfx("STEP_GRASS" if on_grass else "STEP_STONE")
 
 
+## Plays a named cue from the procedural sound bank using a round-robin player pool.
 func play_sfx(cue_id: String) -> bool:
 	if not sfx_bank.has(cue_id):
 		return false
@@ -193,6 +201,7 @@ func play_sfx(cue_id: String) -> bool:
 	return true
 
 
+## Plays a celebratory acoustic jingle for specimen evolution or Atlas badge unlock.
 func play_jingle(kind: String) -> bool:
 	return play_sfx("JINGLE_BADGE" if kind == "BADGE" else "JINGLE_EVOLVE")
 

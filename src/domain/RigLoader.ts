@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import { parseXmlDocument, XmlNode } from "../infrastructure/XmlParser";
 
+/** Skinning falloff mode applied by the vertex deformation rig shader. */
 export type BoneSkinMode = "SOFT" | "RIGID";
 
+/** Procedural animation motion pattern supported per anatomical rig bone. */
 export type BoneMotionType =
   | "SWAY"
   | "PREDATOR_LUNGE"
@@ -14,8 +16,10 @@ export type BoneMotionType =
   | "STEP_CYCLE"
   | "LANTERN_PULSE";
 
+/** Biome atmospheric visual preset rendered behind specimens. */
 export type BiomeAtmosphereType = "ORCHID_MIST" | "SUN_RAYS" | "BAMBOO_CANOPY" | "NIGHT_MARSH";
 
+/** Global mesh subdivision, paper cutout luma, and spring constants from XML. */
 export interface MeshRigConstants {
   readonly MESH_GRID_SUBDIVISIONS: number;
   readonly PAPER_LUMA_THRESHOLD: number;
@@ -27,6 +31,7 @@ export interface MeshRigConstants {
   readonly SPRING_DAMPING_HZ: number;
 }
 
+/** Parallax color ramp and particle style definition for a specimen biome backdrop. */
 export interface BiomeBackdropSpec {
   readonly biomeId: string;
   readonly label: string;
@@ -40,6 +45,7 @@ export interface BiomeBackdropSpec {
   readonly particleColorHex: string;
 }
 
+/** Hierarchical bone transform and oscillation parameters in normalized [0, 1] UV coordinates. */
 export interface RigBoneSpec {
   readonly id: string;
   readonly mode: BoneSkinMode;
@@ -57,6 +63,7 @@ export interface RigBoneSpec {
   readonly squash: number;
 }
 
+/** Complete sprite dimensions, biome backdrop, and skeletal rig for one display specimen. */
 export interface SpecimenMeshRig {
   readonly id: string;
   readonly speciesRef: string;
@@ -69,6 +76,7 @@ export interface SpecimenMeshRig {
   readonly bones: readonly RigBoneSpec[];
 }
 
+/** Metadata and portrait asset descriptor for a story NPC. */
 export interface CharacterPortraitSpec {
   readonly id: string;
   readonly name: string;
@@ -77,6 +85,7 @@ export interface CharacterPortraitSpec {
   readonly quote: string;
 }
 
+/** Top-level parsed Wingspan rig registry loaded from data/wingspan_rigs.xml. */
 export interface WingspanRigRegistry {
   readonly schemaVersion: number;
   readonly constants: MeshRigConstants;

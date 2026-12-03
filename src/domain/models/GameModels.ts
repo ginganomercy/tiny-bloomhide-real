@@ -1,9 +1,17 @@
+/**
+ * Core domain models, value objects, and persisted save contracts for Tiny Bloomhide.
+ */
+
+/** Rarity classification governing drop weight, pricing multiplier, and morph styling. */
 export type RarityTier = "COMMON" | "UNCOMMON" | "RARE" | "EPIC" | "MYTHIC";
 
+/** Developmental pathway determining whether an insect transitions through a PUPA stage. */
 export type MetamorphosisType = "HOLOMETABOLA" | "HEMIMETABOLA";
 
+/** Discrete biological maturity stage within an insect instance's life cycle. */
 export type LifecycleStage = "EGG" | "JUVENILE" | "PUPA" | "IMAGO" | "ELDER";
 
+/** Ecological trait tags used for order matching, habitat synergy, and encyclopedia filtering. */
 export type EcologyTag =
   | "POLLINATOR"
   | "DECOMPOSER"
@@ -18,6 +26,7 @@ export type EcologyTag =
   | "SHADE"
   | "INDICATOR";
 
+/** Explorable ecosystem identifiers across Lembah Kabut and nearby habitats. */
 export type BiomeId =
   | "SUNLIT_MEADOW"
   | "MOSSY_HOLLOW"
@@ -25,9 +34,13 @@ export type BiomeId =
   | "LANTERN_MARSH"
   | "AMBER_CANOPY";
 
+/** Atmospheric weather state affecting encounter ambiance and hydration decay. */
 export type WeatherType = "CLEAR" | "MISTY" | "RAINY";
+
+/** Circadian phase governing lighting tints and nocturnal species spawns. */
 export type TimeOfDay = "DAY" | "DUSK" | "NIGHT";
 
+/** Global tuning thresholds loaded from data/species_registry.xml. */
 export interface BalanceConstants {
   readonly MAX_OFFLINE_GROWTH_SEC: number;
   readonly CARE_SPEED_MULTIPLIER: number;
@@ -47,6 +60,7 @@ export interface BalanceConstants {
   readonly REGULER_CUSTOMER_INTERVAL_SEC: number;
 }
 
+/** Normalized anatomical anchor point for procedural wing/limb rigging. */
 export interface JointPivotSpec {
   readonly id: string;
   readonly x: number;
@@ -55,6 +69,7 @@ export interface JointPivotSpec {
   readonly note: string;
 }
 
+/** Palette and iridescence configuration for a rarity color morph of a species. */
 export interface MorphVariantSpec {
   readonly rarity: RarityTier;
   readonly label: string;
@@ -65,6 +80,7 @@ export interface MorphVariantSpec {
   readonly iridescent: boolean;
 }
 
+/** Immutable biological, economic, and rigging blueprint for a registered insect species. */
 export interface SpeciesDefinition {
   readonly speciesId: string;
   readonly biomeId: BiomeId;
@@ -87,6 +103,7 @@ export interface SpeciesDefinition {
   readonly morphs: Readonly<Partial<Record<RarityTier, MorphVariantSpec>>>;
 }
 
+/** Mutable runtime specimen owned by the player inside the conservatory or breeding lab. */
 export interface InsectInstance {
   readonly instanceId: string;
   readonly speciesId: string;
@@ -106,6 +123,7 @@ export interface InsectInstance {
   readonly isWildCaught: boolean;
 }
 
+/** Micro-climate conditions and specimen slot cap for the player's active terrarium. */
 export interface TerrariumEnvironment {
   readonly terrariumId: string;
   readonly tempC: number;
@@ -113,17 +131,20 @@ export interface TerrariumEnvironment {
   readonly capacitySlots: number;
 }
 
+/** Sequential failed-breed counters driving deterministic rarity pity guarantees. */
 export interface PityCounterState {
   readonly rareFailures: number;
   readonly epicFailures: number;
   readonly mythicFailures: number;
 }
 
+/** Snapshot of ecological health score for a single biome. */
 export interface BiomeVitalityState {
   readonly biomeId: BiomeId;
   readonly vitalityScore: number;
 }
 
+/** Commissioned buyer request specifying tag, rarity, or species criteria and moral flags. */
 export interface CustomerOrder {
   readonly orderId: string;
   readonly customerName: string;
@@ -134,6 +155,7 @@ export interface CustomerOrder {
   readonly exactSpeciesId: string | null;
 }
 
+/** Persisted narrative progression, NPC trust scores, and Act I moral choice resolution. */
 export interface StoryProgressSnapshot {
   readonly currentDay: number;
   readonly completedChapterIds: readonly string[];
@@ -142,6 +164,7 @@ export interface StoryProgressSnapshot {
   readonly darmawanUnlocked: boolean;
 }
 
+/** Root JSON-serializable save payload persisted atomically between sessions. */
 export interface GameSaveState {
   readonly schemaVersion: number;
   readonly lastActiveEpochSec: number;

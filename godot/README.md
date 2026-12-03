@@ -1,6 +1,6 @@
-# The Amber Terrarium — Godot 4.3+ & MCP Animation Workflow Guide
+# Tiny Bloomhide — Godot 4.7+ & MCP Animation Workflow Guide
 
-Folder `godot/` adalah proyek **Godot 4.3+ Mobile Landscape (`1280×720`)** yang sudah dilengkapi sistem gerakan langsung di engine (*Shader Vertex FK + `Path2D` + `Tween` Bezier + `GPUParticles2D` + `PointLight2D` + Squash-and-Stretch*).
+Folder `godot/` adalah proyek **Tiny Bloomhide** (*Godot 4.7+ Mobile Landscape `1280×720`*) yang sudah dilengkapi sistem gerakan langsung di engine (*Shader Vertex FK + `Path2D` + `Tween` Bezier + `GPUParticles2D` + `PointLight2D` + Squash-and-Stretch*).
 
 ---
 
@@ -16,7 +16,8 @@ Folder `godot/` adalah proyek **Godot 4.3+ Mobile Landscape (`1280×720`)** yang
 2. **Sinkronkan Aset WebP & JSON ke `res://`:**
    Setiap kali sprite/manifest di repo utama diperbarui, jalankan:
    ```powershell
-   python scripts/sync_godot_assets.py
+   bun run sync:assets
+   # atau langsung: python scripts/pipeline/sync_godot_assets.py
    ```
    *(Mengisi `godot/data/` dan `godot/assets/sprites/` agar path `res://` valid 100% di Godot.)*
 3. **Buka Proyek & Jalankan:**

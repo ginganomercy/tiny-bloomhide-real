@@ -34,6 +34,7 @@ var current_virtual_dir: Vector2i = Vector2i.ZERO
 @onready var joystick_knob: Panel = %JoystickKnob
 
 
+## Binds fixed D-Pad buttons, action controls, and synchronizes active touch mode visuals.
 func _ready() -> void:
 	_wire_dpad_buttons()
 	_wire_action_buttons()
@@ -102,6 +103,7 @@ func _wire_action_buttons() -> void:
 		)
 
 
+## Switches touch input between DPAD_FIXED and JOYSTICK_FLOATING and resets active touches.
 func set_control_mode(mode: ControlMode) -> void:
 	current_mode = mode
 	_reset_joystick_input()
@@ -109,6 +111,7 @@ func set_control_mode(mode: ControlMode) -> void:
 	mode_changed.emit(get_control_mode_name())
 
 
+## Sets control mode by string identifier ("JOYSTICK_FLOATING" or "DPAD_FIXED").
 func set_control_mode_by_name(mode_name: String) -> void:
 	if mode_name == "JOYSTICK_FLOATING":
 		set_control_mode(ControlMode.JOYSTICK_FLOATING)
@@ -116,6 +119,7 @@ func set_control_mode_by_name(mode_name: String) -> void:
 		set_control_mode(ControlMode.DPAD_FIXED)
 
 
+## Cycles between fixed D-Pad and floating joystick input modes.
 func toggle_control_mode() -> void:
 	if current_mode == ControlMode.DPAD_FIXED:
 		set_control_mode(ControlMode.JOYSTICK_FLOATING)
@@ -123,6 +127,7 @@ func toggle_control_mode() -> void:
 		set_control_mode(ControlMode.DPAD_FIXED)
 
 
+## Returns the active control mode string identifier.
 func get_control_mode_name() -> String:
 	return "JOYSTICK_FLOATING" if current_mode == ControlMode.JOYSTICK_FLOATING else "DPAD_FIXED"
 

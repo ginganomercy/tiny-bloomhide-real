@@ -1,0 +1,85 @@
+name: Setup Godot Engine & Export Templates
+description: Cache and install Godot headless Linux binary and optional official export templates.
+
+inputs:
+  godot-version:
+    description: Exact Godot stable version (e.g. 4.7.2)
+    required: true
+  with-templates:
+    description: Whether to download and install official export templates
+    required: false
+    default: "false"
+
+outputs:
+  godot-bin:
+    description: Absolute path to the installed Godot executable
+    value: ${{ steps.install.outputs.godot_bin }}
+  templates-dir:
+    description: Absolute path to the versioned Godot export templates directory
+    value: ${{ steps.install.outputs.templates_dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Godot Binary
+      uses: actions/cache@v4
+      with:
+        path: ~/.local/share/godot_ci_bin
+        key: godot-bin-${{ inputs.godot-version }}-${{ runner.os }}
+
+    - name: Cache Godot Export Templates
+      if: inputs.with-templates == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.local/share/godot/export_templates
+        key: godot-templates-${{ inputs.godot-version }}-${{ runner.os }}
+
+    - name: Install Godot Binary & Templates
+      id: install
+      shell: bash
+      env:
+        GODOT_VER: ${{ inputs.godot-version }}
+        INSTALL_TEMPLATES: ${{ inputs.with-templates }}
+      run: |
+        set -euo pipefail
+
+        BIN_DIR="$HOME/.local/bin"
+        CACHE_BIN_DIR="$HOME/.local/share/godot_ci_bin"
+        GODOT_BIN_CACHE="$CACHE_BIN_DIR/godot"
+        TEMPLATES_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VER}.stable"
+
+        mkdir -p "$BIN_DIR" "$CACHE_BIN_DIR"
+
+        if [ ! -x "$GODOT_BIN_CACHE" ]; then
+          TMP_DIR="${RUNNER_TEMP}/godot_${GODOT_VER}"
+          mkdir -p "$TMP_DIR"
+          curl -fsSL -o "$TMP_DIR/godot.zip" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VER}-stable/Godot_v${GODOT_VER}-stable_linux.x86_64.zip"
+          unzip -q -o "$TMP_DIR/godot.zip" -d "$TMP_DIR"
+          mv "$TMP_DIR/Godot_v${GODOT_VER}-stable_linux.x86_64" "$GODOT_BIN_CACHE"
+          chmod +x "$GODOT_BIN_CACHE"
+        fi
+
+        if [ "$INSTALL_TEMPLATES" = "true" ]; then
+          mkdir -p "$TEMPLATES_DIR"
+          if [ ! -f "$TEMPLATES_DIR/windows_release_x86_64.exe" ] \
+             || [ ! -f "$TEMPLATES_DIR/android_release.apk" ] \
+             || [ ! -f "$TEMPLATES_DIR/android_source.zip" ]; then
+            TMP_TPL="${RUNNER_TEMP}/godot_tpl_${GODOT_VER}"
+            mkdir -p "$TMP_TPL/extracted"
+            curl -fsSL -o "$TMP_TPL/templates.tpz" \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VER}-stable/Godot_v${GODOT_VER}-stable_export_templates.tpz"
+            unzip -q -o "$TMP_TPL/templates.tpz" -d "$TMP_TPL/extracted"
+            mv "$TMP_TPL/extracted/templates/"* "$TEMPLATES_DIR/"
+          fi
+        fi
+
+        cp "$GODOT_BIN_CACHE" "$BIN_DIR/godot"
+        chmod +x "$BIN_DIR/godot"
+
+        echo "$BIN_DIR" >> "$GITHUB_PATH"
+        echo "GODOT_BIN=$BIN_DIR/godot" >> "$GITHUB_ENV"
+        echo "godot_bin=$BIN_DIR/godot" >> "$GITHUB_OUTPUT"
+        echo "templates_dir=$TEMPLATES_DIR" >> "$GITHUB_OUTPUT"
+
+        "$BIN_DIR/godot" --version

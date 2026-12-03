@@ -20,6 +20,7 @@ data/save/*.json.bak
 *.jks
 builds/
 dist/builds/
+godot/android/
 
 # Scratch / temporary test outputs
 test_out.png

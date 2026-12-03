@@ -548,13 +548,13 @@ def _build_valley_hub_map(out_json: Path) -> None:
                     {
                         "id": "DOOR_TERRARIUM",
                         "tile": [19, 10],
-                        "targetScene": "res://scenes/TerrariumMain.tscn",
+                        "targetScene": "res://scenes/screens/TerrariumMain.tscn",
                         "label": "Masuk Rumah Kaca Terarium",
                     },
                     {
                         "id": "DOOR_LAB_SHOP",
                         "tile": [24, 10],
-                        "targetScene": "res://scenes/BreedingShop.tscn",
+                        "targetScene": "res://scenes/screens/BreedingShop.tscn",
                         "label": "Konter Cerita & Lab Genetika",
                     },
                 ],

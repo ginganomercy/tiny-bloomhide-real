@@ -18,10 +18,12 @@ func _ready() -> void:
 		quit_btn.pressed.connect(_on_quit_pressed)
 
 
+## Displays the quit confirmation dialog.
 func open_modal() -> void:
 	visible = true
 
 
+## Dismisses the quit confirmation dialog and emits canceled.
 func close_modal() -> void:
 	visible = false
 	canceled.emit()

@@ -523,7 +523,8 @@
       "ecologyTags": [
         "PREDATOR",
         "CAMOUFLAGE",
-        "INDICATOR"
+        "INDICATOR",
+        "GAME_MASCOT"
       ],
       "morphs": [
         {
@@ -563,6 +564,7 @@
         }
       ],
       "education": {
+        "gameMascotBadge": "Ikon Lembah / Game Mascot — Maskot resmi Tiny Bloomhide dan wajah dari Lembah Kabut Studio.",
         "taxonomy": {
           "className": "Insecta",
           "order": "Mantodea",

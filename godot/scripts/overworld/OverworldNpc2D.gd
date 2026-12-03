@@ -18,6 +18,7 @@ var quest_badge: Sprite2D
 var bob_clock: float = 0.0
 
 
+## Configures NPC collision, sprite atlas row, initial facing, and quest indicator node.
 func setup(p_npc_id: String, p_row_idx: int, p_facing: String, world_pos: Vector2) -> void:
 	npc_id = p_npc_id
 	row_idx = p_row_idx
@@ -50,6 +51,7 @@ func setup(p_npc_id: String, p_row_idx: int, p_facing: String, world_pos: Vector
 	_apply_facing()
 
 
+## Rotates NPC sprite facing smoothly toward the target world position (e.g. player).
 func face_toward(target_world_pos: Vector2) -> void:
 	var diff: Vector2 = target_world_pos - global_position
 	if absf(diff.x) > absf(diff.y):
@@ -59,6 +61,7 @@ func face_toward(target_world_pos: Vector2) -> void:
 	_apply_facing()
 
 
+## Toggles visibility of the floating `!` quest marker above this NPC.
 func set_has_active_quest(active: bool) -> void:
 	if is_instance_valid(quest_badge):
 		quest_badge.visible = active

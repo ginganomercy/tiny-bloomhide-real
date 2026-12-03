@@ -30,6 +30,7 @@ const DARMAWAN_ALIGNMENT_PENALTY = 15;
 const CONSERVATION_ALIGNMENT_BONUS = 5;
 const PURITY_DIVISOR = 200.0;
 
+/** Result of validating and pricing an insect against a customer commission. */
 export interface OrderSaleEvaluation {
   readonly isEligible: boolean;
   readonly rejectionReason: string | null;
@@ -40,6 +41,11 @@ export interface OrderSaleEvaluation {
 
 /**
  * Evaluate whether an adult insect satisfies a customer order and compute final reward.
+ *
+ * @param order Commission constraints and moral offer metadata.
+ * @param insect Candidate specimen owned by the player.
+ * @param species Immutable species definition for price and ecological tag lookup.
+ * @returns Eligibility flag, rejection explanation if ineligible, and coin/gem/alignment deltas.
  */
 export function evaluateOrderSale(
   order: CustomerOrder,

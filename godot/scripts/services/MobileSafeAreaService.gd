@@ -30,6 +30,7 @@ var simulated_notch_insets: Dictionary = {
 }
 
 
+## Connects viewport resize/node lifecycle hooks and initializes display safe-area insets.
 func _ready() -> void:
 	_update_safe_area()
 	var vp := get_viewport()
@@ -68,6 +69,7 @@ func _update_safe_area() -> void:
 	safe_area_changed.emit(current_insets)
 
 
+## Overrides simulated hardware notch/cutout insets (primarily for preview and testing).
 func set_simulated_notch(left: int, top: int, right: int, bottom: int) -> void:
 	simulated_notch_insets = {
 		"left": maxi(0, left),
@@ -78,15 +80,18 @@ func set_simulated_notch(left: int, top: int, right: int, bottom: int) -> void:
 	_update_safe_area()
 
 
+## Clears simulated notch insets and restores OS display cutout metrics.
 func clear_simulated_notch() -> void:
 	simulated_notch_insets = {"left": 0, "top": 0, "right": 0, "bottom": 0}
 	_update_safe_area()
 
 
+## Returns a defensive copy of the active safe-area pixel insets dictionary.
 func get_safe_area_insets() -> Dictionary:
 	return current_insets.duplicate()
 
 
+## Registers a MarginContainer and applies base padding plus hardware safe-area insets.
 func apply_safe_area_to_margin(
 	margin_node: MarginContainer,
 	base_left: int = DEFAULT_BASE_MARGIN_LEFT,
@@ -142,6 +147,7 @@ func _reapply_all_registered_margins() -> void:
 	registered_margins = alive
 
 
+## Recursively attaches press micro-animation feedback to Buttons and safe-area margins under root.
 func register_touch_feedback(root: Node) -> void:
 	if not is_instance_valid(root):
 		return

@@ -11,6 +11,7 @@ import {
 } from "./models/GameModels";
 import { parseXmlDocument, XmlNode } from "../infrastructure/XmlParser";
 
+/** Parsed master species catalog and global gameplay balance constants. */
 export interface GameRegistry {
   readonly schemaVersion: number;
   readonly balance: BalanceConstants;

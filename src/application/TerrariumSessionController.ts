@@ -7,6 +7,7 @@ import {
 } from "../domain/models/GameModels";
 import { canBreed, RandomSource, resolveBreedingOffspring, SYSTEM_RANDOM } from "../domain/BreedingResolver";
 import { IAdRewardPort } from "../infrastructure/AdRewardPort";
+import { DEFAULT_TERRARIUM } from "./InitialSaveStateFactory";
 import {
   applyDietFeed,
   applyMistSpray,
@@ -17,13 +18,9 @@ const MIST_HYDRATION_GAIN = 35;
 const FEED_NUTRITION_GAIN = 40;
 const SPECIAL_DIET_COIN_COST = 35;
 const WARMTH_LAMP_REDUCTION_RATIO = 0.5;
-const DEFAULT_TERRARIUM: TerrariumEnvironment = {
-  terrariumId: "CONSERVATORY_MAIN",
-  tempC: 25,
-  humidityPct: 72,
-  capacitySlots: 4,
-};
+const MIN_WARMTH_BOOST_SEC = 30;
 
+/** Outcome returned by application session controllers after mutating save state immutably. */
 export interface SessionActionResult {
   readonly nextState: GameSaveState;
   readonly message: string;
@@ -220,7 +217,10 @@ export class TerrariumSessionController {
           : species.growthSeconds.pupa;
 
     const remaining = Math.max(0, stageDur - target.stageProgressSec);
-    const boostSec = Math.max(30, Math.round(remaining * WARMTH_LAMP_REDUCTION_RATIO));
+    const boostSec = Math.max(
+      MIN_WARMTH_BOOST_SEC,
+      Math.round(remaining * WARMTH_LAMP_REDUCTION_RATIO)
+    );
     const grown = simulateInsectGrowth(target, species, getTerrarium(state), boostSec, this.balance);
 
     return {

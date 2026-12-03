@@ -1,67 +1,80 @@
-# 📚 Indeks Dokumentasi & Panduan Repositori — *The Amber Terrarium*
+# 📚 Indeks Dokumentasi & Panduan Repositori — *Tiny Bloomhide*
 
-Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, rencana pengembangan (*sprint plan*), riwayat sprint (Sprint 1–17), dan panduan operasional rilis komersial.
-
----
-
-## 🏛️ 1. Arsitektur & Pengetahuan Domain Game (*Architecture & Lore*)
-
-Sistem dibangun mengikuti standar *Layered Architecture* dengan isolasi boundary:
-- **Presentation Layer**: UI mobile Godot 4.7.2 (`godot/scenes/`, `godot/scripts/ui/`), safe-area anchors, D-Pad/Joystick overlay, dan kanvas perkamen cat air.
-- **Application Layer**: Layanan orkestrasi game (`godot/scripts/services/`, TypeScript facades) — `GameStateService`, `AudioFeedbackService`, `TerrariumSimulationService`, `ExpeditionService`.
-- **Domain Layer**: Entitas dan logika inti — siklus metamorfosis holometabola/hemimetabola, kalkulasi breeding genetik, tabel drop bioma.
-- **Infrastructure Layer**: Penyimpanan status persisten (`user://amber_save_state.json` + `AtomicSaveStore`), konfigurasi JSON, WebP sprites, audio mixer.
-
-Dokumen detail:
-- [game-knowledge-bible.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/game-knowledge-bible.md) — *Bible pengetahuan game*: Konsep visual perkamen cat air Wingspan, palet warna, filosofi zero-permadeath, 5 bioma habitat, etika konservasi, dan sistem metamorfosis.
-- [game-systems-logic.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/game-systems-logic.md) — *Logika sistem*: Rincian matematis breeding genetik, pity hard cap, kurva pertumbuhan, tag ekologi, dan penentuan harga pesanan.
-- [species-encyclopedia.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/species-encyclopedia.md) — *Ensiklopedia serangga*: Taksonomi ilmiah 12 spesies, siklus metamorfosis, habitat, dan kuis edukasi entomologi.
+Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–32).
 
 ---
 
-## 🗺️ 2. Matriks Riwayat Sprint (*Sprint History Matrix 1–17*)
+## 🏛️ 1. Arsitektur & Standar Kode (*Architecture & Conventions*)
+
+- [module-boundaries.md](architecture/module-boundaries.md) — Batas lapisan (*Presentation → Application → Domain → Infrastructure*) serta aturan aliran data XML → JSON ke Godot `res://`.
+- [coding-conventions.md](architecture/coding-conventions.md) — Standar penulisan TypeScript, GDScript, dan Python (type safety, docstrings, naming, dan konstanta).
+
+---
+
+## 🎨 2. Desain Domain Game (*Design & Lore*)
+
+- [game-knowledge-bible.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/design/game-knowledge-bible.md) — Konsep visual perkamen cat air Wingspan, palet warna, filosofi zero-permadeath, 5 bioma habitat, etika konservasi, dan metamorfosis.
+- [game-systems-logic.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/design/game-systems-logic.md) — Rincian matematis breeding genetik, pity hard cap, kurva pertumbuhan, tag ekologi, dan penentuan harga pesanan.
+- [species-encyclopedia.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/design/species-encyclopedia.md) — Taksonomi ilmiah 12 spesies, siklus metamorfosis, habitat, dan kuis edukasi entomologi.
+
+---
+
+## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–27*)
 
 | Sprint | Fokus & Modul | Status | Artefak Kunci | Verifikasi |
 |---|---|---|---|---|
-| **Sprint 1** | Fondasi Save State, Registri Spesies XML & Atlas Edukasi | ✅ Selesai | `GameStateService.gd`, `species_registry.xml`, `species_catalog.json` | `verify_sprint1_state.gd` |
+| **Sprint 1** | Fondasi Save State, Registri Spesies XML & Atlas Edukasi | ✅ Selesai | `GameStateService.gd`, `species_registry.xml`, `species_catalog.json` | `unit/test_game_state_service.gd` |
 | **Sprint 2** | UI Terarium Cat Air & Loop Perawatan Serangga | ✅ Selesai | `TerrariumMain.tscn`, `TerrariumSceneController.gd`, `InsectCreature2D.gd` | TypeScript Vertical Slice |
-| **Sprint 3** | Katalog Koleksi & Ensiklopedia Interaktif | ✅ Selesai | `CollectionCatalog.tscn`, `CollectionCatalogController.gd` | `verify_sprint3_catalog.gd` |
-| **Sprint 4** | Ekspedisi Lapangan & Sistem Rilis Konservasi | ✅ Selesai | `FieldExpedition.tscn`, `FieldExpeditionController.gd` | `verify_sprint4_expedition.gd` |
-| **Sprint 5** | Toko & Laboratorium Pembiakan Genetik | ✅ Selesai | `BreedingShop.tscn`, `BreedingShopController.gd` | `verify_sprint5_lab_shop.gd` |
-| **Sprint 6** | Audit Ergonomi UI Terarium & Pembersihan Layar | ✅ Selesai | Responsive UI layout, deep links ensiklopedia | `verify_sprint6_clean_ui.gd` |
-| **Sprint 7** | Aset Pixel Art 32x32 Overworld & Schema Peta | ✅ Selesai | `overworld_tileset.png`, `player_naturalist_sheet.png`, `overworld_maps.json` | `verify_sprint7_pixel_assets.gd` |
-| **Sprint 8** | Pergerakan Pemain 4-Arah, Kamera & D-Pad Virtual | ✅ Selesai | `PlayerOverworld2D.gd`, `OverworldWorld.tscn`, `MobileDPadOverlay.tscn` | `verify_sprint8_movement.gd` |
-| **Sprint 9** | Rumput Liar, Temu Serangga & Pintu Portal Antar-Peta | ✅ Selesai | `EncounterGrassZone.gd`, `OverworldWildCritter.gd`, `PortalDoor2D.gd` | `verify_sprint9_overworld_encounters.gd` |
-| **Sprint 10** | NPC Interaktif, Kotak Dialog Tinta & Sirkadian 3-Fase | ✅ Selesai | `OverworldNpc2D.gd`, `InkDialogueBox.tscn`, `CircadianLighting2D.gd` | `verify_sprint10_npc_world.gd` |
-| **Sprint 11** | Ekspansi Bioma Kanopi Damar & Roster Lengkap 12 Spesies | ✅ Selesai | 12 spesies WebP cutouts, `AMBER_CANOPY`, balancing XML | `verify_sprint11_biomes_roster.gd` |
-| **Sprint 12** | Integrasi End-to-End Perjalanan Naturalis (Audio Akustik) | ✅ Selesai | `AudioFeedbackService.gd`, sound cues, E2E journey flow | `verify_sprint12_e2e_journey.gd` |
-| **Sprint 13** | Ergonomi Mobile: Notch Safe Area, Pinch-to-Zoom & Sentuhan | ✅ Selesai | `MobileSafeAreaService.gd`, pinch gesture, selection halos | `verify_sprint13_mobile_ux.gd` |
-| **Sprint 14** | Overlay Kontrol Ganda (D-Pad/Joystick) & Kompas Bioma | ✅ Selesai | D-Pad/Joystick toggle, Ecological Compass HUD, Gold sparkles | `verify_sprint14_overworld_controls.gd` |
-| **Sprint 15** | Resiliensi Siklus Hidup OS, Ducking Audio & Back Button | ✅ Selesai | `MobileSettingsModal.tscn`, `QuitConfirmModal.tscn`, atomic save OS hook | `verify_sprint15_lifecycle.gd` |
-| **Sprint 16** | Optimasi Shader GPU/Thermal & Partikel Ambien 5 Bioma | ✅ Selesai | `wingspan_creature_rig.gdshader`, `CPUParticles2D` ambient system | `verify_sprint16_performance.gd` |
-| **Sprint 17** | Penataan Folder Repositori & Otomasi CLI Pengembang | ✅ Selesai | `scripts/pipeline/`, `scripts/tools/`, `package.json` CLI, docs matrix | `verify_sprint17_repo_hygiene.gd` |
-| **Sprint 18** | Konfigurasi Rilis Toko Aplikasi (Android AAB / Windows Exe) | ✅ Selesai | `export_presets.cfg`, Android Keystore guide, Store checklist | `verify_sprint18_store_readiness.gd` |
+| **Sprint 3** | Katalog Koleksi & Ensiklopedia Interaktif | ✅ Selesai | `CollectionCatalog.tscn`, `CollectionCatalogController.gd` | `integration/test_catalog_atlas_scene.gd` |
+| **Sprint 4** | Ekspedisi Lapangan & Sistem Rilis Konservasi | ✅ Selesai | `FieldExpedition.tscn`, `FieldExpeditionController.gd` | `integration/test_expedition_scene.gd` |
+| **Sprint 5** | Toko & Laboratorium Pembiakan Genetik | ✅ Selesai | `BreedingShop.tscn`, `BreedingShopController.gd` | `integration/test_breeding_shop_scene.gd` |
+| **Sprint 6** | Audit Ergonomi UI Terarium & Pembersihan Layar | ✅ Selesai | Responsive UI layout, deep links ensiklopedia | `integration/test_terrarium_clean_ui.gd` |
+| **Sprint 7** | Aset Pixel Art 32x32 Overworld & Schema Peta | ✅ Selesai | `overworld_tileset.png`, `player_naturalist_sheet.png`, `overworld_maps.json` | `pipeline/test_pixel_assets.gd` |
+| **Sprint 8** | Pergerakan Pemain 4-Arah, Kamera & D-Pad Virtual | ✅ Selesai | `PlayerOverworld2D.gd`, `OverworldWorld.tscn`, `MobileDPadOverlay.tscn` | `integration/test_overworld_movement.gd` |
+| **Sprint 9** | Rumput Liar, Temu Serangga & Pintu Portal Antar-Peta | ✅ Selesai | `EncounterGrassZone.gd`, `OverworldWildCritter.gd`, `PortalDoor2D.gd` | `integration/test_overworld_encounters.gd` |
+| **Sprint 10** | NPC Interaktif, Kotak Dialog Tinta & Sirkadian 3-Fase | ✅ Selesai | `OverworldNpc2D.gd`, `InkDialogueBox.tscn`, `CircadianLighting2D.gd` | `integration/test_overworld_npc_circadian.gd` |
+| **Sprint 11** | Ekspansi Bioma Kanopi Damar & Roster Lengkap 12 Spesies | ✅ Selesai | 12 spesies WebP cutouts, `AMBER_CANOPY`, balancing XML | `unit/test_biome_roster.gd` |
+| **Sprint 12** | Integrasi End-to-End Perjalanan Naturalis (Audio Akustik) | ✅ Selesai | `AudioFeedbackService.gd`, sound cues, E2E journey flow | `integration/test_e2e_journey.gd` |
+| **Sprint 13** | Ergonomi Mobile: Notch Safe Area, Pinch-to-Zoom & Sentuhan | ✅ Selesai | `MobileSafeAreaService.gd`, pinch gesture, selection halos | `integration/test_mobile_ux_safe_area.gd` |
+| **Sprint 14** | Overlay Kontrol Ganda (D-Pad/Joystick) & Kompas Bioma | ✅ Selesai | D-Pad/Joystick toggle, Ecological Compass HUD, Gold sparkles | `integration/test_overworld_controls.gd` |
+| **Sprint 15** | Resiliensi Siklus Hidup OS, Ducking Audio & Back Button | ✅ Selesai | `MobileSettingsModal.tscn`, `QuitConfirmModal.tscn`, atomic save OS hook | `integration/test_os_lifecycle_modals.gd` |
+| **Sprint 16** | Optimasi Shader GPU/Thermal & Partikel Ambien 5 Bioma | ✅ Selesai | `wingspan_creature_rig.gdshader`, `CPUParticles2D` ambient system | `unit/test_shader_particles_budget.gd` |
+| **Sprint 17** | Penataan Folder Repositori & Otomasi CLI Pengembang | ✅ Selesai | `scripts/pipeline/`, `scripts/tools/`, `package.json` CLI, docs matrix | `pipeline/test_repo_hygiene.gd` |
+| **Sprint 18** | Konfigurasi Rilis Toko Aplikasi (Android AAB / Windows Exe) | ✅ Selesai | `export_presets.cfg`, Android Keystore guide, Store checklist | `pipeline/test_store_readiness.gd` |
+| **Sprint 19** | Identitas Visual & Aset Branding Tiny Bloomhide | ✅ Selesai | App icons (`192`/`512`/`1024`), brand assets | `pipeline/test_branding_assets.gd` |
+| **Sprint 20** | Layar Pembuka Title Screen & Navigasi Awal | ✅ Selesai | `TitleScreen.tscn`, `TitleScreenController.gd` | `integration/test_title_screen.gd` |
+| **Sprint 21** | Rebrand Menyeluruh ke *Tiny Bloomhide* | ✅ Selesai | `project.godot`, `export_presets.cfg`, `package.json` | `integration/test_rebrand_e2e.gd` |
+| **Sprint 22** | Kehalusan Gerakan, Physics Interpolation & Sub-pixel UI | ✅ Selesai | `wingspan_creature_rig.gdshader`, `PlayerOverworld2D.gd`, emblem terpisah | `integration/test_motion_polish.gd` |
+| **Sprint 23–25** | Hardening CI/CD, Pemisahan Build Android APK/AAB & `setup-android@v4` | ✅ Selesai | Composite actions, `configure_android_export.py`, `release.yml` | `pipeline/test_cicd_pipeline.gd` |
+| **Sprint 26** | Hygiene Root Repositori, Deduplikasi `scripts/` & Unifikasi Branding | ✅ Selesai | Thin wrappers `scripts/`, pembersihan duplikat & unifikasi dokumen | `pipeline/test_repo_hygiene.gd` |
+| **Sprint 27** | Penataan Folder `docs/` & Standar Docstring (TS, Python, GDScript Leaf) | ✅ Selesai | `docs/{architecture,design,operations,planning}`, JSDoc & `##` baseline | `bun run verify:all` |
+| **Sprint 28** | Dekomposisi Layer Aplikasi TypeScript (`src/application/`) | ✅ Selesai | `InitialSaveStateFactory`, `ExpeditionEncounterResolver`, `OrderSettlementService` | `tests/domain/application-decomposition.test.ts` |
+| **Sprint 29** | Dekomposisi Facade `GameStateService.gd` ke 6 Domain Services | ✅ Selesai | `godot/scripts/services/domains/*.gd` (`Repository`, `Lifecycle`, `Quiz`, `Expedition`, `Breeding`, `Economy`) | `unit/test_game_state_service.gd` |
+| **Sprint 30** | Unifikasi `BotanicalTheme.gd` & Dekomposisi Scene Controllers | ✅ Selesai | `BotanicalTheme.gd`, `BreedingLabPresenter`, `OrderShopPresenter`, `Catalog*`, `Terrarium*`, `Overworld*` | `bun run verify:all` |
+| **Sprint 31** | Folderisasi `godot/scenes/screens/` & `godot/scripts/{entities,scenes}/` | ✅ Selesai | Subfolder scene & entity + migrasi `.tscn`, `.uid`, `project.godot` | `bun run verify:all` |
+| **Sprint 32** | Restrukturisasi Folder Test Domain & Guardrail Hygiene CI | ✅ Selesai | `tests/{domain,scenes,pipeline}/`, `godot/scripts/tests/{unit,integration,pipeline}/`, `codebase-hygiene.test.ts` | `bun run verify:all` |
 
 ---
 
-## 🚀 3. Operasional, Pengujian & Panduan Rilis (*Release Guide*)
+## 🚀 4. Operasional, Pengujian & Arsip Perencanaan
 
-### Perintah Cepat Pengujian:
+### Perintah Cepat Pengujian
 ```bash
-# Uji seluruh modul TypeScript (79+ unit tests)
+# Uji seluruh modul TypeScript (recursive: tests/{domain,scenes,pipeline}/)
 bun run test
 
-# Uji seluruh suite headless Godot 4 engine (18 verification suites)
+# Uji seluruh suite headless Godot 4 engine (recursive: godot/scripts/tests/{unit,integration,pipeline}/)
 bun run test:godot
 
 # Validasi komprehensif (sync assets + TS + Godot)
 bun run verify:all
 ```
 
-### Dokumen Operasional:
-- [github-actions-cicd-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/github-actions-cicd-guide.md) — *Panduan CI/CD GitHub Actions*: Pipeline otomatisasi build APK & Windows zip, serta panduan instalasi 1-klik di HP Android via GitHub Releases.
-- [android-keystore-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/android-keystore-guide.md) — *Panduan Keystore Android*: Pembuatan RSA 2048/4096 keytool, konfigurasi CI/CD, dan Google Play App Signing.
-- [release-checklist.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/release-checklist.md) — *Checklist Rilis v1.0.0*: Target sentuh 44px, safe-area margin 12px, anggaran WebP (<3.5 MB), dan checklist Google Play Console.
-- [mobile_production_audit_and_uiux_analysis.md](file:///C:/Users/RAFLY%20A.R/.gemini/antigravity/brain/c656e293-e24d-472e-b1d3-1d4147530044/mobile_production_audit_and_uiux_analysis.md) — *Laporan Audit Teknis Mobile*: Kepatuhan GLES3 / `gl_compatibility`, mitigasi TDR pada GPU terintegrasi, dan panduan ergonomi satu tangan.
-- [playtest-vertical-slice-report.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/playtest-vertical-slice-report.md) — Laporan playtest vertical slice babak I.
-- [master_production_plan_v3_mobile_launch.md](file:///C:/Users/RAFLY%20A.R/.gemini/antigravity/brain/c656e293-e24d-472e-b1d3-1d4147530044/master_production_plan_v3_mobile_launch.md) — Dokumen master rencana peluncuran produksi mobile komersial.
+### Dokumen Operasional (`docs/operations/`)
+- [github-actions-cicd-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/github-actions-cicd-guide.md) — Pipeline CI/CD GitHub Actions (Windows & Android APK/AAB terpisah) serta panduan sideloading Android.
+- [android-keystore-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/android-keystore-guide.md) — Pembuatan RSA keytool, konfigurasi CI/CD secrets, dan Google Play App Signing.
+- [release-checklist.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/release-checklist.md) — Checklist rilis v1.0.0 (target sentuh 44px, safe-area margin 12px, anggaran WebP, Play Console).
+
+### Arsip Perencanaan (`docs/planning/`)
+- [sprint-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprint-plan.md), [sprint-plan-overworld-v2.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprint-plan-overworld-v2.md), [sprint-22-motion-polish-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprint-22-motion-polish-plan.md)
+- [sprite-expansion-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/sprite-expansion-plan.md), [terrarium-habitat-sprint-plan.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/terrarium-habitat-sprint-plan.md), [playtest-vertical-slice-report.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/planning/playtest-vertical-slice-report.md)

@@ -12,6 +12,7 @@ var arrow_sprite: Sprite2D
 var bob_t: float = 0.0
 
 
+## Configures doorway trigger bounds, floating portal indicator sprite, and collision signal.
 func setup(p_data: Dictionary, world_pos: Vector2) -> void:
 	portal_data = p_data
 	position = world_pos

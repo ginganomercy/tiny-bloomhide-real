@@ -60,6 +60,7 @@ func _get_audio() -> Node:
 	return null
 
 
+## Synchronizes controls with current service settings, hides credits, and displays the drawer.
 func open_modal() -> void:
 	sync_from_services()
 	if is_instance_valid(credits_panel):
@@ -67,11 +68,13 @@ func open_modal() -> void:
 	visible = true
 
 
+## Hides the settings modal and notifies listeners via settings_closed.
 func close_modal() -> void:
 	visible = false
 	settings_closed.emit()
 
 
+## Reads audio, control, and FPS preferences from GameStateService and updates sliders/labels.
 func sync_from_services() -> void:
 	var gs := _get_game_state()
 	if gs:

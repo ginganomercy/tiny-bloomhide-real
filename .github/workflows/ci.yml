@@ -27,17 +27,10 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - name: Setup Python Environment
+        uses: ./.github/actions/setup-python-assets
         with:
-          python-version: "3.11"
-          cache: "pip"
-          cache-dependency-path: "requirements.txt"
-
-      - name: Install Python Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          sync-assets: "false"
 
       - name: Setup Bun Environment
         uses: oven-sh/setup-bun@v2
@@ -50,38 +43,17 @@ jobs:
       - name: Synchronize Runtime Assets & Registry
         run: bun run sync:assets
 
-      - name: Execute TypeScript Test Suites (40 Suites, 119 Tests)
+      - name: Execute TypeScript Test Suites
         run: bun run test
 
-      - name: Cache Godot Headless Binary
-        id: cache-godot
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/share/godot_ci_bin
-          key: godot-headless-${{ env.GODOT_VERSION }}-${{ runner.os }}
-
       - name: Setup Godot Engine (Headless Linux)
-        run: |
-          mkdir -p "$HOME/.local/bin" "$HOME/.local/share/godot_ci_bin"
-          GODOT_BIN_CACHE="$HOME/.local/share/godot_ci_bin/godot"
-          if [ ! -x "$GODOT_BIN_CACHE" ]; then
-            TMP_DIR="${{ runner.temp }}/godot"
-            mkdir -p "$TMP_DIR"
-            curl -fsSL -o "$TMP_DIR/godot.zip" "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-            unzip -q -o "$TMP_DIR/godot.zip" -d "$TMP_DIR"
-            mv "$TMP_DIR/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$GODOT_BIN_CACHE"
-            chmod +x "$GODOT_BIN_CACHE"
-          fi
-          cp "$GODOT_BIN_CACHE" "$HOME/.local/bin/godot"
-          chmod +x "$HOME/.local/bin/godot"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          "$HOME/.local/bin/godot" --version
+        uses: ./.github/actions/setup-godot
+        with:
+          godot-version: ${{ env.GODOT_VERSION }}
+          with-templates: "false"
 
       - name: Import Godot Resources & Class Cache
-        run: |
-          godot --headless --import --path godot
+        run: godot --headless --import --path godot
 
-      - name: Execute Godot Headless Verification Suites (23 Suites)
-        run: |
-          export GODOT_BIN="$HOME/.local/bin/godot"
-          python scripts/run_godot_tests.py
+      - name: Execute Godot Headless Verification Suites
+        run: python scripts/run_godot_tests.py

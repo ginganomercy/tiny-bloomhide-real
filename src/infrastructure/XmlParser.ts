@@ -1,3 +1,4 @@
+/** Immutable XML element node produced by parseXmlDocument. */
 export interface XmlNode {
   readonly tagName: string;
   readonly attributes: Readonly<Record<string, string>>;

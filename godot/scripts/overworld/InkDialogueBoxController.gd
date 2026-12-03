@@ -22,6 +22,7 @@ var is_darmawan_active: bool = false
 @onready var reject_btn: Button = %RejectBtn
 
 
+## Loads localized NPC greeting and role definitions from JSON on startup.
 func _ready() -> void:
 	if FileAccess.file_exists(DIALOGUES_JSON_PATH):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIALOGUES_JSON_PATH))
@@ -29,6 +30,7 @@ func _ready() -> void:
 			dialogues_by_npc = (parsed as Dictionary).get("npcs", {})
 
 
+## Displays a concise field signpost or ecological notice overlay without NPC portrait controls.
 func open_signpost(title: String, text: String) -> void:
 	current_npc_id = ""
 	active_order_id = ""
@@ -40,6 +42,7 @@ func open_signpost(title: String, text: String) -> void:
 	visible = true
 
 
+## Opens dialogue for an Overworld NPC, attaching active story orders or Darmawan's dilemma if eligible.
 func open_npc_dialogue(gs: Node, npc_id: String, time_of_day: String) -> void:
 	current_npc_id = npc_id
 	active_order_id = ""

@@ -37,6 +37,7 @@ var anim_clock: float = 0.0
 var last_tile: Vector2i = Vector2i(-1, -1)
 
 
+## Binds default overworld input actions, creates the sprite/camera nodes, and records the starting tile.
 func _ready() -> void:
 	_ensure_input_actions()
 	_setup_visual_and_physics()
@@ -94,6 +95,7 @@ func _setup_visual_and_physics() -> void:
 	_apply_sprite_frame(0)
 
 
+## Clamps Camera2D boundaries to the active pixel map dimensions in pixels.
 func configure_camera_limits(map_w_tiles: int, map_h_tiles: int) -> void:
 	if is_instance_valid(cam_node):
 		cam_node.limit_left = 0
@@ -102,6 +104,7 @@ func configure_camera_limits(map_w_tiles: int, map_h_tiles: int) -> void:
 		cam_node.limit_bottom = int(map_h_tiles * TILE_SIZE_PX)
 
 
+## Updates player orientation from a cardinal direction name ("UP", "DOWN", "LEFT", "RIGHT").
 func set_facing_by_name(p_name: String) -> void:
 	facing_name = p_name if DIR_ROW_MAP.has(p_name) else "DOWN"
 	match facing_name:
@@ -116,19 +119,23 @@ func set_facing_by_name(p_name: String) -> void:
 	_apply_sprite_frame(0)
 
 
+## Sets virtual on-screen D-Pad/joystick directional input (Vector2i.ZERO stops movement).
 func set_virtual_direction(dir: Vector2i) -> void:
 	virtual_dir = dir
 
 
+## Enables or disables stealth sneaking speed and encounter bonus.
 func set_sneak_mode(enabled: bool) -> void:
 	is_sneaking = enabled
 
 
+## Emits interacted_ahead one tile in front of the player's current facing vector.
 func trigger_interact() -> void:
 	var target: Vector2 = global_position + Vector2(facing_dir) * INTERACT_REACH_PX
 	interacted_ahead.emit(target, facing_dir)
 
 
+## Converts current global position into 32x32 grid tile coordinates.
 func get_current_tile() -> Vector2i:
 	return Vector2i(int(floor(global_position.x / TILE_SIZE_PX)), int(floor(global_position.y / TILE_SIZE_PX)))
 

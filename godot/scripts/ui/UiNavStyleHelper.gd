@@ -59,6 +59,7 @@ static func _apply_button_palette(btn: Button, normal_sb: StyleBoxFlat, hover_sb
 	btn.add_theme_color_override("font_disabled_color", text_color)
 
 
+## Styles a primary navigation button representing the player's current active location (Emerald Sage).
 static func style_active_location(btn: Button) -> void:
 	var n := _make_box(COLOR_SAGE_NORMAL, COLOR_SAGE_BORDER, 2)
 	var h := _make_box(COLOR_SAGE_HOVER, COLOR_SAGE_BORDER, 2)
@@ -66,6 +67,7 @@ static func style_active_location(btn: Button) -> void:
 	_apply_button_palette(btn, n, h, p, COLOR_CREAM_TEXT)
 
 
+## Styles a global navigation destination button (Terracotta) with crisp hover/pressed/focus states.
 static func style_global_destination(btn: Button) -> void:
 	var n := _make_box(COLOR_TERRA_NORMAL, COLOR_TERRA_BORDER, 1)
 	var h := _make_box(COLOR_TERRA_HOVER, COLOR_TERRA_BORDER, 1)
@@ -73,6 +75,7 @@ static func style_global_destination(btn: Button) -> void:
 	_apply_button_palette(btn, n, h, p, COLOR_CREAM_TEXT)
 
 
+## Styles a secondary back or utility button (Parchment + Ink border).
 static func style_back_button(btn: Button) -> void:
 	var n := _make_box(COLOR_PARCHMENT_NORMAL, COLOR_PARCHMENT_BORDER, 2)
 	var h := _make_box(COLOR_PARCHMENT_HOVER, COLOR_PARCHMENT_BORDER, 2)
@@ -80,6 +83,7 @@ static func style_back_button(btn: Button) -> void:
 	_apply_button_palette(btn, n, h, p, COLOR_INK_TEXT)
 
 
+## Styles a segmented tab toggle button reflecting active vs inactive visual hierarchy.
 static func style_segmented_tab(btn: Button, is_active: bool) -> void:
 	if is_active:
 		var n := _make_box(COLOR_TERRA_NORMAL, COLOR_TERRA_BORDER, 2, 8, 14, 7)

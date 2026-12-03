@@ -1,0 +1,365 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/expedition/FieldExpeditionController.gd" id="1_exp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.945, 0.914, 0.824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.996, 0.984, 0.949, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.678, 0.592, 0.467, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12
+content_margin_top = 10
+content_margin_right = 12
+content_margin_bottom = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subbox"]
+bg_color = Color(0.957, 0.933, 0.875, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.796, 0.729, 0.616, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 8
+content_margin_right = 10
+content_margin_bottom = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.549, 0.247, 0.145, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12
+content_margin_top = 8
+content_margin_right = 12
+content_margin_bottom = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stage"]
+bg_color = Color(0.20, 0.36, 0.31, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 10
+content_margin_top = 10
+content_margin_right = 10
+content_margin_bottom = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweet"]
+bg_color = Color(0.25, 0.64, 0.36, 0.90)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+bg_color = Color(0.84, 0.79, 0.68, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.45, 0.32, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="FieldExpedition" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_exp")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopNavRow" type="HBoxContainer" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackBtn" type="Button" parent="Margin/RootVBox/TopNavRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "← Kembali"
+
+[node name="CatalogBtn" type="Button" parent="Margin/RootVBox/TopNavRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Atlas"
+
+[node name="LabShopBtn" type="Button" parent="Margin/RootVBox/TopNavRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Lab"
+
+[node name="TitleLabel" type="Label" parent="Margin/RootVBox/TopNavRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+theme_override_font_sizes/font_size = 16
+text = "Ekspedisi Lapangan · Bioma & Ekologi"
+
+[node name="ConservationBadge" type="PanelContainer" parent="Margin/RootVBox/TopNavRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subbox")
+
+[node name="ConservationLabel" type="Label" parent="Margin/RootVBox/TopNavRow/ConservationBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.48, 0.28, 1)
+text = "Konservasi: 10"
+
+[node name="CoinsBadge" type="PanelContainer" parent="Margin/RootVBox/TopNavRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subbox")
+
+[node name="CoinsLabel" type="Label" parent="Margin/RootVBox/TopNavRow/CoinsBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.451, 0.251, 0.075, 1)
+text = "350 Koin"
+
+[node name="BodySplit" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="LeftScroll" type="ScrollContainer" parent="Margin/RootVBox/BodySplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LeftVBox" type="VBoxContainer" parent="Margin/RootVBox/BodySplit/LeftScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="BiomeSectionTitle" type="Label" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "1. Pilih Bioma Habitat & Pantau Biome Vitality"
+
+[node name="BiomeCardsGrid" type="GridContainer" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="PrepPanel" type="PanelContainer" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PrepVBox" type="VBoxContainer" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox/PrepPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimeLabel" type="Label" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox/PrepPanel/PrepVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "2. Waktu Pengamatan (Diurnal vs Nokturnal)"
+
+[node name="TimeRow" type="HBoxContainer" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox/PrepPanel/PrepVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BaitLabel" type="Label" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox/PrepPanel/PrepVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "3. Pilih Umpan Botani & Tag Ekologi"
+
+[node name="BaitRow" type="HBoxContainer" parent="Margin/RootVBox/BodySplit/LeftScroll/LeftVBox/PrepPanel/PrepVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RightPanel" type="PanelContainer" parent="Margin/RootVBox/BodySplit"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(410, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="RightScroll" type="ScrollContainer" parent="Margin/RootVBox/BodySplit/RightPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RightVBox" type="VBoxContainer" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="BiomeHeaderLabel" type="Label" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
+theme_override_font_sizes/font_size = 18
+text = "Padang Semanggi"
+
+[node name="VitalityBar" type="ProgressBar" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+value = 52.0
+
+[node name="DropTableLabel" type="Label" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.20, 0.13, 1)
+theme_override_font_sizes/font_size = 12
+text = "Status Bioma: Pulih"
+autowrap_mode = 2
+
+[node name="StartExpeditionBtn" type="Button" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Pasang Umpan & Amati (-40 Koin)"
+
+[node name="EncounterPanel" type="PanelContainer" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subbox")
+
+[node name="EncVBox" type="VBoxContainer" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ClueTitle" type="Label" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
+theme_override_font_sizes/font_size = 14
+text = "Langkah A — Identifikasi Jejak Lapangan (+12 Purity)"
+
+[node name="ClueTextLabel" type="Label" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 12
+text = "Petunjuk ilmiah..."
+autowrap_mode = 2
+
+[node name="ClueOptionsBox" type="VBoxContainer" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NetTitle" type="Label" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.45, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "Langkah B — Ayunkan Jaring Santai (+8 Purity di Zona Hijau)"
+
+[node name="NetTrack" type="Panel" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_track")
+
+[node name="SweetZone" type="Panel" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox/NetTrack"]
+layout_mode = 1
+anchor_left = 0.35
+anchor_top = 0.12
+anchor_right = 0.65
+anchor_bottom = 0.88
+theme_override_styles/panel = SubResource("StyleBoxFlat_sweet")
+
+[node name="NetNeedle" type="ColorRect" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox/NetTrack"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = 4.0
+color = Color(0.55, 0.18, 0.10, 1)
+
+[node name="SwingNetBtn" type="Button" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Ayunkan Jaring Sekarang!"
+
+[node name="ResultStagePanel" type="PanelContainer" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 148)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stage")
+
+[node name="ResultSprite" type="TextureRect" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/ResultStagePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusNoteLabel" type="Label" parent="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.42, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+text = "Pilih bioma & umpan botani untuk memulai ekspedisi."
+autowrap_mode = 2
+
+[connection signal="pressed" from="Margin/RootVBox/TopNavRow/BackBtn" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/TopNavRow/CatalogBtn" to="." method="_on_catalog_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/TopNavRow/LabShopBtn" to="." method="_on_lab_shop_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/StartExpeditionBtn" to="." method="_on_start_expedition_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/BodySplit/RightPanel/RightScroll/RightVBox/EncounterPanel/EncVBox/SwingNetBtn" to="." method="_on_swing_net_pressed"]

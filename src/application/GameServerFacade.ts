@@ -1,20 +1,19 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { randomUUID } from "node:crypto";
 import {
   BiomeId,
   CustomerOrder,
   EcologyTag,
   GameSaveState,
-  RarityTier,
   SpeciesDefinition,
 } from "../domain/models/GameModels";
 import { GameRegistry, loadSpeciesRegistryFromFile } from "../domain/RegistryLoader";
 import { loadWingspanRigsFromFile, WingspanRigRegistry } from "../domain/RigLoader";
 import { RandomSource, SYSTEM_RANDOM } from "../domain/BreedingResolver";
 import { SandboxAdRewardAdapter } from "../infrastructure/AdRewardPort";
-import { AtomicSaveStore, CURRENT_SAVE_SCHEMA_VERSION } from "../infrastructure/AtomicSaveStore";
+import { AtomicSaveStore } from "../infrastructure/AtomicSaveStore";
 import { StructuredLogger } from "../infrastructure/Logger";
+import { createInitialSaveState, DEFAULT_STORY_PROGRESS } from "./InitialSaveStateFactory";
 import {
   ActStoryScript,
   getActiveStoryChapter,
@@ -24,11 +23,7 @@ import {
 import { TerrariumSessionController } from "./TerrariumSessionController";
 import { ShopLoopController } from "./ShopLoopController";
 
-const INITIAL_COINS = 350;
-const STARTER_HYDRATION = 88;
-const STARTER_SATIETY = 86;
-const STARTER_PURITY = 72;
-
+/** Complete response payload returned to UI/HTTP clients after every facade action. */
 export interface GameSnapshotPayload {
   readonly state: GameSaveState;
   readonly species: readonly SpeciesDefinition[];
@@ -75,11 +70,14 @@ export class GameServerFacade {
 
   /**
    * Return current saved state or bootstrap a fresh Day 1 starter conservatory save.
+   *
+   * @param message Optional status message attached to the payload.
+   * @returns Synchronized GameSnapshotPayload.
    */
   public getSnapshot(message: string = "Konservatori siap."): GameSnapshotPayload {
     let state = this.saveStore.readSave();
     if (state === null) {
-      state = this.createInitialState();
+      state = createInitialSaveState((s) => this.shopCtrl.ensureRegularOrders(s));
       this.saveStore.writeSave(state);
     }
 
@@ -94,9 +92,11 @@ export class GameServerFacade {
 
   /**
    * Reset player save to a fresh Day 1 starter state.
+   *
+   * @returns Fresh Day 1 GameSnapshotPayload.
    */
   public resetSave(): GameSnapshotPayload {
-    const fresh = this.createInitialState();
+    const fresh = createInitialSaveState((s) => this.shopCtrl.ensureRegularOrders(s));
     this.saveStore.writeSave(fresh);
     return this.buildPayload(fresh, "Permainan direset ke Hari 1.");
   }
@@ -213,92 +213,8 @@ export class GameServerFacade {
     return { ...this.rigs, spriteManifest, habitatLayout };
   }
 
-  private createInitialState(): GameSaveState {
-    const starterButterfly = {
-      instanceId: randomUUID(),
-      speciesId: "MDW_01",
-      rarity: "COMMON" as RarityTier,
-      morphId: "Charcoal Velvet",
-      sizeFactor: 1.04,
-      purityScore: STARTER_PURITY,
-      lifecycleStage: "IMAGO" as const,
-      stageProgressSec: 0,
-      hydration: STARTER_HYDRATION,
-      satiety: STARTER_SATIETY,
-      isDormant: false,
-      dietMorphAccumulation: {},
-      breedCountRemaining: 3,
-      generation: 1,
-      lineageLabel: "Warisan Kakek Arlo",
-      isWildCaught: false,
-    };
-
-    const starterOrchidEgg = {
-      instanceId: randomUUID(),
-      speciesId: "ORC_01",
-      rarity: "UNCOMMON" as RarityTier,
-      morphId: "Sculpted Petal",
-      sizeFactor: 1.08,
-      purityScore: STARTER_PURITY,
-      lifecycleStage: "JUVENILE" as const,
-      stageProgressSec: 120,
-      hydration: STARTER_HYDRATION,
-      satiety: STARTER_SATIETY,
-      isDormant: false,
-      dietMorphAccumulation: {},
-      breedCountRemaining: 3,
-      generation: 1,
-      lineageLabel: "Warisan Kakek Arlo",
-      isWildCaught: false,
-    };
-
-    const baseState: GameSaveState = {
-      schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
-      lastActiveEpochSec: Math.floor(Date.now() / 1000),
-      coins: INITIAL_COINS,
-      amberGems: 0,
-      conservationAlignment: 10,
-      pityCounters: { rareFailures: 0, epicFailures: 0, mythicFailures: 0 },
-      biomeVitality: {
-        SUNLIT_MEADOW: 52,
-        MOSSY_HOLLOW: 48,
-        ORCHID_MIST_RIDGE: 45,
-        LANTERN_MARSH: 35,
-        AMBER_CANOPY: 15,
-      },
-      insects: [starterButterfly, starterOrchidEgg],
-      terrarium: {
-        terrariumId: "CONSERVATORY_MAIN",
-        tempC: 25,
-        humidityPct: 72,
-        capacitySlots: 4,
-      },
-      adsWatchedToday: 0,
-      unlockedDiets: ["STANDARD_NECTAR"],
-      discoveredRarityBySpecies: { MDW_01: "COMMON", ORC_01: "UNCOMMON" },
-      storyProgress: {
-        currentDay: 1,
-        completedChapterIds: [],
-        npcTrust: {},
-        darmawanResolvedChoice: null,
-        darmawanUnlocked: false,
-      },
-    };
-
-    return {
-      ...baseState,
-      regularOrders: this.shopCtrl.ensureRegularOrders(baseState),
-    };
-  }
-
   private buildPayload(state: GameSaveState, message: string): GameSnapshotPayload {
-    const progress = state.storyProgress ?? {
-      currentDay: 1,
-      completedChapterIds: [],
-      npcTrust: {},
-      darmawanResolvedChoice: null,
-      darmawanUnlocked: false,
-    };
+    const progress = state.storyProgress ?? DEFAULT_STORY_PROGRESS;
     const activeStoryChapter = getActiveStoryChapter(this.storyScript, progress);
     const showDarmawan =
       progress.darmawanUnlocked && progress.darmawanResolvedChoice === null;

@@ -12,11 +12,13 @@ var zones: Array = []
 var steps_since_encounter: int = MIN_STEPS_BETWEEN_ENCOUNTERS
 
 
+## Registers walkable encounter zones and resets the step cooldown counter.
 func configure(p_zones: Array) -> void:
 	zones = p_zones
 	steps_since_encounter = MIN_STEPS_BETWEEN_ENCOUNTERS
 
 
+## Returns the encounter zone dictionary containing the given tile, or an empty dictionary.
 func get_zone_at_tile(tile: Vector2i) -> Dictionary:
 	for z_raw in zones:
 		var z: Dictionary = z_raw as Dictionary
@@ -31,6 +33,7 @@ func get_zone_at_tile(tile: Vector2i) -> Dictionary:
 	return {}
 
 
+## Evaluates a player tile step against cooldown and stealth odds, returning trigger metadata.
 func evaluate_step(tile: Vector2i, decor_tile_id: int, is_sneaking: bool, forced_roll: float = -1.0) -> Dictionary:
 	steps_since_encounter += 1
 	if not ENCOUNTER_DECOR_TILES.has(decor_tile_id):

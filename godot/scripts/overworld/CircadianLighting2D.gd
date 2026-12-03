@@ -26,6 +26,7 @@ var canvas_mod: CanvasModulate
 var lantern_lights: Array = []
 
 
+## Initializes the CanvasModulate tint node for day-night lighting.
 func _ready() -> void:
 	canvas_mod = CanvasModulate.new()
 	canvas_mod.name = "CircadianModulate"
@@ -33,6 +34,7 @@ func _ready() -> void:
 	add_child(canvas_mod)
 
 
+## Spawns a PointLight2D lantern or firefly glow node at the given world coordinates.
 func add_lantern_light(world_pos: Vector2, is_firefly: bool = false) -> void:
 	var light := PointLight2D.new()
 	light.position = world_pos
@@ -45,6 +47,7 @@ func add_lantern_light(world_pos: Vector2, is_firefly: bool = false) -> void:
 	_refresh_lights()
 
 
+## Applies ambient tint and light energies for the specified phase ("DAY", "DUSK", or "NIGHT").
 func set_time_of_day(phase: String) -> void:
 	if not PHASE_TINTS.has(phase):
 		return
@@ -55,6 +58,7 @@ func set_time_of_day(phase: String) -> void:
 	phase_changed.emit(current_phase)
 
 
+## Advances to the next circadian phase in TIME_PHASES order and returns its ID.
 func cycle_next_phase() -> String:
 	var idx: int = TIME_PHASES.find(current_phase)
 	var next_phase: String = TIME_PHASES[(idx + 1) % TIME_PHASES.size()]
@@ -62,6 +66,7 @@ func cycle_next_phase() -> String:
 	return next_phase
 
 
+## Returns the localized display label for the current circadian phase.
 func get_phase_display_label() -> String:
 	return str(PHASE_LABELS.get(current_phase, current_phase))
 

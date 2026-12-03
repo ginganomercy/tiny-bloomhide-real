@@ -1,0 +1,36 @@
+name: Setup Python & Sync Assets
+description: Install pinned Python dependencies and optionally synchronize runtime Godot assets.
+
+inputs:
+  python-version:
+    description: Python version to configure
+    required: false
+    default: "3.11"
+  sync-assets:
+    description: Whether to run scripts/pipeline/sync_godot_assets.py
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: "pip"
+        cache-dependency-path: "requirements.txt"
+
+    - name: Install Python Dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Synchronize Runtime Godot Assets
+      if: inputs.sync-assets == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        python scripts/pipeline/sync_godot_assets.py

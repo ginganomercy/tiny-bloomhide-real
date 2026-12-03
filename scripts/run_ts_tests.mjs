@@ -1,8 +1,15 @@
-import { readdirSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const TESTS_DIR = resolve(process.cwd(), "dist", "tests");
+/**
+ * Recursively collects compiled `.test.js` files under `dist/tests/`
+ * that map to an active `.ts` test file under `tests/`, then executes
+ * them with Node's native test runner.
+ */
+const ROOT_DIR = process.cwd();
+const TESTS_SRC_DIR = resolve(ROOT_DIR, "tests");
+const TESTS_DIST_DIR = resolve(ROOT_DIR, "dist", "tests");
 
 function collectTestFiles(dir) {
   const results = [];
@@ -12,15 +19,18 @@ function collectTestFiles(dir) {
     if (st.isDirectory()) {
       results.push(...collectTestFiles(fullPath));
     } else if (entry.endsWith(".test.js")) {
-      results.push(fullPath);
+      const relSource = relative(TESTS_DIST_DIR, fullPath).replace(/\.js$/, ".ts");
+      if (existsSync(join(TESTS_SRC_DIR, relSource))) {
+        results.push(fullPath);
+      }
     }
   }
   return results.sort();
 }
 
-const files = collectTestFiles(TESTS_DIR);
+const files = collectTestFiles(TESTS_DIST_DIR);
 if (files.length === 0) {
-  console.error(`ERROR: No compiled .test.js files found in ${TESTS_DIR}`);
+  console.error(`ERROR: No compiled .test.js files found in ${TESTS_DIST_DIR}`);
   process.exit(1);
 }
 

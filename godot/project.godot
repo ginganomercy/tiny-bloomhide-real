@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Tiny Bloomhide"
 config/description="Petualangan naturalis serangga tersembunyi — Kecil, Mekar, Tak Terlihat (Godot 4 Mobile Landscape)."
-run/main_scene="res://scenes/TitleScreen.tscn"
+run/main_scene="res://scenes/screens/TitleScreen.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icons/app_icon_1024.png"
 boot_splash/bg_color=Color(1, 0.992, 0.984, 1)
@@ -50,6 +50,7 @@ common/physics_interpolation=true
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.945, 0.945, 0.875, 1)
 2d/snap/snap_2d_transforms_to_pixel=false
 2d/snap/snap_2d_vertices_to_pixel=false

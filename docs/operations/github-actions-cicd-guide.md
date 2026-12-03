@@ -1,4 +1,4 @@
-# 🚀 Panduan Pipeline CI/CD GitHub Actions & Instalasi Game — *The Amber Terrarium*
+# 🚀 Panduan Pipeline CI/CD GitHub Actions & Instalasi Game — *Tiny Bloomhide*
 
 Dokumen ini menjelaskan arsitektur otomatisasi **Continuous Integration & Continuous Delivery (CI/CD)** menggunakan **GitHub Actions**, serta panduan langkah-demi-langkah bagi pemain atau tester untuk **mengunduh dan menginstal game langsung dari GitHub Releases**.
 
@@ -16,26 +16,23 @@ Pipeline dibagi menjadi dua workflow otomatis di direktori `.github/workflows/`:
                                   ▼
                 ┌───────────────────────────────────┐
                 │        ci.yml (Verification)      │
-                │  - Bun install & build            │
-                │  - Asset Sync (7 JSON, 44 WebP)   │
-                │  - 90 TypeScript Domain Tests     │
-                │  - 18 Godot Headless Engine Tests │
+                │  - Composite Setup (Python/Godot) │
+                │  - Asset Sync & TypeScript Tests  │
+                │  - Godot Headless Engine Tests    │
                 └───────────────────────────────────┘
                                   │
-            ┌─────────────────────┴─────────────────────┐
-            │ Git Tag (v*.*.*) / Manual Dispatch        │
-            ▼                                           ▼
-┌─────────────────────────────────┐   ┌──────────────────────────────────┐
-│   release.yml: Build Windows    │   │    release.yml: Build Android    │
-│  - Setup Godot Linux            │   │  - Setup JDK 17 & Android SDK    │
-│  - Export Windows Desktop (.exe)│   │  - Keystore setup (Secret/Auto)  │
-│  - Package .zip with README     │   │  - Export .apk (Direct Install)  │
-│                                 │   │  - Export .aab (Play Store)      │
-└────────────────┬────────────────┘   └─────────────────┬────────────────┘
-                 │                                      │
-                 └──────────────────┬───────────────────┘
-                                    │
-                                    ▼
+       ┌──────────────────────────┼──────────────────────────┐
+       │ Git Tag (v*.*.*) / Manual Workflow Dispatch          │
+       ▼                          ▼                          ▼
+┌───────────────────┐  ┌─────────────────────┐  ┌─────────────────────────┐
+│  build-windows    │  │ build-android-apk   │  │   build-android-aab     │
+│ - Export .exe     │  │ - JDK 17 + SDK v4   │  │ - JDK 17 + SDK v4 + NDK │
+│ - Package .zip    │  │ - Export .apk       │  │ - Extract Gradle Build  │
+│                   │  │ - apksigner verify  │  │ - Export & Verify .aab  │
+└─────────┬─────────┘  └──────────┬──────────┘  └────────────┬────────────┘
+          │                       │                          │
+          └───────────────────────┼──────────────────────────┘
+                                  ▼
                 ┌───────────────────────────────────────┐
                 │    release.yml: Publish Release       │
                 │  - Compute SHA256 Checksums           │
@@ -65,7 +62,7 @@ Pemain atau penguji tidak perlu menunggu persetujuan toko aplikasi. Game dapat l
 4. Kembali ke layar instalasi dan ketuk **Install**.
 
 ### Langkah 3: Jalankan Game
-1. Ikon **The Amber Terrarium** (logo kumbang emas botanical) akan muncul di menu aplikasi HP Anda.
+1. Ikon **Tiny Bloomhide** akan muncul di menu aplikasi HP Anda.
 2. Buka game: Orientasi layar akan otomatis mengunci ke **Landscape**, antarmuka safe-area notch aktif, dan kontrol D-Pad/Joystick siap digunakan!
 
 ---
@@ -102,8 +99,8 @@ Jika Anda ingin biner `.apk` dan `.aab` ditandatangani menggunakan sertifikat ri
 | `ANDROID_KEYSTORE_PASSWORD` | Kata sandi release keystore | `PasswordAman123!` |
 | `ANDROID_KEY_ALIAS` | Alias kunci sertifikat | `amber_release_key` |
 
-> [!NOTE]
-> **Toleransi Kegagalan (Fail-Safe):** Jika rahasia di atas belum diisi oleh pengembang, workflow secara otomatis membuat sertifikat release mandiri saat kompilasi. Dengan demikian, pipeline GitHub Actions **tidak akan pernah gagal (build error)** hanya karena belum mengisi secret.
+> [!WARNING]
+> **Produksi & Google Play Store:** Jika rahasia di atas belum diisi, workflow membuat *ephemeral CI keystore* sementara dan mencetak `::warning::` agar pipeline *pre-release* tetap dapat diuji. **Jangan** gunakan biner dengan *ephemeral keystore* untuk unggahan resmi Google Play Console atau pembaruan aplikasi publik karena tanda tangan sertifikat akan berubah di setiap rilis.
 
 ---
 

@@ -1,0 +1,108 @@
+class_name OverworldHudController
+extends RefCounted
+
+## HUD navigation styling, mobile D-pad signal binding, and status readout helpers for OverworldController.
+
+const UiNavStyleHelper = preload("res://scripts/ui/UiNavStyleHelper.gd")
+
+const FALLBACK_D_PAD_DIRS := {
+	"UpBtn": Vector2i(0, -1),
+	"DownBtn": Vector2i(0, 1),
+	"LeftBtn": Vector2i(-1, 0),
+	"RightBtn": Vector2i(1, 0)
+}
+
+
+## Styles top-bar global destination buttons with shared UiNavStyleHelper tokens.
+static func apply_hud_nav_styles(host: Node) -> void:
+	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%TerrariumBtn") as Button)
+	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%LabShopBtn") as Button)
+	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%CatalogBtn") as Button)
+	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%SettingsBtn") as Button)
+
+
+## Connects MobileDPadOverlay signals and fallback buttons to player movement handlers.
+static func wire_mobile_dpad(
+	dpad_overlay: Control,
+	player_provider: Callable,
+	gs: Node,
+	on_dir: Callable,
+	on_sneak: Callable,
+	on_interact: Callable,
+	on_mode: Callable
+) -> void:
+	if not is_instance_valid(dpad_overlay):
+		return
+
+	if dpad_overlay.has_signal("direction_changed") and not dpad_overlay.direction_changed.is_connected(on_dir):
+		dpad_overlay.direction_changed.connect(on_dir)
+	if dpad_overlay.has_signal("sneak_toggled") and not dpad_overlay.sneak_toggled.is_connected(on_sneak):
+		dpad_overlay.sneak_toggled.connect(on_sneak)
+	if dpad_overlay.has_signal("interact_pressed") and not dpad_overlay.interact_pressed.is_connected(on_interact):
+		dpad_overlay.interact_pressed.connect(on_interact)
+	if dpad_overlay.has_signal("mode_changed") and not dpad_overlay.mode_changed.is_connected(on_mode):
+		dpad_overlay.mode_changed.connect(on_mode)
+
+	for btn_name in FALLBACK_D_PAD_DIRS.keys():
+		var btn := dpad_overlay.find_child(btn_name, true, false) as Button
+		var vec: Vector2i = FALLBACK_D_PAD_DIRS[btn_name]
+		if btn and not btn.button_down.is_connected(on_dir.bind(vec)):
+			btn.button_down.connect(func() -> void:
+				var p: PlayerOverworld2D = player_provider.call()
+				if is_instance_valid(p):
+					p.set_virtual_direction(vec)
+			)
+			btn.button_up.connect(func() -> void:
+				var p: PlayerOverworld2D = player_provider.call()
+				if is_instance_valid(p) and p.virtual_dir == vec:
+					p.set_virtual_direction(Vector2i.ZERO)
+			)
+
+	var sneak_btn := dpad_overlay.find_child("SneakToggleBtn", true, false) as Button
+	if sneak_btn and not sneak_btn.toggled.is_connected(on_sneak):
+		sneak_btn.toggled.connect(func(pressed: bool) -> void: on_sneak.call(pressed))
+
+	var interact_btn := dpad_overlay.find_child("InteractBtn", true, false) as Button
+	if interact_btn and not interact_btn.pressed.is_connected(on_interact):
+		interact_btn.pressed.connect(func() -> void: on_interact.call())
+
+	if gs and dpad_overlay.has_method("set_control_mode_by_name"):
+		var ctrl_settings: Dictionary = gs.state.get("controlSettings", {})
+		var initial_mode: String = str(ctrl_settings.get("joystickMode", "DPAD_FIXED"))
+		dpad_overlay.set_control_mode_by_name(initial_mode)
+
+
+## Updates top bar audio label, time phase label, current biome name/vitality, and inventory stats.
+static func refresh_top_hud(
+	controls: Dictionary,
+	gs: Node,
+	audio: Node,
+	current_biome_id: String,
+	biome_display_names: Dictionary
+) -> void:
+	var mute_audio_btn: Button = controls.get("mute_audio_btn")
+	var time_phase_btn: Button = controls.get("time_phase_btn")
+	var circadian_lighting: CircadianLighting2D = controls.get("circadian_lighting")
+	var location_label: Label = controls.get("location_label")
+	var stats_label: Label = controls.get("stats_label")
+
+	if is_instance_valid(mute_audio_btn):
+		mute_audio_btn.text = audio.get_mute_button_label() if (audio and audio.has_method("get_mute_button_label")) else "Suara: ON"
+	if is_instance_valid(time_phase_btn) and is_instance_valid(circadian_lighting):
+		time_phase_btn.text = circadian_lighting.get_phase_display_label()
+
+	if current_biome_id.is_empty():
+		location_label.text = "Lembah Kabut"
+	else:
+		var vit: int = int(gs.state.get("biomeVitality", {}).get(current_biome_id, 50)) if gs else 50
+		location_label.text = "%s · %d%%" % [str(biome_display_names.get(current_biome_id, current_biome_id)), vit]
+
+	if gs:
+		var st: Dictionary = gs.state
+		var cap: int = int(st.get("terrarium", {}).get("capacitySlots", 4))
+		stats_label.text = "H%d · %dk · %d/%d" % [
+			int(st.get("storyProgress", {}).get("currentDay", 1)),
+			int(st.get("coins", 0)),
+			(st.get("insects", []) as Array).size(),
+			cap
+		]

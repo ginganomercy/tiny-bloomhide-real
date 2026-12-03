@@ -1,0 +1,83 @@
+name: Setup Android Export & Keystore
+description: Provision release/ephemeral Android keystore and configure Godot Android export settings.
+
+inputs:
+  godot-version:
+    description: Godot engine version (e.g. 4.7.2)
+    required: true
+  templates-dir:
+    description: Path to versioned Godot export templates directory
+    required: true
+  prepare-gradle:
+    description: Extract android_source.zip for Gradle/AAB builds ("true" or "false")
+    required: false
+    default: "false"
+  keystore-base64:
+    description: Optional Base64-encoded release keystore from GitHub Secrets
+    required: false
+    default: ""
+  keystore-alias:
+    description: Optional release keystore key alias
+    required: false
+    default: ""
+  keystore-password:
+    description: Optional release keystore password
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Provision Keystore & Configure Godot Android Export
+      shell: bash
+      env:
+        KEYSTORE_B64: ${{ inputs.keystore-base64 }}
+        KEY_ALIAS_INPUT: ${{ inputs.keystore-alias }}
+        KEY_PASS_INPUT: ${{ inputs.keystore-password }}
+        GODOT_VER: ${{ inputs.godot-version }}
+        TEMPLATES_DIR: ${{ inputs.templates-dir }}
+        PREPARE_GRADLE: ${{ inputs.prepare-gradle }}
+      run: |
+        set -euo pipefail
+        mkdir -p builds/android
+
+        KEYSTORE_PATH="$(pwd)/builds/android/release.keystore"
+        if [ -n "$KEYSTORE_B64" ]; then
+          if [ -z "$KEY_ALIAS_INPUT" ] || [ -z "$KEY_PASS_INPUT" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is set, so ANDROID_KEY_ALIAS and ANDROID_KEYSTORE_PASSWORD must also be provided."
+            exit 1
+          fi
+          echo "Decoding repository release keystore..."
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
+          KEY_ALIAS="$KEY_ALIAS_INPUT"
+          KEY_PASS="$KEY_PASS_INPUT"
+        else
+          echo "::warning::ANDROID_KEYSTORE_BASE64 secret not set; generating ephemeral CI keystore (not valid for Play Store upgrades)."
+          KEY_ALIAS="tiny_bloomhide_ci"
+          KEY_PASS="tinybloomhide_ci_keystore"
+          rm -f "$KEYSTORE_PATH"
+          keytool -genkey -v -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KEY_PASS" -keypass "$KEY_PASS" \
+            -dname "CN=Tiny Bloomhide, OU=Game, O=Lembah Kabut Studio, C=ID"
+        fi
+
+        echo "::add-mask::$KEY_PASS"
+
+        SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+        JDK_DIR="${JAVA_HOME:-/usr/lib/jvm/temurin-17-jdk-amd64}"
+
+        ARGS=(
+          --godot-version "$GODOT_VER"
+          --templates-dir "$TEMPLATES_DIR"
+          --keystore-path "$KEYSTORE_PATH"
+          --key-alias "$KEY_ALIAS"
+          --key-pass "$KEY_PASS"
+          --sdk-dir "$SDK_DIR"
+          --jdk-dir "$JDK_DIR"
+        )
+        if [ "$PREPARE_GRADLE" = "true" ]; then
+          ARGS+=(--prepare-gradle)
+        fi
+
+        python scripts/ci/configure_android_export.py "${ARGS[@]}"

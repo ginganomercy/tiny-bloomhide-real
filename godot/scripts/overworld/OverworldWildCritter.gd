@@ -24,6 +24,7 @@ var alert_sprite: Sprite2D
 var rustle_sprite: Sprite2D
 
 
+## Initializes the wild critter biome indicator and resets its visible patience timer.
 func setup(p_biome_id: String, p_bait_tag: String, world_pos: Vector2) -> void:
 	biome_id = p_biome_id
 	bait_tag = p_bait_tag
