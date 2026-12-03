@@ -1,18 +1,20 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/title/TitleScreenController.gd" id="1_title"]
 [ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="2_logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MobileSettingsModal.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://scenes/ui/QuitConfirmModal.tscn" id="4_quit"]
 [ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_wordmark.png" id="5_wordmark"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_medallion_bg.png" id="6_medallion"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_sparkles.png" id="7_sparkles"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
-bg_color = Color(0.18, 0.38, 0.28, 1)
+bg_color = Color(0.357, 0.169, 0.839, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.12, 0.28, 0.20, 1)
+border_color = Color(0.91, 0.204, 0.541, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -23,12 +25,12 @@ content_margin_right = 16
 content_margin_bottom = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
-bg_color = Color(0.965, 0.945, 0.910, 1)
+bg_color = Color(0.996, 0.973, 0.988, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.451, 0.306, 0.173, 1)
+border_color = Color(0.906, 0.733, 0.816, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -39,12 +41,12 @@ content_margin_right = 16
 content_margin_bottom = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_quit"]
-bg_color = Color(0.92, 0.88, 0.84, 0.85)
+bg_color = Color(0.961, 0.933, 0.961, 0.92)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.60, 0.50, 0.42, 1)
+border_color = Color(0.74, 0.63, 0.76, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -116,7 +118,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 0.992, 0.984, 1)
+color = Color(1, 0.988, 0.98, 1)
 
 [node name="MainContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -143,10 +145,23 @@ alignment = 1
 theme_override_constants/separation = 8
 
 [node name="LogoStage" type="Control" parent="MainContainer/HBox/BrandSection"]
-custom_minimum_size = Vector2(310, 310)
+custom_minimum_size = Vector2(320, 320)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
+
+[node name="MedallionBg" type="TextureRect" parent="MainContainer/HBox/BrandSection/LogoStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_medallion")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="MantisLogo" type="TextureRect" parent="MainContainer/HBox/BrandSection/LogoStage"]
 unique_name_in_owner = true
@@ -157,13 +172,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SparklesLayer" type="TextureRect" parent="MainContainer/HBox/BrandSection/LogoStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_sparkles")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="WordmarkLogo" type="TextureRect" parent="MainContainer/HBox/BrandSection"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(460, 150)
+custom_minimum_size = Vector2(460, 176)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("5_wordmark")
@@ -172,10 +201,10 @@ stretch_mode = 5
 
 [node name="TaglineLabel" type="Label" parent="MainContainer/HBox/BrandSection"]
 layout_mode = 2
-text = "Jurnal Naturalis & Konservatori Serangga"
+text = "Konservatori Terarium & Ekspedisi Naturalis"
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.451, 0.306, 0.173, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.369, 0.275, 0.439, 1)
+theme_override_font_sizes/font_size = 15
 
 [node name="MenuSection" type="VBoxContainer" parent="MainContainer/HBox"]
 layout_mode = 2
@@ -188,7 +217,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 text = "EKSPEDISI LEMBAH KABUT"
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.451, 0.306, 0.173, 1)
+theme_override_colors/font_color = Color(0.357, 0.169, 0.839, 1)
 theme_override_font_sizes/font_size = 16
 
 [node name="ContinueBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
@@ -213,10 +242,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 52)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
-theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
-theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
-theme_override_colors/font_focus_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_color = Color(0.169, 0.09, 0.271, 1)
+theme_override_colors/font_hover_color = Color(0.839, 0.184, 0.525, 1)
+theme_override_colors/font_pressed_color = Color(0.357, 0.169, 0.839, 1)
+theme_override_colors/font_focus_color = Color(0.839, 0.184, 0.525, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
@@ -228,10 +257,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 52)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
-theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
-theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
-theme_override_colors/font_focus_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_color = Color(0.169, 0.09, 0.271, 1)
+theme_override_colors/font_hover_color = Color(0.839, 0.184, 0.525, 1)
+theme_override_colors/font_pressed_color = Color(0.357, 0.169, 0.839, 1)
+theme_override_colors/font_focus_color = Color(0.839, 0.184, 0.525, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
@@ -243,10 +272,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 52)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.24, 0.16, 0.10, 1)
-theme_override_colors/font_hover_color = Color(0.18, 0.38, 0.28, 1)
-theme_override_colors/font_pressed_color = Color(0.18, 0.38, 0.28, 1)
-theme_override_colors/font_focus_color = Color(0.18, 0.38, 0.28, 1)
+theme_override_colors/font_color = Color(0.169, 0.09, 0.271, 1)
+theme_override_colors/font_hover_color = Color(0.839, 0.184, 0.525, 1)
+theme_override_colors/font_pressed_color = Color(0.357, 0.169, 0.839, 1)
+theme_override_colors/font_focus_color = Color(0.839, 0.184, 0.525, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")

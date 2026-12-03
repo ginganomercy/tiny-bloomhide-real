@@ -1,6 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/terrarium/TerrariumSceneController.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand_icon"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="3_brand_emblem"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pollen"]
 particle_flag_disable_z = true
@@ -135,7 +137,19 @@ theme_override_constants/separation = 5
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
-[node name="HeaderStatsLabel" type="Label" parent="TopHudLayer/TopMargin/TopRow/TerrariumBadge"]
+[node name="TerrariumRow" type="HBoxContainer" parent="TopHudLayer/TopMargin/TopRow/TerrariumBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BrandSeal" type="TextureRect" parent="TopHudLayer/TopMargin/TopRow/TerrariumBadge/TerrariumRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_brand_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderStatsLabel" type="Label" parent="TopHudLayer/TopMargin/TopRow/TerrariumBadge/TerrariumRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
@@ -354,9 +368,22 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="EvoTitleLabel" type="Label" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox"]
+[node name="EvoHeaderRow" type="HBoxContainer" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EvolutionSeal" type="TextureRect" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox/EvoHeaderRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_brand_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EvoTitleLabel" type="Label" parent="TopHudLayer/EvolutionModal/ModalCard/ModalVBox/EvoHeaderRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
 theme_override_font_sizes/font_size = 18
 text = "Catatan Metamorfosis!"

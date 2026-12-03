@@ -28,6 +28,12 @@ const COLOR_PIN_BG := Color(0.88, 0.56, 0.12, 0.95)
 const COLOR_PIN_BORDER := Color(1.0, 0.98, 0.92, 1.0)
 const COLOR_WHITE := Color(1.0, 1.0, 1.0, 1.0)
 
+const COLOR_BRAND_ORCHID_PURPLE := Color(0.357, 0.169, 0.839, 1.0) # #5B2BD6
+const COLOR_BRAND_ORCHID_PINK := Color(0.910, 0.204, 0.541, 1.0)   # #E8348A
+const COLOR_BRAND_LIP_GOLD := Color(1.0, 0.788, 0.235, 1.0)        # #FFC93C
+const COLOR_BRAND_PLUM_INK := Color(0.169, 0.090, 0.271, 1.0)      # #2B1745
+const COLOR_BRAND_CREAM := Color(1.0, 0.988, 0.980, 1.0)           # #FFFCFA
+
 const RARITY_NAMES := ["COMMON", "UNCOMMON", "RARE", "EPIC", "MYTHIC"]
 const RARITY_COLORS := [
 	Color(0.40, 0.36, 0.31, 1.0),

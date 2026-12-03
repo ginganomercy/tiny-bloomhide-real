@@ -1,6 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/MobileSettingsModalController.gd" id="1_settings"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand_icon"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="3_brand_emblem"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scrim"]
 bg_color = Color(0.11, 0.08, 0.05, 0.65)
@@ -99,13 +101,22 @@ theme_override_constants/separation = 12
 
 [node name="HeaderRow" type="HBoxContainer" parent="CenterBox/SettingsCard/ContentVBox"]
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BrandSeal" type="TextureRect" parent="CenterBox/SettingsCard/ContentVBox/HeaderRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_brand_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="CenterBox/SettingsCard/ContentVBox/HeaderRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
 theme_override_font_sizes/font_size = 18
-text = "⚙ PENGATURAN KONSERVATORI"
+text = "PENGATURAN KONSERVATORI"
 
 [node name="CloseBtn" type="Button" parent="CenterBox/SettingsCard/ContentVBox/HeaderRow"]
 unique_name_in_owner = true
@@ -284,17 +295,40 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_credits_box")
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="CreditsTitle" type="Label" parent="CenterBox/CreditsPanel/CreditsVBox"]
+[node name="CreditsBrandRow" type="HBoxContainer" parent="CenterBox/CreditsPanel/CreditsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.32, 0.22, 0.12, 1)
+theme_override_constants/separation = 12
+
+[node name="CreditsLogo" type="TextureRect" parent="CenterBox/CreditsPanel/CreditsVBox/CreditsBrandRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_brand_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CreditsTitleVBox" type="VBoxContainer" parent="CenterBox/CreditsPanel/CreditsVBox/CreditsBrandRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="CreditsTitle" type="Label" parent="CenterBox/CreditsPanel/CreditsVBox/CreditsBrandRow/CreditsTitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.294, 0.078, 0.314, 1)
 theme_override_font_sizes/font_size = 16
-text = "Tiny Bloomhide — Tim & Dokumentasi"
+text = "Tiny Bloomhide · Lembah Kabut Studio"
+
+[node name="CreditsSubtitle" type="Label" parent="CenterBox/CreditsPanel/CreditsVBox/CreditsBrandRow/CreditsTitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.357, 0.169, 0.839, 1)
+theme_override_font_sizes/font_size = 12
+text = "Kecil · Mekar · Tak Terlihat"
 
 [node name="CreditsDesc" type="Label" parent="CenterBox/CreditsPanel/CreditsVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
 theme_override_font_sizes/font_size = 13
-text = "Versi: 1.0.0 Commercial Mobile Release
+text = "Versi: 1.0.2 Release · Godot 4.7
 Desain Game: Botanical Entomologist Conservatory Simulator
 Arsitektur: Zero-Permadeath, GLES3 Compatibility, Offline-First
 Dibuat dengan dedikasi pelestarian keanekaragaman hayati serangga."

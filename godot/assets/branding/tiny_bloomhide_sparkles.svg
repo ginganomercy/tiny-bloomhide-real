@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Tiny Bloomhide - Golden Sparkles</title>
+  <defs>
+    <linearGradient id="gSep" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5B2BD6" />
+      <stop offset="1" stop-color="#E8348A" />
+    </linearGradient>
+    <linearGradient id="gPet" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E8348A" />
+      <stop offset="1" stop-color="#FF9CCB" />
+    </linearGradient>
+    <linearGradient id="gLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC93C" />
+      <stop offset="1" stop-color="#FF8A1F" />
+    </linearGradient>
+    <linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#FADBEA" />
+    </linearGradient>
+    <radialGradient id="gBack" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE6F2" />
+      <stop offset=".7" stop-color="#F6E9FF" />
+      <stop offset="1" stop-color="#FFFCFA" />
+    </radialGradient>
+    <g id="pr">
+      <path d="M0 0 C-72 -30 -88 -122 -38 -162 C-10 -184 10 -184 38 -162 C88 -122 72 -30 0 0Z" />
+      <path d="M0 -24 L0 -130 M-3 -60 L-34 -116 M3 -60 L34 -116" fill="none" stroke="#fff" stroke-width="3" opacity=".35" />
+    </g>
+    <g id="pn">
+      <path d="M0 0 C-46 -36 -54 -112 0 -156 C54 -112 46 -36 0 0Z" />
+      <path d="M0 -24 L0 -120" fill="none" stroke="#fff" stroke-width="3" opacity=".3" />
+    </g>
+    <path id="star" d="M0 -20 C2 -6 6 -2 20 0 C6 2 2 6 0 20 C-2 6 -6 2 -20 0 C-6 -2 -2 -6 0 -20Z" />
+  </defs>
+  <g transform="translate(256 256) scale(0.84) translate(-500 -345)">
+    <g id="brand-sparkles" fill="#FFC93C">
+      <use href="#star" transform="translate(255 205) scale(1.1)" />
+      <use href="#star" transform="translate(760 190) scale(.8)" />
+      <use href="#star" transform="translate(790 470) scale(1.0)" />
+      <use href="#star" transform="translate(215 470) scale(.7)" />
+    </g>
+  </g>
+</svg>

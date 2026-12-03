@@ -16,10 +16,17 @@ const BREATHING_SCALE_BASE := Vector2(1.0, 1.0)
 const BREATHING_FLOAT_OFFSET_PX: float = 6.0
 const BREATHING_ROTATION_RAD: float = 0.014
 const BREATHING_CYCLE_DURATION_SEC: float = 2.8
+const MEDALLION_PULSE_SCALE := Vector2(1.045, 1.045)
+const SPARKLE_ALPHA_MIN: float = 0.42
+const SPARKLE_ALPHA_MAX: float = 1.0
+const SPARKLE_CYCLE_SEC: float = 1.6
+const SPARKLE_ROTATE_RAD: float = 0.035
 const MENU_STAGGER_DURATION_SEC: float = 0.22
 const FADE_DURATION_SEC: float = 0.25
 
+@onready var medallion_bg: TextureRect = %MedallionBg
 @onready var mantis_logo: TextureRect = %MantisLogo
+@onready var sparkles_layer: TextureRect = %SparklesLayer
 @onready var continue_btn: Button = %ContinueBtn
 @onready var new_game_btn: Button = %NewGameBtn
 @onready var catalog_btn: Button = %CatalogBtn
@@ -37,6 +44,8 @@ const FADE_DURATION_SEC: float = 0.25
 
 var _is_transitioning: bool = false
 var _breathing_tween: Tween = null
+var _sparkles_tween: Tween = null
+var _medallion_tween: Tween = null
 
 
 ## Initializes menu bindings, checks save availability, and starts entry animations.
@@ -46,6 +55,7 @@ func _ready() -> void:
 	_update_save_availability()
 	_update_version_label()
 	_start_mascot_breathing()
+	_start_medallion_and_sparkles()
 	_play_menu_stagger_in()
 	_play_enter_fade()
 
@@ -128,7 +138,15 @@ func _update_save_availability() -> void:
 
 func _update_version_label() -> void:
 	if is_instance_valid(version_label):
-		version_label.text = "Tiny Bloomhide v1.0.0 · Lembah Kabut Studio · Godot 4.3 (GL Compatibility)"
+		version_label.text = "Tiny Bloomhide v1.0.2 · Lembah Kabut Studio · Godot 4.7 (GL Compatibility)"
+
+
+func _bind_centered_pivot(target: Control) -> void:
+	target.pivot_offset = target.size / 2.0
+	target.item_rect_changed.connect(func() -> void:
+		if is_instance_valid(target):
+			target.pivot_offset = target.size / 2.0
+	)
 
 
 func _start_mascot_breathing() -> void:
@@ -136,11 +154,7 @@ func _start_mascot_breathing() -> void:
 		return
 
 	# Ensure pivot is centered for natural organic floating & breathing without typography jitter
-	mantis_logo.pivot_offset = mantis_logo.size / 2.0
-	mantis_logo.item_rect_changed.connect(func():
-		if is_instance_valid(mantis_logo):
-			mantis_logo.pivot_offset = mantis_logo.size / 2.0
-	)
+	_bind_centered_pivot(mantis_logo)
 
 	if _breathing_tween and _breathing_tween.is_valid():
 		_breathing_tween.kill()
@@ -155,6 +169,30 @@ func _start_mascot_breathing() -> void:
 	_breathing_tween.tween_property(mantis_logo, "scale", BREATHING_SCALE_BASE, BREATHING_CYCLE_DURATION_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_breathing_tween.tween_property(mantis_logo, "position:y", base_y + BREATHING_FLOAT_OFFSET_PX * 0.5, BREATHING_CYCLE_DURATION_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_breathing_tween.tween_property(mantis_logo, "rotation", -BREATHING_ROTATION_RAD, BREATHING_CYCLE_DURATION_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## Animates the radial medallion aura and golden four-point sparkles independently from the wordmark.
+func _start_medallion_and_sparkles() -> void:
+	if is_instance_valid(medallion_bg):
+		_bind_centered_pivot(medallion_bg)
+		if _medallion_tween and _medallion_tween.is_valid():
+			_medallion_tween.kill()
+		_medallion_tween = create_tween().set_loops()
+		_medallion_tween.tween_property(medallion_bg, "scale", MEDALLION_PULSE_SCALE, BREATHING_CYCLE_DURATION_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_medallion_tween.tween_property(medallion_bg, "scale", BREATHING_SCALE_BASE, BREATHING_CYCLE_DURATION_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	if is_instance_valid(sparkles_layer):
+		_bind_centered_pivot(sparkles_layer)
+		if _sparkles_tween and _sparkles_tween.is_valid():
+			_sparkles_tween.kill()
+		sparkles_layer.modulate.a = SPARKLE_ALPHA_MIN
+		_sparkles_tween = create_tween().set_loops()
+		_sparkles_tween.set_parallel(true)
+		_sparkles_tween.tween_property(sparkles_layer, "modulate:a", SPARKLE_ALPHA_MAX, SPARKLE_CYCLE_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_sparkles_tween.tween_property(sparkles_layer, "rotation", SPARKLE_ROTATE_RAD, SPARKLE_CYCLE_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_sparkles_tween.chain().set_parallel(true)
+		_sparkles_tween.tween_property(sparkles_layer, "modulate:a", SPARKLE_ALPHA_MIN, SPARKLE_CYCLE_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_sparkles_tween.tween_property(sparkles_layer, "rotation", -SPARKLE_ROTATE_RAD, SPARKLE_CYCLE_SEC).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _play_menu_stagger_in() -> void:

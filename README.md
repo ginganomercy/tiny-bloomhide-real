@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/tiny_bloomhide_banner_horizontal.svg" alt="Tiny Bloomhide — Kecil, Mekar, Tak Terlihat" width="680" />
+</p>
+
 # Tiny Bloomhide
 
 *Kecil · Mekar · Tak Terlihat* — Cozy botanical **Wingspan-style** naturalist terrarium collector, field overworld explorer, and genetics breeder built with **Godot `4.7.2`** (`gl_compatibility`, Mobile Landscape `1280×720`) and a **TypeScript Domain/Simulation Core**.

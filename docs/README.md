@@ -1,6 +1,6 @@
 # 📚 Indeks Dokumentasi & Panduan Repositori — *Tiny Bloomhide*
 
-Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–32).
+Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–38).
 
 ---
 
@@ -19,7 +19,7 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 
 ---
 
-## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–27*)
+## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–38*)
 
 | Sprint | Fokus & Modul | Status | Artefak Kunci | Verifikasi |
 |---|---|---|---|---|
@@ -53,6 +53,12 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 | **Sprint 30** | Unifikasi `BotanicalTheme.gd` & Dekomposisi Scene Controllers | ✅ Selesai | `BotanicalTheme.gd`, `BreedingLabPresenter`, `OrderShopPresenter`, `Catalog*`, `Terrarium*`, `Overworld*` | `bun run verify:all` |
 | **Sprint 31** | Folderisasi `godot/scenes/screens/` & `godot/scripts/{entities,scenes}/` | ✅ Selesai | Subfolder scene & entity + migrasi `.tscn`, `.uid`, `project.godot` | `bun run verify:all` |
 | **Sprint 32** | Restrukturisasi Folder Test Domain & Guardrail Hygiene CI | ✅ Selesai | `tests/{domain,scenes,pipeline}/`, `godot/scripts/tests/{unit,integration,pipeline}/`, `codebase-hygiene.test.ts` | `bun run verify:all` |
+| **Sprint 33** | Ingest SVG Brand Baru, Dekomposisi Layer & Multi-Size Icon Pipeline | ✅ Selesai | `tiny_bloomhide_{mark,full_vertical}.svg`, `build_logo_assets.py`, `BotanicalTheme.gd` | `pipeline/test_branding_assets.gd` |
+| **Sprint 34** | Wiring Ikon Launcher Windows (`.ico`), Android Adaptive & Favicon Web | ✅ Selesai | `export_presets.cfg`, `README.md`, `preview/game-vertical-slice.html` | `pipeline/test_store_readiness.gd` |
+| **Sprint 35** | Redesign `TitleScreen` Medallion Orchid Mantis & Animasi `#FFC93C` | ✅ Selesai | `TitleScreen.tscn`, `TitleScreenController.gd`, Cream `#FFFCFA` | `integration/test_title_screen.gd` |
+| **Sprint 36** | Integrasi Segel Identitas (`BrandSeal`) di 5 Scene Gameplay & Atlas Maskot | ✅ Selesai | `UiNavStyleHelper.gd`, 5 scenes gameplay, `CatalogCardBuilder.gd` (`ORC_01`) | `integration/test_layout_bounds.gd` |
+| **Sprint 37** | Poles Modal Sistem (`Settings`, `QuitConfirm`, `Encounter`) & Sparkle Highlight | ✅ Selesai | `MobileSettingsModal.tscn`, `QuitConfirmModal.tscn`, `OverworldEncounterModal.*` | `integration/test_os_lifecycle_modals.gd` |
+| **Sprint 38** | Penguncian Guardrail Test Branding, Verifikasi Menyeluruh & Sinkronisasi Docs | ✅ Selesai | `branding-assets.test.ts`, `test_branding_assets.gd`, `docs/` | `bun run verify:all` |
 
 ---
 

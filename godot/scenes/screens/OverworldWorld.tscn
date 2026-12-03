@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/OverworldController.gd" id="1_ow"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MobileDPadOverlay.tscn" id="2_dpad"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/InkDialogueBox.tscn" id="5_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MobileSettingsModal.tscn" id="6_settings"]
 [ext_resource type="PackedScene" path="res://scenes/ui/QuitConfirmModal.tscn" id="7_quit"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="8_brand"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_pill"]
 bg_color = Color(0.996, 0.984, 0.949, 0.92)
@@ -93,7 +94,19 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hud_pill")
 
-[node name="LocationLabel" type="Label" parent="HudLayer/TopMargin/TopNavRow/LocationBadge"]
+[node name="LocationRow" type="HBoxContainer" parent="HudLayer/TopMargin/TopNavRow/LocationBadge"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BrandSeal" type="TextureRect" parent="HudLayer/TopMargin/TopNavRow/LocationBadge/LocationRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_brand")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LocationLabel" type="Label" parent="HudLayer/TopMargin/TopNavRow/LocationBadge/LocationRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)

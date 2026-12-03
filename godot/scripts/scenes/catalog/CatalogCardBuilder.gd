@@ -4,11 +4,15 @@ extends RefCounted
 ## Static UI card and parchment filter styling helpers for CollectionCatalogController.
 
 const BotanicalTheme = preload("res://scripts/ui/BotanicalTheme.gd")
+const UiNavStyleHelper = preload("res://scripts/ui/UiNavStyleHelper.gd")
 
 const CARD_IDLE_SWAY_AMP: float = 0.010
 const CARD_IDLE_SPEED_HZ: float = 0.42
 const CARD_PHASE_STAGGER_RAD: float = 1.15
 const DORMANT_MIX_ACTIVE: float = 0.70
+const MASCOT_SPECIES_ID: String = "ORC_01"
+const MASCOT_SEAL_SIZE_PX: int = 16
+const MASCOT_BADGE_TEXT: String = "★ MASKOT"
 
 
 ## Styles the catalog search box and filter dropdowns with shared parchment BotanicalTheme tokens.
@@ -126,8 +130,14 @@ static func _build_base_card(
 	card.add_child(vbox)
 
 	var top_row := HBoxContainer.new()
+	top_row.add_theme_constant_override("separation", 4)
 	vbox.add_child(top_row)
 	top_row.add_child(BotanicalTheme.make_label(top_left_txt, 11, BotanicalTheme.get_rarity_color(color_idx)))
+	if sp_id == MASCOT_SPECIES_ID:
+		var mascot_seal: TextureRect = UiNavStyleHelper.create_brand_seal(MASCOT_SEAL_SIZE_PX, false)
+		mascot_seal.name = "MascotSeal"
+		top_row.add_child(mascot_seal)
+		top_row.add_child(BotanicalTheme.make_label(MASCOT_BADGE_TEXT, 10, BotanicalTheme.COLOR_BRAND_ORCHID_PINK))
 
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL

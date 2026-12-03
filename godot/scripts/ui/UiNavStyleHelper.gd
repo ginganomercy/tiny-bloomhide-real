@@ -28,6 +28,10 @@ const COLOR_PARCHMENT_BORDER := Color(0.600, 0.506, 0.376, 1.0)
 const PILL_CORNER_RADIUS_PX: int = 8
 const PILL_PAD_H_PX: int = 12
 const PILL_PAD_V_PX: int = 8
+const BRAND_SEAL_DEFAULT_PX: int = 24
+
+const BRAND_ICON_64: Texture2D = preload("res://assets/icons/app_icon_64.png")
+const BRAND_EMBLEM: Texture2D = preload("res://assets/branding/tiny_bloomhide_emblem_clean.png")
 
 
 static func _make_box(bg: Color, border: Color, border_w: int = 1, radius: int = PILL_CORNER_RADIUS_PX, pad_h: int = PILL_PAD_H_PX, pad_v: int = PILL_PAD_V_PX) -> StyleBoxFlat:
@@ -95,3 +99,14 @@ static func style_segmented_tab(btn: Button, is_active: bool) -> void:
 		var h := _make_box(COLOR_PARCHMENT_HOVER, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7)
 		var p := _make_box(COLOR_PARCHMENT_PRESSED, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7)
 		_apply_button_palette(btn, n, h, p, COLOR_INK_TEXT)
+
+
+## Creates a non-interactive Tiny Bloomhide brand seal TextureRect for HUD pills and modal headers.
+static func create_brand_seal(size_px: int = BRAND_SEAL_DEFAULT_PX, use_full_icon: bool = true) -> TextureRect:
+	var icon_rect := TextureRect.new()
+	icon_rect.texture = BRAND_ICON_64 if use_full_icon else BRAND_EMBLEM
+	icon_rect.custom_minimum_size = Vector2(size_px, size_px)
+	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	return icon_rect

@@ -8,6 +8,8 @@ signal encounter_closed(go_to_terrarium: bool)
 
 const MANIFEST_JSON_PATH := "res://assets/sprites/manifest.json"
 const CLUE_BONUS_PURITY: int = 12
+const MASCOT_SPECIES_ID: String = "ORC_01"
+const SPARKLE_RARITIES: Array[String] = ["RARE", "EPIC", "MYTHIC"]
 
 var manifest_species: Dictionary = {}
 var active_encounter: Dictionary = {}
@@ -26,6 +28,8 @@ var needle_u: float = 0.5
 @onready var swing_net_btn: Button = %SwingNetBtn
 @onready var result_row: HBoxContainer = %ResultRow
 @onready var result_sprite: TextureRect = %ResultSprite
+@onready var sparkle_banner: PanelContainer = %SparkleBanner
+@onready var sparkle_badge_label: Label = %SparkleBadgeLabel
 @onready var result_summary_label: Label = %ResultSummaryLabel
 @onready var modal_status_label: Label = %ModalStatusLabel
 
@@ -59,6 +63,8 @@ func open_for_biome(gs: Node, biome_id: String, bait_tag: String, time_of_day: S
 	needle_t = 0.0
 	needle_u = 0.5
 	result_row.visible = false
+	if is_instance_valid(sparkle_banner):
+		sparkle_banner.visible = false
 	swing_net_btn.visible = true
 	swing_net_btn.disabled = false
 
@@ -125,12 +131,17 @@ func swing_with_needle(u_val: float) -> Dictionary:
 	if audio and audio.has_method("play_sfx"):
 		audio.play_sfx("CAPTURE_SUCCESS")
 
-	# Gold sparkle juice on Rare/Epic/Mythic
+	# Gold sparkle juice (#FFC93C) on Rare/Epic/Mythic or mascot Orchid Mantis (ORC_01)
 	var def: Dictionary = gs.get_species_def(sp_id)
 	var rarity_str: String = str(def.get("rarity", "COMMON"))
-	if rarity_str in ["RARE", "EPIC", "MYTHIC"] and is_instance_valid(gold_sparkles):
+	var is_sparkle_highlight: bool = (rarity_str in SPARKLE_RARITIES) or (sp_id == MASCOT_SPECIES_ID)
+	if is_sparkle_highlight and is_instance_valid(gold_sparkles):
 		gold_sparkles.restart()
 		gold_sparkles.emitting = true
+	if is_instance_valid(sparkle_banner):
+		sparkle_banner.visible = is_sparkle_highlight
+	if is_sparkle_highlight and is_instance_valid(sparkle_badge_label):
+		sparkle_badge_label.text = "★ MASKOT KONSERVATORI · ORCHID MANTIS!" if sp_id == MASCOT_SPECIES_ID else "★ TEMUAN %s!" % rarity_str
 
 	var tex_rel: String = str(manifest_species.get(sp_id, {}).get("stages", {}).get("JUVENILE", ""))
 	if not tex_rel.is_empty() and ResourceLoader.exists("res://" + tex_rel):

@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/catalog/CollectionCatalogController.gd" id="1_cat"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outer"]
 bg_color = Color(0.957, 0.922, 0.835, 1)
@@ -174,6 +175,14 @@ text = "← Kembali"
 
 [node name="NavDivider" type="VSeparator" parent="Margin/RootVBox/TopNavRow"]
 layout_mode = 2
+
+[node name="BrandSeal" type="TextureRect" parent="Margin/RootVBox/TopNavRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_brand")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="OverworldBtn" type="Button" parent="Margin/RootVBox/TopNavRow"]
 unique_name_in_owner = true

@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/QuitConfirmModalController.gd" id="1_quit"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand_icon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scrim"]
 bg_color = Color(0.11, 0.08, 0.05, 0.65)
@@ -65,11 +66,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 layout_mode = 2
 theme_override_constants/separation = 12
 
+[node name="BrandSeal" type="TextureRect" parent="CenterBox/ModalCard/CardVBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_brand_icon")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="TitleLabel" type="Label" parent="CenterBox/ModalCard/CardVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.16, 0.08, 1)
 theme_override_font_sizes/font_size = 17
-text = "🚪 KELUAR DARI PERMAINAN?"
+text = "KELUAR DARI PERMAINAN?"
 horizontal_alignment = 1
 
 [node name="BodyLabel" type="Label" parent="CenterBox/ModalCard/CardVBox"]
@@ -104,4 +114,4 @@ size_flags_horizontal = 3
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_quit_btn")
-text = "🚪 Simpan & Keluar"
+text = "✓ Simpan & Keluar"

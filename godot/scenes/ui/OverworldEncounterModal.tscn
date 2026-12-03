@@ -1,6 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/OverworldEncounterModalController.gd" id="1_modal"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand_icon"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_sparkles.png" id="3_sparkles"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scrim"]
 bg_color = Color(0.11, 0.08, 0.05, 0.56)
@@ -51,6 +53,22 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sparkle_pill"]
+bg_color = Color(0.294, 0.078, 0.314, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.788, 0.235, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 4
+content_margin_right = 10
+content_margin_bottom = 4
+
 [node name="OverworldEncounterModal" type="PanelContainer"]
 visible = false
 anchors_preset = 15
@@ -87,7 +105,7 @@ initial_velocity_min = 60.0
 initial_velocity_max = 160.0
 scale_amount_min = 2.5
 scale_amount_max = 5.0
-color = Color(1, 0.84, 0.22, 0.95)
+color = Color(1, 0.788, 0.235, 0.96)
 
 [node name="CardVBox" type="VBoxContainer" parent="CenterBox/ModalCard"]
 layout_mode = 2
@@ -96,6 +114,14 @@ theme_override_constants/separation = 10
 [node name="HeaderRow" type="HBoxContainer" parent="CenterBox/ModalCard/CardVBox"]
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="BrandSeal" type="TextureRect" parent="CenterBox/ModalCard/CardVBox/HeaderRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_brand_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="EncounterTitleLabel" type="Label" parent="CenterBox/ModalCard/CardVBox/HeaderRow"]
 unique_name_in_owner = true
@@ -177,6 +203,31 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
+
+[node name="SparkleBanner" type="PanelContainer" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sparkle_pill")
+
+[node name="SparkleRow" type="HBoxContainer" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/SparkleBanner"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SparkleIcon" type="TextureRect" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/SparkleBanner/SparkleRow"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_sparkles")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SparkleBadgeLabel" type="Label" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox/SparkleBanner/SparkleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.788, 0.235, 1)
+theme_override_font_sizes/font_size = 11
+text = "★ TEMUAN LANGKA!"
 
 [node name="ResultSummaryLabel" type="Label" parent="CenterBox/ModalCard/CardVBox/ResultRow/ResultActionsVBox"]
 unique_name_in_owner = true

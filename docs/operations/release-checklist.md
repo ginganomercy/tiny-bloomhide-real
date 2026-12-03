@@ -13,8 +13,8 @@
 - **Ikon Aplikasi & Splash Screen:**
   - Ikon store beresolusi tinggi: `res://assets/icons/app_icon_1024.png` (1024×1024 PNG).
   - Ikon medium / boot splash: `res://assets/icons/app_icon_512.png` (512×512 PNG).
-  - Launcher icon: `res://assets/icons/app_icon_192.png` (192×192 PNG).
-  - Boot splash background: Parchment warm `#F6F1E1` (`Color(0.965, 0.945, 0.882, 1.0)`).
+  - Launcher icon & segel HUD: `res://assets/icons/app_icon_192.png`, `app_icon_64.png`, `app_icon_32.png`, serta `app_icon_adaptive_fg/bg.png` (`432×432`).
+  - Boot splash background: Cream Orchid `#FFFCFA` (`Color(1.0, 0.992, 0.984, 1.0)`).
 
 ---
 
@@ -27,7 +27,7 @@
 ---
 
 ## 3. Suite Verifikasi Otomatis Wajib (Semua Wajib PASS)
-1. `bun run test` — 42 suite TypeScript (`128` test) untuk aturan domain, breeding genetik, save atomik, resiliensi siklus hidup, dan kebersihan codebase (`codebase-hygiene.test.ts`).
+1. `bun run test` — 43 suite TypeScript (`134` test) untuk aturan domain, breeding genetik, save atomik, branding/icon integration (`branding-assets.test.ts`), dan kebersihan codebase (`codebase-hygiene.test.ts`).
 2. `bun run test:godot` (`python scripts/run_godot_tests.py`) — Seluruh 23 suite headless Godot Engine (`unit/`, `integration/`, `pipeline/`):
    - `unit/test_game_state_service.gd`: Save state atomik, registri XML, zero-permadeath, backup `.bak`
    - `integration/test_catalog_atlas_scene.gd`: Katalog & Atlas 12 spesies, hotspot UV, kuis entomologi
@@ -55,13 +55,14 @@
 ### Preset 0 — Windows Desktop (`x86_64`)
 - Target: `../builds/windows/TheAmberTerrarium.exe`
 - Standalone self-contained binary (`embed_pck = true`)
-- Ikon aplikasi: `res://assets/icons/app_icon_512.png`
+- Ikon aplikasi: `res://assets/icons/app_icon.ico` (`16–256px` multi-layer)
 
-### Preset 1 — Android (`AAB / App Bundle`)
-- Target: `../builds/android/TheAmberTerrarium.aab`
-- Package unique name: `org.amberterrarium.game`
+### Preset 1 & 2 — Android (`AAB` & `Android APK`)
+- Target: `../builds/android/TheAmberTerrarium.aab` & `TheAmberTerrarium.apk`
+- Package unique name: `org.tinybloomhide.game`
 - Version Code: `1`, Version Name: `1.0.0`
-- Min SDK: `26` (Android 8.0 Oreo), Target SDK: `34` (Android 14)
+- Ikon Launcher: `app_icon_512.png`, `app_icon_192.png`, serta Adaptive Foreground & Background `432×432` px (`app_icon_adaptive_fg.png` / `app_icon_adaptive_bg.png`)
+- Min SDK: `26` (Android 8.0 Oreo pada Gradle AAB), Target SDK: `36`
 - Architectures: `arm64-v8a` dan `armeabi-v7a`
 - Permissions: Zero-invasive permissions (`internet = false`, aman untuk Family Policy)
-- Panduan penandatanganan Keystore: [docs/operations/android-keystore-guide.md](file:///c:/Users/RAFLY%20A.R/Downloads/game-dev/docs/operations/android-keystore-guide.md)
+- Panduan penandatanganan Keystore: [android-keystore-guide.md](android-keystore-guide.md)

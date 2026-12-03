@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/expedition/FieldExpeditionController.gd" id="1_exp"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.945, 0.914, 0.824, 1)
@@ -139,6 +140,14 @@ layout_mode = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "Lab"
+
+[node name="BrandSeal" type="TextureRect" parent="Margin/RootVBox/TopNavRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_brand")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="Margin/RootVBox/TopNavRow"]
 layout_mode = 2

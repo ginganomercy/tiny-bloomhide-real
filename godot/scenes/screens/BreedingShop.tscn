@@ -1,6 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/breeding/BreedingShopController.gd" id="1_bshop"]
+[ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand_icon"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="3_brand_emblem"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.945, 0.914, 0.824, 1)
@@ -116,6 +118,14 @@ text = "← Kembali"
 
 [node name="NavDivider" type="VSeparator" parent="Margin/RootVBox/TopNavRow"]
 layout_mode = 2
+
+[node name="BrandSeal" type="TextureRect" parent="Margin/RootVBox/TopNavRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_brand_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="OverworldBtn" type="Button" parent="Margin/RootVBox/TopNavRow"]
 unique_name_in_owner = true
@@ -353,9 +363,22 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="StoryHeadlineLabel" type="Label" parent="Margin/RootVBox/ShopPane/ShopVBox/StoryPanel/StoryHBox/StoryBodyVBox"]
+[node name="StoryTitleRow" type="HBoxContainer" parent="Margin/RootVBox/ShopPane/ShopVBox/StoryPanel/StoryHBox/StoryBodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BrandSeal" type="TextureRect" parent="Margin/RootVBox/ShopPane/ShopVBox/StoryPanel/StoryHBox/StoryBodyVBox/StoryTitleRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_brand_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StoryHeadlineLabel" type="Label" parent="Margin/RootVBox/ShopPane/ShopVBox/StoryPanel/StoryHBox/StoryBodyVBox/StoryTitleRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
 theme_override_font_sizes/font_size = 16
 text = "Babak I · Pesanan Cerita"

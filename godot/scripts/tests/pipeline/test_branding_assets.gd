@@ -21,6 +21,7 @@ func _initialize() -> void:
 	_check_raster_icons()
 	_check_project_settings()
 	_check_pipeline_script()
+	_check_export_and_scene_branding()
 
 	print("")
 	print("TOTAL: %d passed, %d failed" % [_pass, _fail])
@@ -44,7 +45,9 @@ func _check_svg_variants() -> void:
 	# Check content of mark
 	if FileAccess.file_exists(mark_svg):
 		var content := FileAccess.get_file_as_string(mark_svg)
-		_assert_true(content.contains("mark_petal"), "Mark SVG defines petal gradient and geometry")
+		_assert_true(content.contains("#E8348A"), "Mark SVG defines orchid magenta palette")
+		_assert_true(content.contains("#5B2BD6"), "Mark SVG defines orchid purple palette")
+		_assert_true(not content.contains("c2pa:manifest"), "Mark SVG omits bloated C2PA metadata")
 		_assert_true(not content.contains("KECIL · MEKAR"), "Mark SVG omits small unreadable tagline")
 
 
@@ -53,12 +56,16 @@ func _check_raster_icons() -> void:
 	var icon_512 := "res://assets/icons/app_icon_512.png"
 	var icon_192 := "res://assets/icons/app_icon_192.png"
 	var icon_64 := "res://assets/icons/app_icon_64.png"
+	var adapt_fg := "res://assets/icons/app_icon_adaptive_fg.png"
+	var adapt_bg := "res://assets/icons/app_icon_adaptive_bg.png"
 	var banner_png := "res://assets/branding/tiny_bloomhide_banner.png"
 
 	_assert_true(FileAccess.file_exists(icon_1024), "app_icon_1024.png exists")
 	_assert_true(FileAccess.file_exists(icon_512), "app_icon_512.png exists")
 	_assert_true(FileAccess.file_exists(icon_192), "app_icon_192.png exists")
 	_assert_true(FileAccess.file_exists(icon_64), "app_icon_64.png exists")
+	_assert_true(FileAccess.file_exists(adapt_fg), "app_icon_adaptive_fg.png exists")
+	_assert_true(FileAccess.file_exists(adapt_bg), "app_icon_adaptive_bg.png exists")
 	_assert_true(FileAccess.file_exists(banner_png), "tiny_bloomhide_banner.png exists")
 
 	# Validate dimensions
@@ -98,6 +105,50 @@ func _check_project_settings() -> void:
 func _check_pipeline_script() -> void:
 	var script_path := _get_workspace_path("scripts/pipeline/build_logo_assets.py")
 	_assert_true(FileAccess.file_exists(script_path), "scripts/pipeline/build_logo_assets.py exists")
+
+
+func _check_export_and_scene_branding() -> void:
+	for rel_brand in [
+		"res://assets/branding/tiny_bloomhide_emblem_clean.png",
+		"res://assets/branding/tiny_bloomhide_medallion_bg.png",
+		"res://assets/branding/tiny_bloomhide_sparkles.png",
+		"res://assets/branding/tiny_bloomhide_wordmark.png",
+		"res://assets/icons/app_icon.ico",
+	]:
+		_assert_true(FileAccess.file_exists(rel_brand), "%s exists" % rel_brand)
+
+	var presets_path := "res://export_presets.cfg"
+	if FileAccess.file_exists(presets_path):
+		var presets := FileAccess.get_file_as_string(presets_path)
+		_assert_true(presets.contains("app_icon.ico"), "export_presets.cfg configures app_icon.ico")
+		_assert_true(presets.contains("app_icon_adaptive_fg.png"), "export_presets.cfg configures adaptive foreground")
+		_assert_true(presets.contains("app_icon_adaptive_bg.png"), "export_presets.cfg configures adaptive background")
+
+	var title_scene := load("res://scenes/screens/TitleScreen.tscn") as PackedScene
+	_assert_true(title_scene != null, "TitleScreen.tscn loads cleanly")
+	if title_scene:
+		var inst := title_scene.instantiate()
+		for node_name in ["MedallionBg", "MantisLogo", "SparklesLayer", "WordmarkLogo"]:
+			_assert_true(inst.find_child(node_name, true, false) != null, "TitleScreen has %s" % node_name)
+		inst.free()
+
+	var branded_scenes: Array[String] = [
+		"res://scenes/screens/OverworldWorld.tscn",
+		"res://scenes/screens/TerrariumMain.tscn",
+		"res://scenes/screens/CollectionCatalog.tscn",
+		"res://scenes/screens/BreedingShop.tscn",
+		"res://scenes/screens/FieldExpedition.tscn",
+		"res://scenes/ui/MobileSettingsModal.tscn",
+		"res://scenes/ui/QuitConfirmModal.tscn",
+		"res://scenes/ui/OverworldEncounterModal.tscn",
+	]
+	for sc_path in branded_scenes:
+		var packed := load(sc_path) as PackedScene
+		_assert_true(packed != null, "%s loads cleanly" % sc_path)
+		if packed:
+			var sc_inst := packed.instantiate()
+			_assert_true(sc_inst.find_child("BrandSeal", true, false) != null, "%s contains BrandSeal" % sc_path)
+			sc_inst.free()
 
 
 func _assert_true(condition: bool, label: String) -> void:
