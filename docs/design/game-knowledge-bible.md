@@ -1,7 +1,7 @@
-# Game Knowledge Bible — *The Amber Terrarium* (Working Title)
+# Game Knowledge Bible — *Tiny Bloomhide* (*Konservatori Lembah Kabut*)
 
-> **Genre:** Casual Story-Driven Insect Breeding, Foraging & Shop Simulation  
-> **Platform:** Mobile (Android / iOS) — Landscape (`16:9` Horizontal), Free-to-Play (F2P)  
+> **Genre:** Casual Story-Driven Insect Breeding, Foraging & Sanctuary Simulation  
+> **Platform:** Mobile (Android Sensor Landscape `16:9` / `20:9`) & Windows Desktop  
 > **Art Direction:** Dual-Contrast 2D Hand-Drawn — *Bold-Ink Chibi* untuk Karakter & *Naturalist Realistis* untuk Serangga/Terarium  
 > **Core Pillars:** *Wonder (Takjub)* · *Tenderness (Merawat)* · *Belonging (Keterikatan Cerita)*
 
@@ -27,12 +27,13 @@ Sebuah kota kecil di kaki pegunungan berhutan tropis-subtropis yang terkenal den
 
 Dalam 10 tahun terakhir, Festival Sayap Malam tidak pernah terjadi lagi. Pembangunan jalan lingkar, lampu sorot kota, dan perkebunan monokultur membuat populasi serangga indikator menyusut tajam. Sebagian besar warga muda pergi ke kota besar.
 
-### Markas Pemain: **Konservatori Arlo (*The Amber Terrarium*)**
-Sebuah rumah kaca tua berbingkai kayu ek dan tembaga di ujung jalan berbatu Lembah Kabut, peninggalan mendiang **Kakek Arlo**—seorang ilustrator alam dan kolektor terarium nyentrik.
+### Markas Pemain: **Konservatori Kakek Ardi (*Tiny Bloomhide*)**
+Sebuah rumah kaca tua berbingkai kayu ek dan tembaga di ujung jalan berbatu Lembah Kabut, peninggalan mendiang **Kakek Ardi**—seorang ilustrator alam dan naturalis legendaris lembah.
 
-- **Kondisi Awal:** Kaca berdebu, sebagian rak terarium retak, kebun belakang ditumbuhi semak liar, dan buku catatan kakek—**The Living Atlas (*Atlas Kehidupan*)**—masih separuh kosong.
-- **Konflik Pembuka:** Dewan kota berencana melelang lahan konservatori kepada pengembang properti dalam waktu dekat, kecuali kamu bisa membuktikan bahwa tempat itu bukan sekadar gudang tua—dengan menghidupkan kembali ekosistem lembah dan membuktikan keberadaan **5 Spesies Indikator** yang dikira sudah punah.
-- **Peran Protagonis (Pemain):** Cucu/murid Kakek Arlo yang baru pulang dari kota besar setelah mengalami *burnout* pekerjaan. Merawat serangga menjadi cara protagonis belajar melambat dan menemukan kembali arah hidupnya.
+- **Kondisi Awal:** Kaca berdebu, sebagian rak terarium retak, kebun belakang ditumbuhi semak liar, dan buku catatan kakek—**The Living Atlas & 7 Halaman Diari Kakek Ardi**—tersebar di antara warga lembah.
+- **Konflik Pembuka:** Dewan kota berencana melelang lahan konservatori kepada pengembang properti Tuan Darmawan dalam empat musim, kecuali kamu mampu menghidupkan kembali ekosistem lembah dan membuktikan mekarnya **Belalang Anggrek (`ORC_01`)** hidup beserta 5 Bioma yang pulih.
+- **Peran Protagonis (Pemain):** Cucu Kakek Ardi yang pulang ke Lembah Kabut membawa kunci rumah kaca, kapsul ooteka Belalang Anggrek, dan pilihan fokus konservasi awal.
+- **Sistem Penyimpanan Eksplisit (*Manual & Atomic Save*):** Selain *auto-save* saat transaksi dan suspend OS, pemain memiliki tombol **`Simpan`** eksplisit di HUD Overworld, Terarium, dan Pengaturan lengkap dengan *toast feedback* timestamp dan proteksi penulisan atomik `.bak`.
 
 ---
 
@@ -101,10 +102,17 @@ Setiap NPC memiliki **luka batin, peran fungsional dalam gameplay, dan alur perk
 - **Peran Gameplay:** Menjual bahan pakan & umpan organik (*Honey Nectar, Berry Mash*). Mengajarkan pemain tentang **fungsi ekologis serangga** (penyerbuk, predator hama seperti Kepik/Belalang Sembah, dan pengurai).
 - **Arc:** Kebunnya mekar kembali dan ia menjadi penyokong utama Festival Sayap Malam dengan sajian kue madu khas lembah.
 
-### 5. **Tuan Darmawan** — *Pengembang Properti & Kolektor Bingkai* (Antagonis Realistis)
-- **Kepribadian:** Sopan, karismatik, berbicara dengan logika bisnis dan estetika mewah. Bukan penjahat kartun yang jahat tanpa alasan—ia benar-benar terpesona oleh keindahan serangga, tetapi memandangnya sebagai **trofi status yang diam**.
-- **Konflik & Dilema Moral (*Soul Choice*):** Ia menawarkan **harga beli 3x–5x lipat** (banyak Koin/Premium Currency) untuk spesimen *Epic/Mythic* milikmu. Namun, ada petunjuk jelas bahwa ia mengawetkannya di dalam bingkai kaca mati (*pinned specimen*).
-  - Jika pemain memilih **menolak uang cepatnya** dan memilih melepasliarkan / memberikannya untuk riset Dr. Mira, jalan cerita menuju **True Ending (Lahan Konservasi Dilindungi)** terbuka, dan bahkan Tuan Darmawan perlahan tersentuh melihat keindahan serangga yang *hidup dan terbang bebas*.
+### 5. **Tuan Darmawan** — *Pengembang Properti & Kolektor Pribadi*
+- **Kepribadian:** Sopan, karismatik, berbicara dengan logika bisnis dan estetika mewah. Ia terpesona oleh keindahan serangga, namun awalnya memandangnya sebagai trofi status dalam bingkai kaca.
+- **Konflik & Dilema Moral (*Soul Choice*):** Membuka penawaran **4x lipat koin + 5 Permata Amber** untuk spesimen *Rare+*.
+  - **Menolak (`REJECTED`):** Vitalitas seluruh 5 bioma naik `+10%`, skor konservasi `+15`, dan Trust Dr. Mira `+2`.
+  - **Menerima (`ACCEPTED`):** Koin/Permata melimpah, tetapi vitalitas seluruh bioma turun `-5%`, skor konservasi `-15`, dan memicu dialog refleksi/tebusan hingga Babak IV.
+
+### 6. **Nenek Laksmi** — *Penjaga Rawa Lentera & Penenun Sutra*
+- **Peran Gameplay & Cerita:** Menjaga dermaga selatan Rawa Lentera dan memandu pemain menggunakan siklus **Siang → Senja → Malam** untuk mengamati **Kunang-kunang Sinkron (`BIOLUMINESCENT`)** pada Babak II & IV serta membuka Halaman Diari ke-4.
+
+### 7. **Raka Pratama** — *Fotografer Ekspedisi Kanopi*
+- **Peran Gameplay & Cerita:** Memantau gerbang timur laut Kanopi Damar untuk mendokumentasikan kebangkitan rantai makanan predator kanopi pada Babak III menjelang sidang Balai Kota.
 
 ---
 
@@ -139,9 +147,11 @@ Setiap NPC memiliki **luka batin, peran fungsional dalam gameplay, dan alur perk
 
 ---
 
-## 8. Struktur Bab Cerita (*Seasonal Roadmap*)
+## 8. Struktur Kampanye Cerita (*Prolog → Babak I–IV → Epilog*)
 
-1. **Act I — *Akar di Bawah Kaca* (Musim Semi):** Membersihkan konservatori, menguasai *breeding* dasar, memulihkan Padang Semanggi & Relung Lumut bersama Bu Sekar dan Pak Bram.
-2. **Act II — *Cahaya yang Hilang* (Musim Panas):** Konflik dengan proyek pembangunan Tuan Darmawan; mencari tahu alasan kunang-kunang Rawa Lentera menghilang bersama Dr. Mira dan Kira.
-3. **Act III — *Festival Sayap Malam* (Musim Gugur):** Ujian akhir dewan kota. Mengumpulkan & melepasliarkan 5 Spesies Indikator ke Kanopi Amber, menghadapi tawaran terakhir Tuan Darmawan, dan menyalakan kembali Festival Sayap Malam.
-4. **End-Game & LiveOps (Musim Dingin / Event Musiman):** Migrasi kupu-kupu musim dingin, kompetisi fotografi makro Kira, serta spesies tamu eksotis dari pulau seberang tanpa merusak cerita utama.
+0. **Prolog Interaktif (*Rumah Kaca yang Tertidur*):** 4-slide narasi pembuka warisan Kakek Ardi, ancaman lelang Tuan Darmawan, dan pilihan fokus hari pertama (`FOCUS_POLLINATORS` vs `FOCUS_ORCHID_STUDY`).
+1. **Babak I — *Akar di Bawah Kaca* (Hari 1–3):** Memulihkan penyerbuk kebun Bu Sekar, menguji rak pengurai Pak Bram, dan menyerahkan spesimen bukti hidup pertama kepada Dr. Mira.
+2. **Babak II — *Lentera & Serasah Hutan* (Hari 4–6):** Eksperimen pakan morf (`ORCHID_PINK_MORPH`, `AMBER_GOLD_MORPH`), misi malam Rawa Lentera bersama Nenek Laksmi, serta kubah kaca ganda Pak Bram.
+3. **Babak III — *Sidang Balai Kota & Godaan Kolektor* (Hari 7–8):** Puncak konflik dengan Tuan Darmawan, spesimen kamuflase untuk Dewan Kota, serta dokumentasi predator Kanopi Damar bersama Raka Pratama (`AZURE_MIST_MORPH`).
+4. **Babak IV — *Puncak Punggung Anggrek* (Hari 9–10):** Menyatukan cahaya Rawa Lentera dan mekarnya **Belalang Anggrek (`ORC_01`)** dewasa tingkat *Rare+* di hadapan seluruh warga & Dewan Kota, sekaligus membuka Halaman Diari ke-7.
+5. **Epilog & Mode Sanctuary Bebas (*Festival Mekarnya Lembah Kabut*):** Selebrasi kemenangan konservatori (dengan dua varian penutup berdasarkan pilihan Dilema Darmawan), penganugerahan lencana `MASTER_GUARDIAN`, dan permainan *Endless Post-Game* untuk melengkapi 100% Atlas & Morph Mythic.

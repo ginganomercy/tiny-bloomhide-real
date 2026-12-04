@@ -16,6 +16,7 @@ var facing_name: String = "DOWN"
 var sprite_node: Sprite2D
 var quest_badge: Sprite2D
 var bob_clock: float = 0.0
+var _quest_state: String = "NONE"
 
 
 ## Configures NPC collision, sprite atlas row, initial facing, and quest indicator node.
@@ -63,13 +64,21 @@ func face_toward(target_world_pos: Vector2) -> void:
 
 ## Toggles visibility of the floating `!` quest marker above this NPC.
 func set_has_active_quest(active: bool) -> void:
+	set_quest_state("AVAILABLE" if active else "NONE")
+
+
+## Sets NPC quest marker state ("NONE", "AVAILABLE", or "READY" when player holds deliverable Imago).
+func set_quest_state(state_kind: String) -> void:
+	_quest_state = state_kind
 	if is_instance_valid(quest_badge):
-		quest_badge.visible = active
+		quest_badge.visible = (state_kind != "NONE")
+		quest_badge.modulate = Color(0.32, 0.96, 0.52, 1.0) if state_kind == "READY" else Color(1.0, 1.0, 1.0, 1.0)
 
 
 func _process(delta: float) -> void:
 	if is_instance_valid(quest_badge) and quest_badge.visible:
-		bob_clock += delta * 4.2
+		var spd: float = 6.2 if _quest_state == "READY" else 4.2
+		bob_clock += delta * spd
 		quest_badge.position.y = -40.0 + sin(bob_clock) * 2.5
 
 

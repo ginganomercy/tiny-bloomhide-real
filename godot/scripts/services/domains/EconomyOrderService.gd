@@ -1,6 +1,6 @@
 extends RefCounted
 
-## Domain service governing Act I narrative orders, Tuan Darmawan's moral dilemma,
+## Domain service governing Act I-IV narrative orders, Tuan Darmawan's moral dilemma,
 ## regular tag-based commissions, and sales pricing evaluation.
 
 const RARITY_ORDER := ["COMMON", "UNCOMMON", "RARE", "EPIC", "MYTHIC"]
@@ -17,6 +17,12 @@ const EXACT_MATCH_MULT: float = 1.6
 const DARMAWAN_COIN_MULT: float = 4.0
 const DARMAWAN_GEM_REWARD: int = 5
 const DARMAWAN_ALIGNMENT_PENALTY: int = 15
+const DARMAWAN_REJECT_BIOME_DELTA: int = 10
+const DARMAWAN_REJECT_MIRA_TRUST_BONUS: int = 2
+const DARMAWAN_ACCEPT_BIOME_DELTA: int = -5
+const MIN_BIOME_VITALITY: int = 0
+const MAX_BIOME_VITALITY: int = 100
+const CLIMAX_ALIGNMENT_BONUS: int = 10
 const CONSERVATION_ALIGNMENT_BONUS: int = 5
 const PURITY_DIVISOR: float = 200.0
 const DEFAULT_CAPACITY_SLOTS: int = 4
@@ -38,7 +44,7 @@ const REGULAR_ORDER_TAGS := [
 ]
 
 
-## Returns the currently unlocked Act I story chapter matching day and completion state.
+## Returns the currently unlocked story chapter matching day and completion state.
 func get_active_story_chapter(state: Dictionary, story_script: Dictionary) -> Dictionary:
 	var progress: Dictionary = state.get("storyProgress", {})
 	var cur_day: int = int(progress.get("currentDay", 1))
@@ -169,12 +175,16 @@ func reject_darmawan_offer(state: Dictionary, story_script: Dictionary) -> Dicti
 	var bonus: int = int(dilemma.get("rejectAlignmentBonus", 15))
 	state["conservationAlignment"] = int(state.get("conservationAlignment", 10)) + bonus
 	progress["darmawanResolvedChoice"] = "REJECTED"
+	var trust: Dictionary = progress.get("npcTrust", {})
+	trust["NPC_mira"] = int(trust.get("NPC_mira", 0)) + DARMAWAN_REJECT_MIRA_TRUST_BONUS
+	progress["npcTrust"] = trust
 	state["storyProgress"] = progress
+	_shift_all_biomes(state, DARMAWAN_REJECT_BIOME_DELTA)
 
 	return {
 		"ok": true,
 		"conservationAlignment": state["conservationAlignment"],
-		"message": "Kamu menolak Tuan Darmawan! (+%d Konservasi — jalur True Ending terbuka.)" % bonus,
+		"message": "Kamu menolak Tuan Darmawan! (+%d Konservasi, seluruh bioma +%d%%, Trust Dr. Mira +%d — jalur True Ending terbuka.)" % [bonus, DARMAWAN_REJECT_BIOME_DELTA, DARMAWAN_REJECT_MIRA_TRUST_BONUS],
 	}
 
 
@@ -220,11 +230,23 @@ func _settle_chapter_order(
 	progress["npcTrust"] = trust
 	if bool(ch.get("unlockDarmawanDilemma", false)):
 		progress["darmawanUnlocked"] = true
+	var diary_id: String = str(ch.get("rewardDiaryId", ""))
+	if not diary_id.is_empty():
+		var unlocked_diaries: Array = progress.get("unlockedDiaryIds", [])
+		if not unlocked_diaries.has(diary_id):
+			unlocked_diaries.append(diary_id)
+			progress["unlockedDiaryIds"] = unlocked_diaries
+	var is_climax: bool = bool(ch.get("triggersEpilogue", false))
+	if is_climax:
+		progress["epilogueUnlocked"] = true
+		if progress.get("darmawanResolvedChoice", null) == null:
+			progress["darmawanResolvedChoice"] = "REJECTED"
 	state["storyProgress"] = progress
 
 	state["coins"] = int(state.get("coins", 0)) + total_coins
 	state["amberGems"] = int(state.get("amberGems", 0)) + int(eval_ch.get("amberGemsEarned", 0))
-	state["conservationAlignment"] = int(state.get("conservationAlignment", 10)) + int(eval_ch.get("conservationAlignmentDelta", 0))
+	var climax_bonus: int = CLIMAX_ALIGNMENT_BONUS if is_climax else 0
+	state["conservationAlignment"] = int(state.get("conservationAlignment", 10)) + int(eval_ch.get("conservationAlignmentDelta", 0)) + climax_bonus
 	insects.remove_at(found_idx)
 	state["insects"] = insects
 	return {"ok": true, "coinsEarned": total_coins, "message": "%s (+%d Koin)" % [str(ch.get("dialogueComplete", "Pesanan selesai!")), total_coins]}
@@ -255,7 +277,11 @@ func _settle_darmawan_order(
 	var earned_g: int = int(eval_d.get("amberGemsEarned", 0))
 	var progress: Dictionary = state.get("storyProgress", {})
 	progress["darmawanResolvedChoice"] = "ACCEPTED"
+	var trust: Dictionary = progress.get("npcTrust", {})
+	trust["NPC_mira"] = maxi(0, int(trust.get("NPC_mira", 0)) - 1)
+	progress["npcTrust"] = trust
 	state["storyProgress"] = progress
+	_shift_all_biomes(state, DARMAWAN_ACCEPT_BIOME_DELTA)
 	state["coins"] = int(state.get("coins", 0)) + earned_c
 	state["amberGems"] = int(state.get("amberGems", 0)) + earned_g
 	state["conservationAlignment"] = int(state.get("conservationAlignment", 10)) + int(eval_d.get("conservationAlignmentDelta", 0))
@@ -265,8 +291,15 @@ func _settle_darmawan_order(
 		"ok": true,
 		"coinsEarned": earned_c,
 		"amberGemsEarned": earned_g,
-		"message": "Tuan Darmawan membeli spesimenmu (+%d Koin, +%d Permata Amber), namun reputasi konservasi menurun." % [earned_c, earned_g],
+		"message": "Tuan Darmawan membeli spesimenmu (+%d Koin, +%d Permata Amber), namun reputasi konservasi & vitalitas bioma menurun." % [earned_c, earned_g],
 	}
+
+
+func _shift_all_biomes(state: Dictionary, delta: int) -> void:
+	var biomes: Dictionary = state.get("biomeVitality", {})
+	for key in biomes.keys():
+		biomes[key] = clampi(int(biomes.get(key, 50)) + delta, MIN_BIOME_VITALITY, MAX_BIOME_VITALITY)
+	state["biomeVitality"] = biomes
 
 
 func _settle_regular_order(

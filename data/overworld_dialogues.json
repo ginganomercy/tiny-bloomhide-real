@@ -9,6 +9,10 @@
         "DAY": "Kebun bunga timur sedang bermekaran! Kupu-kupu ekor layang (Papilio polytes) suka mengisap nektar Lantana di siang hari.",
         "DUSK": "Menjelang senja penyerbuk mulai beristirahat di balik daun. Jangan lupa semprot embun terariummu!",
         "NIGHT": "Malam sudah larut—kebun bunga tidur, tapi rawa lentera di selatan justru menyala terang."
+      },
+      "darmawanReactions": {
+        "REJECTED": "Keberanianmu menolak Tuan Darmawan membangkitkan semangat seluruh warga lembah! Kupu-kupu di kebunku serasa terbang lebih tinggi hari ini.",
+        "ACCEPTED": "Aku dengar satu spesimen langka jatuh ke bingkai kaca Darmawan... Aku mengerti butuh biaya, tapi tolong jaga sisa konservatori ini di Babak IV ya."
       }
     },
     "NPC_bram": {
@@ -19,6 +23,10 @@
         "DAY": "Di barat ada Relung Lumut penuh kayu lapuk—tempat kumbang tanduk dan isopod mengurai serasah hutan.",
         "DUSK": "Kayu lapuk menyimpan kelembapan lama. Kalau ada kumbang Uncommon, bawalah kepadaku untuk memperluas rak terarium!",
         "NIGHT": "Kumbang tanduk Kabuto sering lebih aktif saat gelap turun di balik kulit kayu."
+      },
+      "darmawanReactions": {
+        "REJECTED": "Kakek Ardi pasti tersenyum di sana! Karena kau menolak memajang serangga mati di galeri, seluruh kayu terarium ini terasa lebih bernyawa.",
+        "ACCEPTED": "Hmm... kaca bingkai milik Darmawan tidak punya sirkulasi napas seperti terarium kita. Pastikan kau menebusnya sebelum sidang Balai Kota selesai."
       }
     },
     "NPC_mira": {
@@ -29,16 +37,52 @@
         "DAY": "Punggung Anggrek di utara rumah Belalang Anggrek—spesies indikator yang hanya muncul subur jika ekosistem pulih >= 80%!",
         "DUSK": "Perhatikan kelembapan terarium Belalang Anggrek (70–85% RH) agar proses ganti kulit nimfa lancar.",
         "NIGHT": "Saat malam di Rawa Lentera selatan, sinyal cahaya Kunang-kunang Sinkron (Pteroptyx malaccae) bisa diamati dengan jelas."
+      },
+      "darmawanReactions": {
+        "REJECTED": "Penolakanmu memperkuat posisi kita di depan Dewan Kota! Laporan ekologi seluruh lima bioma meningkat pesat dan semua warga memercayaimu.",
+        "ACCEPTED": "Aku kecewa melihat spesimen konservasi pindah ke koleksi pribadi Darmawan... Tapi kita masih punya kesempatan membuktikan nilai hidup Orchid Mantis di puncak!"
       }
     },
     "NPC_darmawan": {
       "displayName": "Tuan Darmawan",
       "role": "Pengembang Properti & Kolektor Pribadi",
-      "portraitPath": "",
+      "portraitPath": "res://assets/sprites/characters/NPC_darmawan_cutout.webp",
       "greetingsByTime": {
         "DAY": "Spesimen Rare dalam bingkai kaca bernilai tinggi di galeri kota. Tawaranku 4x lipat masih berlaku.",
         "DUSK": "Pikirkan baik-baik: dana renovasi cepat atau idealismemu menjaga lembah ini.",
         "NIGHT": "Bahkan malam hari pun kolektor bersedia membayar mahal untuk kilau serangga langka."
+      },
+      "darmawanReactions": {
+        "REJECTED": "Keras kepala persis seperti Kakek Ardi... Baiklah, kalau kau sanggup memekarkan Orchid Mantis hidup di sidang penutup, aku sendiri yang akan mengaku kalah.",
+        "ACCEPTED": "Transaksi yang cerdas secara bisnis, anak muda. Namun entah mengapa melihat sayap terbungkam di dalam kaca membuatku teringat ucapan Kakekmu dulu..."
+      }
+    },
+    "NPC_laksmi": {
+      "displayName": "Nenek Laksmi",
+      "role": "Penjaga Rawa Lentera & Penenun Sutra",
+      "portraitPath": "res://assets/sprites/characters/NPC_laksmi_cutout.webp",
+      "greetingsByTime": {
+        "DAY": "Siang hari rawa tampak tenang, nak—tetapi benang kehidupan sejati di sini menunggu senja tiba.",
+        "DUSK": "Sebentar lagi malam turun. Perhatikan kelip hijau lembut dari balik rumpun teratai rawa!",
+        "NIGHT": "Nah, di saat malam inilah Kunang-kunang Sinkron (Pteroptyx malaccae) menari menyatukan cahaya."
+      },
+      "darmawanReactions": {
+        "REJECTED": "Rawa lentera ikut bernapas lega mendengar pilihanmu, cucuku. Cahaya kunang-kunang takkan pernah bisa dibeli oleh jam saku emas.",
+        "ACCEPTED": "Uang bisa membeli lampu kaca, tapi tak bisa menenun kembali kilau rawa yang meredup. Tebuslah kesilapan itu demi Orchid Mantis!"
+      }
+    },
+    "NPC_raka": {
+      "displayName": "Raka Pratama",
+      "role": "Fotografer Ekspedisi Kanopi",
+      "portraitPath": "res://assets/sprites/characters/NPC_raka_cutout.webp",
+      "greetingsByTime": {
+        "DAY": "Sinar matahari miring di Kanopi Damar ini memantulkan kilau hijau metalik Kumbang Permata! Siap berburu foto?",
+        "DUSK": "Kabut damar mulai turun, tapi predator daun seperti Belalang Ranting masih mengintai tenang.",
+        "NIGHT": "Lampu pijar kamera kusimpan dulu malam ini—jangan ganggu serangga kanopi yang sedang istirahat!"
+      },
+      "darmawanReactions": {
+        "REJECTED": "Luar biasa! Kabar penolakanmu terhadap Darmawan tersebar sampai pos kanopi—aku siap memotret bukti akhir keanekaragaman hayati kita!",
+        "ACCEPTED": "Foto dokumentasiku di kanopi tetap menunggu bukti hidupmu... Tunjukkan pada Darmawan apa arti konservasi sejati di Babak IV!"
       }
     }
   }

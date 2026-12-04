@@ -7,10 +7,13 @@ const NPC_PORTRAITS := {
 	"NPC_sekar": "res://assets/sprites/characters/NPC_sekar_cutout.webp",
 	"NPC_bram": "res://assets/sprites/characters/NPC_bram_cutout.webp",
 	"NPC_mira": "res://assets/sprites/characters/NPC_mira_cutout.webp",
+	"NPC_laksmi": "res://assets/sprites/characters/NPC_laksmi_cutout.webp",
+	"NPC_raka": "res://assets/sprites/characters/NPC_raka_cutout.webp",
+	"NPC_darmawan": "res://assets/sprites/characters/NPC_darmawan_cutout.webp",
 }
 
 
-## Refreshes Act I Story Chapter order UI, Tuan Darmawan panel, and regular order rows.
+## Refreshes Story Chapter (Acts I-IV) order UI, Tuan Darmawan panel, and regular order rows.
 func refresh_shop(
 	gs: Node,
 	npc_portrait: TextureRect,
@@ -75,9 +78,9 @@ func _render_story_chapter(
 	story_deliver_btn: Button
 ) -> void:
 	if ch.is_empty():
-		story_headline_label.text = "Babak I — Semua Misi Cerita Awal Selesai!"
-		story_dialogue_label.text = "Terima kasih telah membantu Bu Sekar, Pak Bram, dan Dr. Mira Halim membuktikan kebangkitan konservatori Lembah Kabut."
-		story_req_label.text = "Terus kembangkan genetika langka, penuhi pesanan reguler, & pulihkan seluruh bioma."
+		story_headline_label.text = "Kampanye Lembah Kabut Selesai — Mode Sanctuary Bebas!"
+		story_dialogue_label.text = "Terima kasih telah menemani Bu Sekar, Pak Bram, Nenek Laksmi, Raka, dan Dr. Mira Halim membangkitkan kembali konservatori."
+		story_req_label.text = "Terus kembangkan genetika langka, penuhi pesanan reguler, & pulihkan seluruh bioma hingga 100%."
 		story_action_row.visible = false
 		npc_portrait.texture = null
 		return
@@ -87,17 +90,24 @@ func _render_story_chapter(
 	if not p_path.is_empty() and ResourceLoader.exists(p_path):
 		npc_portrait.texture = load(p_path) as Texture2D
 
-	story_headline_label.text = "Misi Cerita Hari %d · %s (%s) — %s" % [
-		int(ch.get("dayRequired", 1)), str(ch.get("npcName", "")), str(ch.get("npcRole", "")), str(ch.get("headline", ""))
+	var act_title: String = gs.get_active_act_title() if gs.has_method("get_active_act_title") else "Babak Cerita"
+	story_headline_label.text = "%s · Hari %d · %s — %s" % [
+		act_title, int(ch.get("dayRequired", 1)), str(ch.get("npcName", "")), str(ch.get("headline", ""))
 	]
-	story_dialogue_label.text = "\"%s\"" % str(ch.get("dialogueIntro", ""))
+	var hint: String = str(ch.get("objectiveHint", ""))
+	story_dialogue_label.text = "\"%s\"%s" % [
+		str(ch.get("dialogueIntro", "")),
+		("\nTujuan: " + hint) if not hint.is_empty() else ""
+	]
 	var ord: Dictionary = ch.get("order", {})
 	var req_tags: Array = ord.get("requiredTags", [])
 	var rewards: Array = ["+%d Koin Bonus" % int(ch.get("rewardBonusCoins", 0))]
 	if not str(ch.get("rewardDietTag", "")).is_empty():
-		rewards.append("Buka Diet %s" % str(ch.get("rewardDietTag", "")))
+		rewards.append("Buka Pakan %s" % str(ch.get("rewardDietTag", "")))
 	if int(ch.get("terrariumSlotUpgrade", 0)) > 0:
 		rewards.append("+%d Slot Terarium" % int(ch.get("terrariumSlotUpgrade", 0)))
+	if not str(ch.get("rewardDiaryId", "")).is_empty():
+		rewards.append("Buka " + str(ch.get("rewardDiaryId", "")))
 
 	story_req_label.text = "Syarat: Imago · Min Rarity %s · Tag: %s  |  Hadiah: %s" % [
 		str(ord.get("minRarity", "COMMON")),

@@ -1,6 +1,6 @@
 # 📚 Indeks Dokumentasi & Panduan Repositori — *Tiny Bloomhide*
 
-Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–38).
+Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–47).
 
 ---
 
@@ -19,7 +19,7 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 
 ---
 
-## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–38*)
+## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–47*)
 
 | Sprint | Fokus & Modul | Status | Artefak Kunci | Verifikasi |
 |---|---|---|---|---|
@@ -59,6 +59,15 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 | **Sprint 36** | Integrasi Segel Identitas (`BrandSeal`) di 5 Scene Gameplay & Atlas Maskot | ✅ Selesai | `UiNavStyleHelper.gd`, 5 scenes gameplay, `CatalogCardBuilder.gd` (`ORC_01`) | `integration/test_layout_bounds.gd` |
 | **Sprint 37** | Poles Modal Sistem (`Settings`, `QuitConfirm`, `Encounter`) & Sparkle Highlight | ✅ Selesai | `MobileSettingsModal.tscn`, `QuitConfirmModal.tscn`, `OverworldEncounterModal.*` | `integration/test_os_lifecycle_modals.gd` |
 | **Sprint 38** | Penguncian Guardrail Test Branding, Verifikasi Menyeluruh & Sinkronisasi Docs | ✅ Selesai | `branding-assets.test.ts`, `test_branding_assets.gd`, `docs/` | `bun run verify:all` |
+| **Sprint 39** | P0 Fix Penamaan Binary, Sensor Landscape Android & Safe-Area Sudut 20:9 | ✅ Selesai | `TinyBloomhide.*`, `export_presets.cfg`, `MobileSafeAreaService.gd`, `MobileDPadOverlay.*` | `integration/test_layout_bounds.gd` |
+| **Sprint 40** | Arsitektur Data Kampanye Multi-Babak & Migrasi Save v1→v2 | ✅ Selesai | `campaign_story.json` (v2), `StoryCampaignService.gd`, `StoryDirectorService.ts` | `unit/test_story_campaign_service.gd` |
+| **Sprint 41** | Tombol Simpan Eksplisit (`💾 Simpan`), `SaveToastBanner` & Info Save TitleScreen | ✅ Selesai | `SaveToastBanner.*`, `MobileSettingsModal.*`, `TitleScreen.*`, `GameStateService.gd` | `integration/test_os_lifecycle_modals.gd` |
+| **Sprint 42** | Cutscene Prolog Interaktif 4 Slide & Pilihan Fokus Awal | ✅ Selesai | `PrologueModal.tscn`, `PrologueModalController.gd`, `OverworldController.gd` | `unit/test_story_campaign_service.gd` |
+| **Sprint 43** | Ekspansi 6 NPC Overworld, Badge `!`/`?` & Dialog Bercabang Multi-Halaman | ✅ Selesai | `NPC_laksmi` & `NPC_raka` sheets/cutouts, `InkDialogueBox.*`, `OverworldNpc2D.gd` | `integration/test_overworld_npc_circadian.gd` |
+| **Sprint 44** | Modal Jurnal Kisah 4 Tab & Koleksi 7 Halaman Diari Kakek Ardi | ✅ Selesai | `StoryJournalModal.tscn`, `StoryJournalModalController.gd`, Overworld & Terarium HUD | `unit/test_story_campaign_service.gd` |
+| **Sprint 45** | Implementasi Babak II–III: Diet Morph, Misi Malam Rawa Lentera & Dampak Dilema Darmawan | ✅ Selesai | `EconomyOrderService.gd`, `OrderSettlementService.ts`, `OrderShopPresenter.gd`, `overworld_dialogues.json` | `tests/domain/story-campaign.test.ts` |
+| **Sprint 46** | Klimaks Babak IV Kanopi/Anggrek & Selebrasi Epilog menuju Sanctuary Bebas | ✅ Selesai | `EpilogueModal.tscn`, `EpilogueModalController.gd`, `MASTER_GUARDIAN`, `OverworldHudController.gd` | `unit/test_story_campaign_service.gd` |
+| **Sprint 47** | Guardrail Flow Kampanye E2E, Simulasi Viewport `2400×1080` & Rilis `v1.1.0` | ✅ Selesai | `integration/test_story_campaign_flow.gd`, `test_layout_bounds.gd`, docs sync | `bun run verify:all` |
 
 ---
 
@@ -77,12 +86,12 @@ bun run verify:all
 ```
 
 ### Rilis Binary & Download
-- Rilis resmi dipublikasikan melalui `.github/workflows/release.yml` di [GitHub Releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases) dengan memicu tag `v*` (`git tag v1.0.1 && git push origin v1.0.1`) atau **Actions → Build & Publish Release Packages → Run workflow**.
+- Rilis resmi dipublikasikan melalui `.github/workflows/release.yml` di [GitHub Releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases) dengan memicu tag `v*` (`git tag v1.1.0 && git push origin v1.1.0`) atau **Actions → Build & Publish Release Packages → Run workflow** (menghasilkan `TinyBloomhide.apk`, `TinyBloomhide.aab`, dan `TinyBloomhide-Windows-x86_64.zip`).
 
 ### Dokumen Operasional (`docs/operations/`)
 - [github-actions-cicd-guide.md](operations/github-actions-cicd-guide.md) — Pipeline CI/CD GitHub Actions (Windows & Android APK/AAB terpisah) serta panduan sideloading Android.
 - [android-keystore-guide.md](operations/android-keystore-guide.md) — Pembuatan RSA keytool, konfigurasi CI/CD secrets, dan Google Play App Signing.
-- [release-checklist.md](operations/release-checklist.md) — Checklist rilis v1.0.0 (target sentuh 44px, safe-area margin 12px, anggaran WebP, Play Console).
+- [release-checklist.md](operations/release-checklist.md) — Checklist rilis v1.1.0 (target sentuh 44px, Sensor Landscape Android, safe-area 20:9, anggaran WebP, Play Console).
 
 ### Arsip Perencanaan (`docs/planning/`)
 - [sprint-plan.md](planning/sprint-plan.md), [sprint-plan-overworld-v2.md](planning/sprint-plan-overworld-v2.md), [sprint-22-motion-polish-plan.md](planning/sprint-22-motion-polish-plan.md)

@@ -161,7 +161,11 @@ func _on_story_deliver_pressed() -> void:
 		shop_status_label.text = "Belum ada spesimen Imago yang cocok untuk misi cerita."
 		return
 	var res: Dictionary = gs.fulfill_order(str(ch.get("order", {}).get("orderId", "")), str(meta_id))
-	shop_status_label.text = str(res.get("message", ""))
+	var msg: String = str(res.get("message", ""))
+	var prog: Dictionary = gs.state.get("storyProgress", {})
+	if bool(res.get("ok", false)) and bool(prog.get("epilogueUnlocked", false)) and not bool(prog.get("epilogueCompleted", false)):
+		msg += "  |  ✨ Kembalilah ke Peta Lembah untuk merayakan Festival Mekarnya Lembah Kabut!"
+	shop_status_label.text = msg
 
 
 func _on_accept_darmawan_pressed() -> void:

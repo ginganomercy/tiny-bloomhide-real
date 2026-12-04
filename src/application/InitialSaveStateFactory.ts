@@ -30,6 +30,12 @@ export const DEFAULT_STORY_PROGRESS: StoryProgressSnapshot = {
   npcTrust: {},
   darmawanResolvedChoice: null,
   darmawanUnlocked: false,
+  prologueCompleted: false,
+  prologueFocusChoice: "",
+  unlockedDiaryIds: ["DIARY_PAGE_1"],
+  dialogueChoices: {},
+  epilogueUnlocked: false,
+  epilogueCompleted: false,
 };
 
 export const INITIAL_CONSERVATION_ALIGNMENT = 10;

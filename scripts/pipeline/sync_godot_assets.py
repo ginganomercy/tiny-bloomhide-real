@@ -112,6 +112,7 @@ def sync_godot_resources(root: Path) -> tuple[int, int]:
         (src_data / "overworld_maps.json", "overworld_maps.json"),
         (src_data / "overworld_dialogues.json", "overworld_dialogues.json"),
         (src_data / "story" / "act1_vertical_slice.json", "act1_vertical_slice.json"),
+        (src_data / "story" / "campaign_story.json", "campaign_story.json"),
     ):
         if rel_src.exists():
             shutil.copy2(rel_src, dst_data / dst_name)

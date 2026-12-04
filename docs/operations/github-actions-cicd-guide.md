@@ -52,7 +52,7 @@ Pemain atau penguji tidak perlu menunggu persetujuan toko aplikasi. Game dapat l
 2. Masuk ke tab **Releases** ([https://github.com/ginganomercy/tiny-bloomhide-real/releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases)).
 3. Pada rilis terbaru, gulir ke bagian **Assets**.
 4. Ketuk dan unduh file:
-   **`TheAmberTerrarium.apk`** (atau tautan langsung: `https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TheAmberTerrarium.apk`).
+   **`TinyBloomhide.apk`** (atau tautan langsung: `https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TinyBloomhide.apk`).
 
 ### Langkah 2: Izinkan Pemasangan (*Install Unknown Apps*)
 1. Setelah unduhan selesai, ketuk notifikasi unduhan atau buka file melalui aplikasi **Files / Download**.
@@ -70,10 +70,10 @@ Pemain atau penguji tidak perlu menunggu persetujuan toko aplikasi. Game dapat l
 ## 💻 3. Cara Menjalankan Game di Windows Desktop
 
 1. Di halaman **Releases**, unduh file:  
-   **`TheAmberTerrarium-Windows-x86_64.zip`**
+   **`TinyBloomhide-Windows-x86_64.zip`**
 2. Klik kanan file zip dan pilih **Extract All...** (Ekstrak Semua).
 3. Buka folder hasil ekstrak dan klik dua kali:  
-   **`TheAmberTerrarium.exe`**
+   **`TinyBloomhide.exe`**
 4. Game berjalan secara mandiri (*standalone single-binary* dengan embedded PCK) menggunakan driver OpenGL ES 3.0 yang stabil tanpa dependensi instalasi tambahan.
 
 ---
@@ -82,9 +82,9 @@ Pemain atau penguji tidak perlu menunggu persetujuan toko aplikasi. Game dapat l
 
 | Nama File | Ukuran Tipikal | Platform / Fungsi | Cara Penggunaan |
 |---|---|---|---|
-| **`TheAmberTerrarium.apk`** | ~35 MB | Android 8.0+ (Oreo s/d 14+) | **Instal langsung di HP Android** |
-| **`TheAmberTerrarium.aab`** | ~33 MB | Google Play Console | Unggah ke Play Console (App Bundle) |
-| **`TheAmberTerrarium-Windows-x86_64.zip`** | ~40 MB | Windows 10/11 64-bit | Ekstrak & jalankan `.exe` |
+| **`TinyBloomhide.apk`** | ~35 MB | Android 8.0+ (Oreo s/d 14+) | **Instal langsung di HP Android** |
+| **`TinyBloomhide.aab`** | ~33 MB | Google Play Console | Unggah ke Play Console (App Bundle) |
+| **`TinyBloomhide-Windows-x86_64.zip`** | ~40 MB | Windows 10/11 64-bit | Ekstrak & jalankan `.exe` |
 | **`checksums.txt`** | < 1 KB | Seluruh Platform | Verifikasi integritas hash SHA256 |
 
 ---

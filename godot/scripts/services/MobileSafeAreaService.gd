@@ -5,10 +5,12 @@ extends Node
 
 signal safe_area_changed(insets: Dictionary)
 
-const DEFAULT_BASE_MARGIN_LEFT: int = 12
-const DEFAULT_BASE_MARGIN_TOP: int = 12
-const DEFAULT_BASE_MARGIN_RIGHT: int = 12
-const DEFAULT_BASE_MARGIN_BOTTOM: int = 12
+const SAFE_CORNER_BASE_H_PX: int = 28
+const SAFE_CORNER_BASE_V_PX: int = 18
+const DEFAULT_BASE_MARGIN_LEFT: int = SAFE_CORNER_BASE_H_PX
+const DEFAULT_BASE_MARGIN_TOP: int = SAFE_CORNER_BASE_V_PX
+const DEFAULT_BASE_MARGIN_RIGHT: int = SAFE_CORNER_BASE_H_PX
+const DEFAULT_BASE_MARGIN_BOTTOM: int = SAFE_CORNER_BASE_V_PX
 
 const BUTTON_PRESS_SCALE: Vector2 = Vector2(0.96, 0.96)
 const BUTTON_NORMAL_SCALE: Vector2 = Vector2(1.0, 1.0)
@@ -32,12 +34,19 @@ var simulated_notch_insets: Dictionary = {
 
 ## Connects viewport resize/node lifecycle hooks and initializes display safe-area insets.
 func _ready() -> void:
+	_enforce_mobile_landscape_orientation()
 	_update_safe_area()
 	var vp := get_viewport()
 	if vp:
 		vp.size_changed.connect(_on_viewport_size_changed)
 	get_tree().node_added.connect(_on_node_added)
 	register_touch_feedback(get_tree().root)
+
+
+## Ensures mobile devices lock to Sensor Landscape immediately at startup regardless of initial sensor tilt.
+func _enforce_mobile_landscape_orientation() -> void:
+	if OS.get_name() in ["Android", "iOS"]:
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
 
 
 func _on_viewport_size_changed() -> void:
@@ -48,14 +57,25 @@ func _update_safe_area() -> void:
 	var window_size: Vector2i = DisplayServer.window_get_size()
 	var safe_rect: Rect2i = DisplayServer.get_display_safe_area()
 
-	var left: int = maxi(0, safe_rect.position.x)
-	var top: int = maxi(0, safe_rect.position.y)
+	var scale_x: float = 1.0
+	var scale_y: float = 1.0
+	var vp := get_viewport()
+	if vp and window_size.x > 0 and window_size.y > 0:
+		var vis_size: Vector2 = vp.get_visible_rect().size
+		if vis_size.x > 0.0 and vis_size.y > 0.0:
+			scale_x = vis_size.x / float(window_size.x)
+			scale_y = vis_size.y / float(window_size.y)
+
+	var left: int = int(round(float(maxi(0, safe_rect.position.x)) * scale_x))
+	var top: int = int(round(float(maxi(0, safe_rect.position.y)) * scale_y))
 	var right: int = 0
 	var bottom: int = 0
 
 	if window_size.x > 0 and window_size.y > 0 and safe_rect.size.x > 0 and safe_rect.size.y > 0:
-		right = maxi(0, window_size.x - (safe_rect.position.x + safe_rect.size.x))
-		bottom = maxi(0, window_size.y - (safe_rect.position.y + safe_rect.size.y))
+		var phys_right: int = maxi(0, window_size.x - (safe_rect.position.x + safe_rect.size.x))
+		var phys_bottom: int = maxi(0, window_size.y - (safe_rect.position.y + safe_rect.size.y))
+		right = int(round(float(phys_right) * scale_x))
+		bottom = int(round(float(phys_bottom) * scale_y))
 
 	# Blend simulated insets (useful for mobile preview & unit testing)
 	current_insets = {
@@ -169,15 +189,15 @@ func _on_node_added(node: Node) -> void:
 
 
 func _check_and_register_margin(mc: MarginContainer) -> void:
-	if mc.is_in_group("safe_area_margins") or mc.name in ["Margin", "TopMargin", "BottomMargin"]:
-		var b_l: int = mc.get_theme_constant("margin_left")
+	if mc.is_in_group("safe_area_margins") or mc.name in ["Margin", "TopMargin", "BottomMargin", "FooterContainer"]:
+		var b_l: int = maxi(mc.get_theme_constant("margin_left"), SAFE_CORNER_BASE_H_PX)
 		var b_t: int = mc.get_theme_constant("margin_top")
-		var b_r: int = mc.get_theme_constant("margin_right")
+		var b_r: int = maxi(mc.get_theme_constant("margin_right"), SAFE_CORNER_BASE_H_PX)
 		var b_b: int = mc.get_theme_constant("margin_bottom")
-		if b_l <= 0: b_l = DEFAULT_BASE_MARGIN_LEFT
-		if b_t <= 0 and mc.name != "BottomMargin": b_t = DEFAULT_BASE_MARGIN_TOP
-		if b_r <= 0: b_r = DEFAULT_BASE_MARGIN_RIGHT
-		if b_b <= 0 and mc.name != "TopMargin": b_b = DEFAULT_BASE_MARGIN_BOTTOM
+		if mc.name not in ["BottomMargin", "FooterContainer"]:
+			b_t = maxi(b_t, SAFE_CORNER_BASE_V_PX)
+		if mc.name != "TopMargin":
+			b_b = maxi(b_b, SAFE_CORNER_BASE_V_PX)
 		apply_safe_area_to_margin(mc, b_l, b_t, b_r, b_b)
 
 

@@ -18,6 +18,7 @@ describe('Sprint 21: End-to-End Rebranding & Final Release Wiring', () => {
     const content = fs.readFileSync(projectGodotPath, 'utf-8');
     assert.ok(content.includes('config/name="Tiny Bloomhide"'), 'project.godot app name must be Tiny Bloomhide');
     assert.ok(content.includes('run/main_scene="res://scenes/screens/TitleScreen.tscn"'), 'main scene must be TitleScreen.tscn');
+    assert.ok(content.includes('window/handheld/orientation=4'), 'project.godot must lock SENSOR_LANDSCAPE (4)');
     assert.ok(
       content.includes('naturalis') || content.includes('Kecil'),
       'project.godot description must reflect Tiny Bloomhide theme'
@@ -29,9 +30,9 @@ describe('Sprint 21: End-to-End Rebranding & Final Release Wiring', () => {
     const content = fs.readFileSync(exportPresetsPath, 'utf-8');
     assert.ok(content.includes('Tiny Bloomhide'), 'export_presets.cfg must contain Tiny Bloomhide product name');
     assert.ok(content.includes('org.tinybloomhide.game'), 'Android package must be org.tinybloomhide.game');
-    // CI artifact binary paths intentionally preserved for backward compatibility
-    assert.ok(content.includes('TheAmberTerrarium.apk'), 'APK export path must remain for CI compatibility');
-    assert.ok(content.includes('TheAmberTerrarium.aab'), 'AAB export path must remain for CI compatibility');
+    assert.ok(content.includes('TinyBloomhide.apk'), 'APK export path must use TinyBloomhide.apk');
+    assert.ok(content.includes('TinyBloomhide.aab'), 'AAB export path must use TinyBloomhide.aab');
+    assert.ok(content.includes('screen/orientation=4'), 'Android presets must lock SENSOR_LANDSCAPE (4)');
   });
 
   it('should tag ORC_01 (Orchid Mantis) as game mascot in species_registry.xml', () => {

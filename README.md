@@ -19,9 +19,9 @@ Semua installer resmi dibangun otomatis melalui GitHub Actions (`release.yml`) d
 
 | Platform | Package | Link Download Langsung (Latest Release) | Cara Menjalankan |
 |---|---|---|---|
-| **Android 8.0+ (HP/Tablet)** | `.apk` (Direct Install) | [`TheAmberTerrarium.apk`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TheAmberTerrarium.apk) | Unduh di browser HP → izinkan *Install Unknown Apps* → klik **Install** |
-| **Windows 10 / 11 (64-bit)** | `.zip` (Standalone Portable) | [`TheAmberTerrarium-Windows-x86_64.zip`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TheAmberTerrarium-Windows-x86_64.zip) | Ekstrak folder zip → jalankan `TheAmberTerrarium.exe` |
-| **Google Play Store Bundle** | `.aab` (App Bundle) | [`TheAmberTerrarium.aab`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TheAmberTerrarium.aab) | Unggah ke Google Play Console |
+| **Android 8.0+ (HP/Tablet)** | `.apk` (Direct Install) | [`TinyBloomhide.apk`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TinyBloomhide.apk) | Unduh di browser HP → izinkan *Install Unknown Apps* → klik **Install** |
+| **Windows 10 / 11 (64-bit)** | `.zip` (Standalone Portable) | [`TinyBloomhide-Windows-x86_64.zip`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TinyBloomhide-Windows-x86_64.zip) | Ekstrak folder zip → jalankan `TinyBloomhide.exe` |
+| **Google Play Store Bundle** | `.aab` (App Bundle) | [`TinyBloomhide.aab`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/TinyBloomhide.aab) | Unggah ke Google Play Console |
 | **Integritas File** | SHA256 Checksums | [`checksums.txt`](https://github.com/ginganomercy/tiny-bloomhide-real/releases/latest/download/checksums.txt) | Verifikasi hash SHA256 seluruh file biner |
 
 > [!NOTE]

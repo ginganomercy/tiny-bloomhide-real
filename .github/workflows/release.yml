@@ -76,21 +76,21 @@ jobs:
       - name: Export Windows Desktop Binary
         run: |
           mkdir -p builds/windows
-          godot --headless --path godot --export-release "Windows Desktop" ../builds/windows/TheAmberTerrarium.exe
-          test -s builds/windows/TheAmberTerrarium.exe
+          godot --headless --path godot --export-release "Windows Desktop" ../builds/windows/TinyBloomhide.exe
+          test -s builds/windows/TinyBloomhide.exe
 
       - name: Package Windows Release Archive
         run: |
           cd builds/windows
           cp ../../README.md ./README.txt || true
-          zip -r ../TheAmberTerrarium-Windows-x86_64.zip .
+          zip -r ../TinyBloomhide-Windows-x86_64.zip .
           cd ../..
 
       - name: Upload Windows Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TheAmberTerrarium-Windows-x86_64
-          path: builds/TheAmberTerrarium-Windows-x86_64.zip
+          name: TinyBloomhide-Windows-x86_64
+          path: builds/TinyBloomhide-Windows-x86_64.zip
           retention-days: 7
 
   build-android-apk:
@@ -137,20 +137,20 @@ jobs:
         run: godot --headless --import --path godot
 
       - name: Export Android APK (Direct Mobile Install)
-        run: godot --headless --path godot --export-release "Android APK" ../builds/android/TheAmberTerrarium.apk
+        run: godot --headless --path godot --export-release "Android APK" ../builds/android/TinyBloomhide.apk
 
       - name: Verify Signed Android APK
         run: |
-          test -s builds/android/TheAmberTerrarium.apk
+          test -s builds/android/TinyBloomhide.apk
           APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -n 1)"
           test -x "$APKSIGNER"
-          "$APKSIGNER" verify --verbose builds/android/TheAmberTerrarium.apk
+          "$APKSIGNER" verify --verbose builds/android/TinyBloomhide.apk
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TheAmberTerrarium-Android-APK
-          path: builds/android/TheAmberTerrarium.apk
+          name: TinyBloomhide-Android-APK
+          path: builds/android/TinyBloomhide.apk
           retention-days: 7
 
   build-android-aab:
@@ -207,18 +207,18 @@ jobs:
         run: godot --headless --import --path godot
 
       - name: Export Android AAB (Google Play Store Bundle)
-        run: godot --headless --path godot --export-release "Android" ../builds/android/TheAmberTerrarium.aab
+        run: godot --headless --path godot --export-release "Android" ../builds/android/TinyBloomhide.aab
 
       - name: Verify Signed Android AAB
         run: |
-          test -s builds/android/TheAmberTerrarium.aab
-          jarsigner -verify builds/android/TheAmberTerrarium.aab
+          test -s builds/android/TinyBloomhide.aab
+          jarsigner -verify builds/android/TinyBloomhide.aab
 
       - name: Upload Android AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TheAmberTerrarium-Android-AAB
-          path: builds/android/TheAmberTerrarium.aab
+          name: TinyBloomhide-Android-AAB
+          path: builds/android/TinyBloomhide.aab
           retention-days: 7
 
   publish-release:
@@ -247,19 +247,19 @@ jobs:
       - name: Download Windows Artifact
         uses: actions/download-artifact@v4
         with:
-          name: TheAmberTerrarium-Windows-x86_64
+          name: TinyBloomhide-Windows-x86_64
           path: release_assets/
 
       - name: Download Android APK Artifact
         uses: actions/download-artifact@v4
         with:
-          name: TheAmberTerrarium-Android-APK
+          name: TinyBloomhide-Android-APK
           path: release_assets/
 
       - name: Download Android AAB Artifact
         uses: actions/download-artifact@v4
         with:
-          name: TheAmberTerrarium-Android-AAB
+          name: TinyBloomhide-Android-AAB
           path: release_assets/
 
       - name: Compute SHA256 Checksums
@@ -276,9 +276,9 @@ jobs:
           name: Tiny Bloomhide ${{ steps.tag.outputs.RELEASE_TAG }}
           prerelease: ${{ steps.tag.outputs.IS_PRERELEASE == 'true' }}
           files: |
-            release_assets/TheAmberTerrarium.apk
-            release_assets/TheAmberTerrarium.aab
-            release_assets/TheAmberTerrarium-Windows-x86_64.zip
+            release_assets/TinyBloomhide.apk
+            release_assets/TinyBloomhide.aab
+            release_assets/TinyBloomhide-Windows-x86_64.zip
             release_assets/checksums.txt
           body: |
             # 🌸 Tiny Bloomhide — ${{ steps.tag.outputs.RELEASE_TAG }}
@@ -290,7 +290,7 @@ jobs:
             ## 📥 Cara Instalasi di Android Mobile (1-Klik via GitHub)
 
             1. **Unduh File APK:**
-               - Unduh file `TheAmberTerrarium.apk` langsung dari bagian **Assets** di bawah melalui browser HP Anda.
+               - Unduh file `TinyBloomhide.apk` langsung dari bagian **Assets** di bawah melalui browser HP Anda.
             2. **Buka / Install APK:**
                - Buka file yang telah diunduh dari notifikasi atau folder *Downloads*.
                - Jika muncul peringatan *"Install unknown apps"* (*Izinkan instalasi dari sumber ini*), aktifkan izin tersebut di pengaturan HP (Settings > Security > Install Unknown Apps).
@@ -302,9 +302,9 @@ jobs:
 
             ## 💻 Cara Menjalankan di Windows Desktop
 
-            1. Unduh `TheAmberTerrarium-Windows-x86_64.zip`.
+            1. Unduh `TinyBloomhide-Windows-x86_64.zip`.
             2. Ekstrak file zip ke folder mana saja di komputer Anda.
-            3. Klik dua kali `TheAmberTerrarium.exe` untuk memulai permainan.
+            3. Klik dua kali `TinyBloomhide.exe` untuk memulai permainan.
 
             ---
 
@@ -312,9 +312,9 @@ jobs:
 
             | File | Target Platform | Deskripsi |
             |---|---|---|
-            | `TheAmberTerrarium.apk` | **Android 8.0+ (ARM64 & ARM32)** | **Instalasi langsung di HP Android** (Sideloading) |
-            | `TheAmberTerrarium.aab` | **Google Play Console** | Android App Bundle untuk toko aplikasi resmi |
-            | `TheAmberTerrarium-Windows-x86_64.zip` | **Windows 10 / 11 (64-bit)** | Paket binary mandiri |
+            | `TinyBloomhide.apk` | **Android 8.0+ (ARM64 & ARM32)** | **Instalasi langsung di HP Android** (Sideloading) |
+            | `TinyBloomhide.aab` | **Google Play Console** | Android App Bundle untuk toko aplikasi resmi |
+            | `TinyBloomhide-Windows-x86_64.zip` | **Windows 10 / 11 (64-bit)** | Paket binary mandiri |
             | `checksums.txt` | **Security / Integrity** | Ringkasan hash SHA256 seluruh file biner |
 
             ---

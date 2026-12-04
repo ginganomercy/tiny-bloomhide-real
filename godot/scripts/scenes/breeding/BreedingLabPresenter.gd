@@ -3,6 +3,11 @@ extends RefCounted
 ## Presenter helper building Breeding Lab specimen cards, odds readout, and diet buttons.
 
 const BotanicalTheme = preload("res://scripts/ui/BotanicalTheme.gd")
+const DIET_LABELS := {
+	"ORCHID_PINK_MORPH": "Nektar Anggrek Pink",
+	"AMBER_GOLD_MORPH": "Nektar Damar Emas",
+	"AZURE_MIST_MORPH": "Nektar Embun Biru",
+}
 
 
 ## Rebuilds the Breeding Lab specimen selector cards, odds summary, and diet action bar.
@@ -169,7 +174,8 @@ func _update_focus_panel(
 		if tag == "STANDARD_NECTAR" or tag.is_empty():
 			continue
 		var d_btn := Button.new()
-		d_btn.text = "%s (-35)" % tag.replace("_MORPH", "").capitalize()
+		var d_title: String = str(DIET_LABELS.get(tag, tag.replace("_MORPH", "").capitalize()))
+		d_btn.text = "%s (-35)" % d_title
 		d_btn.disabled = focus_inst.is_empty()
 		d_btn.pressed.connect(func() -> void: on_feed_focus.call(tag))
 		diet_buttons_box.add_child(d_btn)

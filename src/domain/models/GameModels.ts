@@ -155,13 +155,19 @@ export interface CustomerOrder {
   readonly exactSpeciesId: string | null;
 }
 
-/** Persisted narrative progression, NPC trust scores, and Act I moral choice resolution. */
+/** Persisted narrative progression, NPC trust scores, diary unlocks, and moral choice resolution. */
 export interface StoryProgressSnapshot {
   readonly currentDay: number;
   readonly completedChapterIds: readonly string[];
   readonly npcTrust: Readonly<Record<string, number>>;
   readonly darmawanResolvedChoice: "ACCEPTED" | "REJECTED" | null;
   readonly darmawanUnlocked: boolean;
+  readonly prologueCompleted?: boolean;
+  readonly prologueFocusChoice?: string;
+  readonly unlockedDiaryIds?: readonly string[];
+  readonly dialogueChoices?: Readonly<Record<string, string>>;
+  readonly epilogueUnlocked?: boolean;
+  readonly epilogueCompleted?: boolean;
 }
 
 /** Root JSON-serializable save payload persisted atomically between sessions. */

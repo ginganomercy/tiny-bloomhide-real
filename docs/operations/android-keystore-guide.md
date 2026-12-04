@@ -1,4 +1,4 @@
-# 🔐 Panduan Penandatanganan & Keystore Android — *The Amber Terrarium*
+# 🔐 Panduan Penandatanganan & Keystore Android — *Tiny Bloomhide*
 
 Panduan ini mengatur standar keamanan penerbitan Android App Bundle (`.aab`) untuk rilis komersial di **Google Play Store**.
 
@@ -23,7 +23,7 @@ Jalankan perintah berikut di PowerShell atau terminal aman (jangan simpan di dal
 
 ```powershell
 keytool -v -genkeypair `
-  -keystore "the_amber_terrarium_release.keystore" `
+  -keystore "tiny_bloomhide_release.keystore" `
   -alias "amber_release_key" `
   -keyalg RSA `
   -keysize 2048 `
@@ -34,7 +34,7 @@ keytool -v -genkeypair `
 ### Parameter Kritis:
 | Parameter | Nilai yang Direkomendasikan | Alasan Keamanan |
 |---|---|---|
-| `-keystore` | `the_amber_terrarium_release.keystore` | Nama file keystore privat |
+| `-keystore` | `tiny_bloomhide_release.keystore` | Nama file keystore privat |
 | `-alias` | `amber_release_key` | Alias unik untuk sertifikat rilis |
 | `-keyalg` | `RSA` | Standar enkripsi asimetris Android |
 | `-keysize` | `2048` (atau `4096`) | Standar industri Google Play |
@@ -55,12 +55,12 @@ keytool -v -genkeypair `
 3. Di panel kanan pada kategori **Keystore**:
    - **Release User**: `amber_release_key`
    - **Release Password**: *(Kata sandi keystore Anda)*
-   - **Release**: Path ke file `the_amber_terrarium_release.keystore`
+   - **Release**: Path ke file `tiny_bloomhide_release.keystore`
 
 ### Opsi B: Melalui Environment Variables (CI/CD Pipeline)
 Untuk build otomatis di GitHub Actions / GitLab CI tanpa memasukkan password ke repository:
 ```bash
-export GODOT_ANDROID_KEYSTORE_RELEASE="/secure/path/to/the_amber_terrarium_release.keystore"
+export GODOT_ANDROID_KEYSTORE_RELEASE="/secure/path/to/tiny_bloomhide_release.keystore"
 export GODOT_ANDROID_KEYSTORE_RELEASE_USER="amber_release_key"
 export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$SECURE_STORE_PASSWORD"
 ```
@@ -81,7 +81,7 @@ Google Play Store mewajibkan pengunggahan dalam format **Android App Bundle (`.a
 Setelah template Android dan keystore siap, buat paket rilis `.aab`:
 
 ```powershell
-& "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path godot --export-release "Android" ../builds/android/TheAmberTerrarium.aab
+& "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path godot --export-release "Android" ../builds/android/TinyBloomhide.aab
 ```
 
 Atau menggunakan pintasan npm/bun:

@@ -4,7 +4,9 @@ extends RefCounted
 ## and Day 1 starter conservatory state factory.
 
 const CATALOG_JSON_PATH := "res://data/species_catalog.json"
+const CAMPAIGN_STORY_JSON_PATH := "res://data/campaign_story.json"
 const STORY_JSON_PATH := "res://data/act1_vertical_slice.json"
+const _StoryCampaignScript = preload("res://scripts/services/domains/StoryCampaignService.gd")
 const DEFAULT_SAVE_PATH := "user://player_save.json"
 const CURRENT_SAVE_SCHEMA_VERSION: int = 1
 
@@ -38,8 +40,9 @@ func load_static_configs() -> Dictionary:
 	else:
 		push_warning("GameStateRepository: missing " + CATALOG_JSON_PATH)
 
-	if FileAccess.file_exists(STORY_JSON_PATH):
-		var s_parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(STORY_JSON_PATH))
+	var story_path: String = CAMPAIGN_STORY_JSON_PATH if FileAccess.file_exists(CAMPAIGN_STORY_JSON_PATH) else STORY_JSON_PATH
+	if FileAccess.file_exists(story_path):
+		var s_parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(story_path))
 		if typeof(s_parsed) == TYPE_DICTIONARY:
 			story_script = s_parsed as Dictionary
 
@@ -61,7 +64,9 @@ func load_or_bootstrap(target_path: String) -> Dictionary:
 			push_warning("GameStateRepository: primary save unreadable; restored from backup.")
 
 	if typeof(loaded) == TYPE_DICTIONARY and int((loaded as Dictionary).get("schemaVersion", 0)) > 0:
-		return {"state": loaded as Dictionary, "existed": true}
+		var loaded_dict: Dictionary = loaded as Dictionary
+		_StoryCampaignScript.new().ensure_story_progress_v2(loaded_dict)
+		return {"state": loaded_dict, "existed": true}
 
 	var initial: Dictionary = create_initial_state()
 	write_atomic_save(target_path, initial)
@@ -108,6 +113,12 @@ func create_initial_state() -> Dictionary:
 			"npcTrust": {},
 			"darmawanResolvedChoice": null,
 			"darmawanUnlocked": false,
+			"prologueCompleted": false,
+			"prologueFocusChoice": "",
+			"unlockedDiaryIds": ["DIARY_PAGE_1"],
+			"dialogueChoices": {},
+			"epilogueUnlocked": false,
+			"epilogueCompleted": false,
 		},
 	}
 

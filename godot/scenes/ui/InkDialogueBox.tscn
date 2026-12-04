@@ -96,6 +96,22 @@ theme_override_colors/font_color = Color(0.55, 0.25, 0.14, 1)
 theme_override_font_sizes/font_size = 15
 text = "Bu Sekar · Kebun Herbal"
 
+[node name="PageCounterLabel" type="Label" parent="BottomCenter/AlignBox/Card/CardHBox/TextVBox/HeaderRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.357, 0.169, 0.839, 1)
+theme_override_font_sizes/font_size = 12
+text = "Hal 1/2"
+
+[node name="NextPageBtn" type="Button" parent="BottomCenter/AlignBox/Card/CardHBox/TextVBox/HeaderRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sage")
+text = "Lanjut →"
+
 [node name="CloseBtn" type="Button" parent="BottomCenter/AlignBox/Card/CardHBox/TextVBox/HeaderRow"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
@@ -109,6 +125,12 @@ theme_override_colors/font_color = Color(0.169, 0.129, 0.094, 1)
 theme_override_font_sizes/font_size = 13
 text = "Dialog naturalis..."
 autowrap_mode = 2
+
+[node name="ChoicesBox" type="VBoxContainer" parent="BottomCenter/AlignBox/Card/CardHBox/TextVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="QuestRow" type="HBoxContainer" parent="BottomCenter/AlignBox/Card/CardHBox/TextVBox"]
 unique_name_in_owner = true
@@ -137,6 +159,7 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "Tolak (+15 Konservasi)"
 
+[connection signal="pressed" from="BottomCenter/AlignBox/Card/CardHBox/TextVBox/HeaderRow/NextPageBtn" to="." method="_on_next_page_pressed"]
 [connection signal="pressed" from="BottomCenter/AlignBox/Card/CardHBox/TextVBox/HeaderRow/CloseBtn" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="BottomCenter/AlignBox/Card/CardHBox/TextVBox/QuestRow/DeliverBtn" to="." method="_on_deliver_pressed"]
 [connection signal="pressed" from="BottomCenter/AlignBox/Card/CardHBox/TextVBox/QuestRow/RejectBtn" to="." method="_on_reject_pressed"]

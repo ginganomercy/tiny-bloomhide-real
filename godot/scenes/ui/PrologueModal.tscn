@@ -1,0 +1,165 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/PrologueModalController.gd" id="1_prol"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="2_emblem"]
+[ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_sparkles.png" id="3_sparkles"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scrim"]
+bg_color = Color(0.11, 0.067, 0.165, 0.84)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.996, 0.988, 0.969, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.357, 0.169, 0.839, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 28
+content_margin_top = 22
+content_margin_right = 28
+content_margin_bottom = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sage_btn"]
+bg_color = Color(0.141, 0.38, 0.267, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16
+content_margin_top = 10
+content_margin_right = 16
+content_margin_bottom = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skip_btn"]
+bg_color = Color(0.941, 0.902, 0.824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.506, 0.376, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14
+content_margin_top = 10
+content_margin_right = 14
+content_margin_bottom = 10
+
+[node name="PrologueModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_scrim")
+script = ExtResource("1_prol")
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="Card" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="CardVBox" type="VBoxContainer" parent="CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopEmblemRow" type="HBoxContainer" parent="CenterBox/Card/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SparkleLeft" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_sparkles")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmblemRect" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SparkleRight" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_sparkles")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrologueProgressLabel" type="Label" parent="CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.357, 0.169, 0.839, 1)
+theme_override_font_sizes/font_size = 11
+text = "PROLOG KISAH · 1 / 4"
+horizontal_alignment = 1
+
+[node name="PrologueSpeakerLabel" type="Label" parent="CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.204, 0.541, 1)
+theme_override_font_sizes/font_size = 12
+text = "NARASI"
+horizontal_alignment = 1
+
+[node name="PrologueHeadlineLabel" type="Label" parent="CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.09, 0.271, 1)
+theme_override_font_sizes/font_size = 20
+text = "Rumah Kaca yang Tertidur"
+horizontal_alignment = 1
+
+[node name="PrologueBodyLabel" type="Label" parent="CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+theme_override_font_sizes/font_size = 14
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PrologueChoicesBox" type="VBoxContainer" parent="CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrologueNavRow" type="HBoxContainer" parent="CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PrologueSkipBtn" type="Button" parent="CenterBox/Card/CardVBox/PrologueNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.204, 0.141, 0.086, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_skip_btn")
+text = "Lewati Prolog"
+
+[node name="PrologueNextBtn" type="Button" parent="CenterBox/Card/CardVBox/PrologueNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_sage_btn")
+text = "Lanjutkan Kisah →"

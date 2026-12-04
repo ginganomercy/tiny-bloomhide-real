@@ -2,7 +2,7 @@ extends PanelContainer
 
 ## Mobile Settings Drawer Controller
 ## Manages acoustic volume sliders, touch control toggles (D-Pad vs Floating Stick),
-## target FPS power saving (60 vs 30 FPS), team naturalist credits, and hardware back dismissal.
+## target FPS power saving (60 vs 30 FPS), explicit manual save, team credits, and back dismissal.
 
 signal settings_closed
 signal settings_changed(settings: Dictionary)
@@ -21,6 +21,8 @@ const DEFAULT_BGM_PCT: int = 60
 @onready var credits_btn: Button = %CreditsBtn
 @onready var credits_panel: PanelContainer = %CreditsPanel
 @onready var credits_close_btn: Button = %CreditsCloseBtn
+@onready var save_now_btn: Button = get_node_or_null("%SaveNowBtn") as Button
+@onready var save_status_label: Label = get_node_or_null("%SaveStatusLabel") as Label
 
 var cur_muted: bool = false
 var cur_sfx_pct: int = DEFAULT_SFX_PCT
@@ -46,18 +48,16 @@ func _ready() -> void:
 		credits_btn.pressed.connect(_on_credits_pressed)
 	if is_instance_valid(credits_close_btn) and not credits_close_btn.pressed.is_connected(_on_credits_close_pressed):
 		credits_close_btn.pressed.connect(_on_credits_close_pressed)
+	if is_instance_valid(save_now_btn) and not save_now_btn.pressed.is_connected(_on_save_now_pressed):
+		save_now_btn.pressed.connect(_on_save_now_pressed)
 
 
 func _get_game_state() -> Node:
-	if is_inside_tree():
-		return get_tree().root.get_node_or_null("GameStateService")
-	return null
+	return get_tree().root.get_node_or_null("GameStateService") if is_inside_tree() else null
 
 
 func _get_audio() -> Node:
-	if is_inside_tree():
-		return get_tree().root.get_node_or_null("AudioFeedbackService")
-	return null
+	return get_tree().root.get_node_or_null("AudioFeedbackService") if is_inside_tree() else null
 
 
 ## Synchronizes controls with current service settings, hides credits, and displays the drawer.
@@ -91,6 +91,27 @@ func sync_from_services() -> void:
 			cur_target_fps = int(p_cfg.get("targetFps", 60))
 
 	_refresh_ui_labels()
+	_refresh_save_status()
+
+
+func _refresh_save_status(saved_now: bool = false) -> void:
+	if not is_instance_valid(save_status_label):
+		return
+	var gs := _get_game_state()
+	if gs and gs.has_method("get_save_summary"):
+		var s: Dictionary = gs.get_save_summary()
+		var prefix: String = "✓ Tersimpan sekarang!" if saved_now else "Catatan:"
+		save_status_label.text = "%s Hari %d · %s (%s)" % [prefix, int(s.get("day", 1)), str(s.get("actTitle", "Babak I")), str(s.get("formattedTime", "--:--"))]
+
+
+func _on_save_now_pressed() -> void:
+	var gs := _get_game_state()
+	if gs and gs.has_method("manual_save_game"):
+		gs.manual_save_game()
+	_refresh_save_status(true)
+	var audio := _get_audio()
+	if audio and audio.has_method("play_sfx"):
+		audio.play_sfx("UI_TAP")
 
 
 func _refresh_ui_labels() -> void:

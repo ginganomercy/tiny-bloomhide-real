@@ -15,10 +15,24 @@ const FALLBACK_D_PAD_DIRS := {
 
 ## Styles top-bar global destination buttons with shared UiNavStyleHelper tokens.
 static func apply_hud_nav_styles(host: Node) -> void:
+	UiNavStyleHelper.style_active_location(host.get_node_or_null("%SaveBtn") as Button)
+	UiNavStyleHelper.style_back_button(host.get_node_or_null("%JournalBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%TerrariumBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%LabShopBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%CatalogBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%SettingsBtn") as Button)
+
+
+## Triggers an explicit manual save on GameStateService and displays SaveToastBanner feedback.
+static func perform_manual_save(gs: Node, toast: Node, audio: Node) -> Dictionary:
+	if audio and audio.has_method("play_sfx"):
+		audio.play_sfx("UI_TAP")
+	if not gs or not gs.has_method("manual_save_game"):
+		return {"ok": false}
+	var res: Dictionary = gs.manual_save_game()
+	if is_instance_valid(toast) and toast.has_method("show_saved"):
+		toast.show_saved(res)
+	return res
 
 
 ## Connects MobileDPadOverlay signals and fallback buttons to player movement handlers.
@@ -106,3 +120,53 @@ static func refresh_top_hud(
 			(st.get("insects", []) as Array).size(),
 			cap
 		]
+
+
+## Returns contextual Overworld prompt when cycling time of day unlocks/highlights an active story quest.
+static func get_phase_story_prompt(gs: Node, phase: String) -> String:
+	if not gs or phase != "NIGHT":
+		return ""
+	var ch: Dictionary = gs.get_active_story_chapter()
+	if str(ch.get("chapterId", "")) == "ACT2_CH5_LAKSMI_LANTERN_NIGHT":
+		return "Malam tiba! Jelajahi Rawa Lentera (Selatan) untuk mengamati Kunang-kunang BIOLUMINESCENT bagi Nenek Laksmi."
+	return ""
+
+
+## Connects Prologue, Journal, and Epilogue modals and opens pending opening/climax cutscenes cleanly.
+static func wire_story_modals(
+	journal_modal: Node,
+	prologue_modal: Node,
+	epilogue_modal: Node,
+	gs: Node,
+	cbs: Dictionary
+) -> void:
+	if is_instance_valid(journal_modal):
+		if not journal_modal.journal_closed.is_connected(cbs["journal_closed"]):
+			journal_modal.journal_closed.connect(cbs["journal_closed"])
+		if not journal_modal.replay_prologue_requested.is_connected(cbs["replay_prologue"]):
+			journal_modal.replay_prologue_requested.connect(cbs["replay_prologue"])
+	var opened_prologue := false
+	if is_instance_valid(prologue_modal):
+		if not prologue_modal.prologue_finished.is_connected(cbs["prologue_finished"]):
+			prologue_modal.prologue_finished.connect(cbs["prologue_finished"])
+		if gs and gs.has_method("consume_prologue_autoplay") and gs.consume_prologue_autoplay():
+			(cbs["pause"] as Callable).call(true)
+			prologue_modal.open_modal(gs, false)
+			opened_prologue = true
+	if is_instance_valid(epilogue_modal):
+		if not epilogue_modal.epilogue_finished.is_connected(cbs["epilogue_finished"]):
+			epilogue_modal.epilogue_finished.connect(cbs["epilogue_finished"])
+		if not opened_prologue:
+			try_open_pending_epilogue(epilogue_modal, gs, cbs["pause"])
+
+
+## Opens EpilogueModal automatically once Act IV climax unlocks epilogueUnlocked until first completion.
+static func try_open_pending_epilogue(epilogue_modal: Node, gs: Node, pause_cb: Callable) -> bool:
+	if not is_instance_valid(epilogue_modal) or not gs:
+		return false
+	var progress: Dictionary = gs.state.get("storyProgress", {})
+	if bool(progress.get("epilogueUnlocked", false)) and not bool(progress.get("epilogueCompleted", false)):
+		pause_cb.call(true)
+		epilogue_modal.open_modal(gs, false)
+		return true
+	return false

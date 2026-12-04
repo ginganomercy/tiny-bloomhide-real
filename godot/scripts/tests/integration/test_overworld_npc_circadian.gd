@@ -34,8 +34,13 @@ func _init() -> void:
 	if sekar == null:
 		_fail("NPC_sekar OverworldNpc2D missing")
 		return
+	var laksmi := ow.find_child("NPC_laksmi", true, false) as OverworldNpc2D
+	var raka := ow.find_child("NPC_raka", true, false) as OverworldNpc2D
+	if laksmi == null or raka == null:
+		_fail("Expanded cast NPC_laksmi or NPC_raka missing from VALLEY_HUB")
+		return
 
-	# 2. Interact with Bu Sekar -> opens InkDialogueBox with Day 1 quest & faces player
+	# 2. Interact with Bu Sekar -> opens InkDialogueBox with Day 1 multi-page quest, choices, & faces player
 	var dlg := ow.find_child("InkDialogueBox", true, false) as InkDialogueBoxController
 	var player := ow.find_child("PlayerOverworld2D", true, false) as PlayerOverworld2D
 	player.global_position = sekar.global_position + Vector2(-32.0, 0.0)
@@ -45,6 +50,16 @@ func _init() -> void:
 	if not dlg.visible or sekar.facing_name != "LEFT" or dlg.active_order_id != "story-day1-sekar":
 		_fail("NPC_sekar dialogue failed! visible=%s facing=%s order=%s" % [str(dlg.visible), sekar.facing_name, dlg.active_order_id])
 		return
+	if is_instance_valid(dlg.next_page_btn) and dlg.next_page_btn.visible:
+		dlg._on_next_page_pressed()
+		await process_frame
+		if not is_instance_valid(dlg.choices_box) or not dlg.choices_box.visible:
+			_fail("Multi-page final page should display branching ChoicesBox")
+			return
+		dlg._on_branch_choice_selected("SEKAR_PROMISE", "Aku berjanji kebun Lembah Kabut akan mekar lagi.", 2)
+		if int(svc.state["storyProgress"]["npcTrust"].get("NPC_sekar", 0)) < 2:
+			_fail("Branch dialogue choice did not grant trust score")
+			return
 
 	# Deliver starter MDW_01 directly from Overworld InkDialogueBox
 	dlg._on_deliver_pressed()

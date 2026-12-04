@@ -1,8 +1,10 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/scenes/terrarium/TerrariumSceneController.gd" id="1_ctrl"]
 [ext_resource type="Texture2D" path="res://assets/icons/app_icon_64.png" id="2_brand_icon"]
 [ext_resource type="Texture2D" path="res://assets/branding/tiny_bloomhide_emblem_clean.png" id="3_brand_emblem"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SaveToastBanner.tscn" id="4_toast"]
+[ext_resource type="PackedScene" path="res://scenes/ui/StoryJournalModal.tscn" id="5_journal"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pollen"]
 particle_flag_disable_z = true
@@ -123,11 +125,11 @@ autostart = true
 [node name="TopMargin" type="MarginContainer" parent="TopHudLayer"]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 68.0
+offset_bottom = 74.0
 grow_horizontal = 1
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 28
 
 [node name="TopRow" type="HBoxContainer" parent="TopHudLayer/TopMargin"]
 layout_mode = 2
@@ -209,33 +211,48 @@ size_flags_horizontal = 3
 
 [node name="MuteAudioBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(56, 44)
+custom_minimum_size = Vector2(50, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
 theme_override_colors/font_color = Color(0.28, 0.20, 0.11, 1)
 text = "Audio"
 
 [node name="TickFastBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
-custom_minimum_size = Vector2(48, 44)
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
 theme_override_colors/font_color = Color(0.28, 0.20, 0.11, 1)
 text = "+60d"
 
+[node name="SaveBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sagebtn")
+text = "Save"
+
+[node name="JournalBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_colors/font_color = Color(0.28, 0.20, 0.11, 1)
+text = "Jurnal"
+
 [node name="OverworldBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
-custom_minimum_size = Vector2(56, 44)
+custom_minimum_size = Vector2(52, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_sagebtn")
 text = "Peta"
 
 [node name="LabShopBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
-custom_minimum_size = Vector2(52, 44)
+custom_minimum_size = Vector2(46, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
 text = "Lab"
 
 [node name="CatalogBtn" type="Button" parent="TopHudLayer/TopMargin/TopRow"]
-custom_minimum_size = Vector2(58, 44)
+custom_minimum_size = Vector2(50, 44)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
 text = "Atlas"
@@ -245,12 +262,12 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -78.0
+offset_top = -86.0
 grow_horizontal = 1
 grow_vertical = 0
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
 
 [node name="BottomDock" type="PanelContainer" parent="TopHudLayer/BottomMargin"]
 unique_name_in_owner = true
@@ -262,9 +279,10 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="SpecimenScroll" type="ScrollContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox"]
-custom_minimum_size = Vector2(320, 44)
+custom_minimum_size = Vector2(316, 44)
 layout_mode = 2
 size_flags_vertical = 4
+horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 
 [node name="SpecimenStrip" type="HBoxContainer" parent="TopHudLayer/BottomMargin/BottomDock/DockHBox/SpecimenScroll"]
@@ -401,6 +419,12 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_navbtn")
 text = "Oke, Lanjutkan Mengamati"
 
+[node name="SaveToastBanner" parent="TopHudLayer" instance=ExtResource("4_toast")]
+unique_name_in_owner = true
+
+[node name="StoryJournalModal" parent="TopHudLayer" instance=ExtResource("5_journal")]
+unique_name_in_owner = true
+
 [connection signal="timeout" from="SimTimer" to="." method="_on_sim_timer_timeout"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/TempMinusBtn" to="." method="_on_temp_minus_pressed"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/TempPlusBtn" to="." method="_on_temp_plus_pressed"]
@@ -408,6 +432,8 @@ text = "Oke, Lanjutkan Mengamati"
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/ClimateBadge/ClimateRow/HumPlusBtn" to="." method="_on_hum_plus_pressed"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/MuteAudioBtn" to="." method="_on_toggle_audio_mute_pressed"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/TickFastBtn" to="." method="_on_fast_forward_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/SaveBtn" to="." method="_on_manual_save_pressed"]
+[connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/JournalBtn" to="." method="_on_open_journal_pressed"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/OverworldBtn" to="." method="_on_open_overworld_pressed"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/LabShopBtn" to="." method="_on_open_lab_shop_pressed"]
 [connection signal="pressed" from="TopHudLayer/TopMargin/TopRow/CatalogBtn" to="." method="_on_open_catalog_pressed"]

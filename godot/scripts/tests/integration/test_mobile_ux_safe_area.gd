@@ -29,6 +29,40 @@ func _init() -> void:
 	else:
 		print("[PASS] MobileSafeAreaService operational.")
 
+		var orient_val: int = int(project_cfg.get_value("display", "window/handheld/orientation", -1))
+		if orient_val != 4:
+			push_error("[FAIL] window/handheld/orientation must be 4 (SENSOR_LANDSCAPE), got %d" % orient_val)
+			failures += 1
+		else:
+			print("[PASS] project.godot handheld orientation locked to SENSOR_LANDSCAPE (4).")
+
+		if not safe_service.has_method("_enforce_mobile_landscape_orientation") or safe_service.SAFE_CORNER_BASE_H_PX < 24:
+			push_error("[FAIL] MobileSafeAreaService missing runtime landscape enforcement or rounded corner margin!")
+			failures += 1
+		else:
+			print("[PASS] Runtime mobile orientation & rounded-corner safe-area floor verified.")
+
+		var dpad_packed := load("res://scenes/ui/MobileDPadOverlay.tscn") as PackedScene
+		if dpad_packed:
+			root.size = Vector2i(2400, 1080)
+			safe_service.set_simulated_notch(48, 20, 48, 22)
+			var dpad := dpad_packed.instantiate() as Control
+			root.add_child(dpad)
+			await process_frame
+			var d_cont := dpad.find_child("DPadContainer", true, false) as Control
+			var a_cluster := dpad.find_child("ActionCluster", true, false) as Control
+			if not d_cont or d_cont.offset_left < 32.0 or d_cont.offset_bottom > -24.0:
+				push_error("[FAIL] DPadContainer still too close to bottom-left corner!")
+				failures += 1
+			elif not a_cluster or a_cluster.offset_right > -32.0 or a_cluster.offset_bottom > -24.0:
+				push_error("[FAIL] ActionCluster still too close to bottom-right corner!")
+				failures += 1
+			else:
+				print("[PASS] MobileDPadOverlay corners padded cleanly at 2400x1080 + simulated notch.")
+			dpad.queue_free()
+			safe_service.clear_simulated_notch()
+			root.size = Vector2i(1280, 720)
+
 		# Test safe area insets
 		var insets: Dictionary = safe_service.get_safe_area_insets()
 		if not insets.has("left") or not insets.has("top") or not insets.has("right") or not insets.has("bottom"):

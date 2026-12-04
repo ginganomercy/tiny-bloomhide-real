@@ -11,7 +11,7 @@ func _init() -> void:
 	var expected_textures := {
 		"res://assets/pixel/overworld_tileset.png": Vector2i(256, 96),
 		"res://assets/pixel/player_naturalist_sheet.png": Vector2i(128, 192),
-		"res://assets/pixel/npc_overworld_sheet.png": Vector2i(128, 192),
+		"res://assets/pixel/npc_overworld_sheet.png": Vector2i(128, 288),
 		"res://assets/pixel/wild_critter_bubbles.png": Vector2i(128, 64)
 	}
 	for res_path in expected_textures.keys():

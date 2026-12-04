@@ -50,6 +50,7 @@ func _test_project_godot() -> void:
 	var content := FileAccess.get_file_as_string("res://project.godot")
 	_assert_true(content.contains("config/name=\"Tiny Bloomhide\""), "project.godot app name is 'Tiny Bloomhide'")
 	_assert_true(content.contains("run/main_scene=\"res://scenes/screens/TitleScreen.tscn\""), "project.godot main scene is TitleScreen.tscn")
+	_assert_true(content.contains("window/handheld/orientation=4"), "project.godot enforces SENSOR_LANDSCAPE orientation (4)")
 	_assert_true(content.contains("Kecil") or content.contains("naturalis"), "project.godot description updated to Tiny Bloomhide theme")
 
 
@@ -61,9 +62,9 @@ func _test_export_presets() -> void:
 
 	_assert_true(content.contains("Tiny Bloomhide"), "export_presets.cfg contains 'Tiny Bloomhide' product name")
 	_assert_true(content.contains("org.tinybloomhide.game"), "export_presets.cfg Android package is org.tinybloomhide.game")
-	# Binary output paths intentionally kept as TheAmberTerrarium for CI/CD backward compatibility
-	_assert_true(content.contains("TheAmberTerrarium.apk"), "export_presets.cfg preserves TheAmberTerrarium.apk CI artifact path")
-	_assert_true(content.contains("TheAmberTerrarium.aab"), "export_presets.cfg preserves TheAmberTerrarium.aab CI artifact path")
+	_assert_true(content.contains("TinyBloomhide.apk"), "export_presets.cfg outputs TinyBloomhide.apk")
+	_assert_true(content.contains("TinyBloomhide.aab"), "export_presets.cfg outputs TinyBloomhide.aab")
+	_assert_true(content.contains("screen/orientation=4"), "export_presets.cfg Android locks SENSOR_LANDSCAPE (4)")
 
 
 func _test_orc01_mascot() -> void:

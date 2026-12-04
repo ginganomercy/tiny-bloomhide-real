@@ -60,6 +60,8 @@ var last_tap_time_ms: int = -1000
 @onready var evo_modal: CenterContainer = %EvolutionModal
 @onready var evo_title_label: Label = %EvoTitleLabel
 @onready var evo_body_label: Label = %EvoBodyLabel
+@onready var save_toast: SaveToastBannerController = get_node_or_null("%SaveToastBanner") as SaveToastBannerController
+@onready var journal_modal: StoryJournalModalController = get_node_or_null("%StoryJournalModal") as StoryJournalModalController
 
 
 ## Loads terrarium habitat assets, binds GameStateService signals, and applies safe-area margins.
@@ -81,10 +83,12 @@ func _ready() -> void:
 
 	var safe_service: Node = get_node_or_null("/root/MobileSafeAreaService")
 	if safe_service and safe_service.has_method("apply_safe_area_to_margin"):
+		var corner_h: int = safe_service.SAFE_CORNER_BASE_H_PX
+		var corner_v: int = safe_service.SAFE_CORNER_BASE_V_PX
 		if is_instance_valid(top_margin):
-			safe_service.apply_safe_area_to_margin(top_margin, 12, 12, 12, 0)
+			safe_service.apply_safe_area_to_margin(top_margin, corner_h, corner_v, corner_h, 0)
 		if is_instance_valid(bottom_margin):
-			safe_service.apply_safe_area_to_margin(bottom_margin, 12, 0, 12, 12)
+			safe_service.apply_safe_area_to_margin(bottom_margin, corner_h, 0, corner_h, corner_v)
 
 
 func _get_game_state() -> Node:
@@ -349,6 +353,19 @@ func _on_open_overworld_pressed() -> void:
 	get_tree().change_scene_to_file(OVERWORLD_SCENE_PATH)
 
 
+func _on_manual_save_pressed() -> void:
+	var gs := _get_game_state()
+	if gs and gs.has_method("manual_save_game"):
+		var res: Dictionary = gs.manual_save_game()
+		if is_instance_valid(save_toast):
+			save_toast.show_saved(res)
+
+
+func _on_open_journal_pressed() -> void:
+	if is_instance_valid(journal_modal):
+		journal_modal.open_modal(_get_game_state())
+
+
 func _on_open_expedition_pressed() -> void:
 	get_tree().change_scene_to_file(EXPEDITION_SCENE_PATH)
 
@@ -366,6 +383,9 @@ func _on_open_catalog_pressed() -> void:
 
 ## Handles Android/Escape back navigation back to the overworld hub.
 func handle_back_request() -> bool:
+	if is_instance_valid(journal_modal) and journal_modal.visible:
+		journal_modal.close_modal()
+		return true
 	_on_open_overworld_pressed()
 	return true
 

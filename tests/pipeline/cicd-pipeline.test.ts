@@ -64,10 +64,10 @@ describe("CI/CD Pipeline — GitHub Actions Workflows & Composite Actions", () =
       !content.includes("setup-android@v3"),
       "release.yml must not reference legacy setup-android@v3",
     );
-    assert.ok(content.includes("TheAmberTerrarium.apk"), "release.yml must build direct-install APK");
-    assert.ok(content.includes("TheAmberTerrarium.aab"), "release.yml must build Google Play AAB");
+    assert.ok(content.includes("TinyBloomhide.apk"), "release.yml must build direct-install APK");
+    assert.ok(content.includes("TinyBloomhide.aab"), "release.yml must build Google Play AAB");
     assert.ok(
-      content.includes("TheAmberTerrarium-Windows-x86_64.zip"),
+      content.includes("TinyBloomhide-Windows-x86_64.zip"),
       "release.yml must build Windows zip",
     );
     assert.ok(content.includes("checksums.txt"), "release.yml must compute SHA256 checksums");
@@ -92,7 +92,7 @@ describe("CI/CD Pipeline — Godot Project, Export Presets & Package Scripts", (
     assert.ok(existsSync(presetsPath), "export_presets.cfg must exist");
     const content = readFileSync(presetsPath, "utf8");
     assert.ok(content.includes('name="Android APK"'), "Must have Android APK preset");
-    assert.ok(content.includes("TheAmberTerrarium.apk"), "Must specify output as TheAmberTerrarium.apk");
+    assert.ok(content.includes("TinyBloomhide.apk"), "Must specify output as TinyBloomhide.apk");
     assert.ok(content.includes("gradle_build/export_format=0"), "APK preset must use format 0 (APK)");
     assert.ok(content.includes("gradle_build/export_format=1"), "AAB preset must use format 1 (AAB)");
     assert.ok(
@@ -120,8 +120,8 @@ describe("CI/CD Pipeline — Documentation & Install Guide", () => {
   it("should provide detailed Android APK sideloading walkthrough", () => {
     assert.ok(existsSync(guidePath), "github-actions-cicd-guide.md must exist");
     const guide = readFileSync(guidePath, "utf8");
-    assert.ok(guide.includes("TheAmberTerrarium.apk"), "Must mention APK file");
+    assert.ok(guide.includes("TinyBloomhide.apk"), "Must mention APK file");
     assert.ok(guide.includes("Install Unknown Apps"), "Must provide Android security toggle steps");
-    assert.ok(guide.includes("TheAmberTerrarium-Windows-x86_64.zip"), "Must provide Windows extraction steps");
+    assert.ok(guide.includes("TinyBloomhide-Windows-x86_64.zip"), "Must provide Windows extraction steps");
   });
 });

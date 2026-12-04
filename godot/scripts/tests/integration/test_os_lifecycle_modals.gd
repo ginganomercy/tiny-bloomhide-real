@@ -291,4 +291,26 @@ func _test_overworld_hardware_back_hierarchy() -> void:
 		else:
 			_fail("Hardware back button failed to dismiss encounter modal")
 
+	var gs_node: Node = root.get_node_or_null("GameStateService")
+	if gs_node:
+		gs_node.save_file_path = "user://test_lifecycle_manual_save.json"
+		var gs_save_res: Dictionary = gs_node.manual_save_game()
+		if bool(gs_save_res.get("ok", false)) and int(gs_save_res.get("day", 0)) >= 1:
+			_pass("manual_save_game() saves explicitly and returns summary: %s" % str(gs_save_res.get("formattedTime", "")))
+		else:
+			_fail("manual_save_game() failed to persist summary")
+		for suffix in ["", ".bak", ".tmp"]:
+			var abs_f := ProjectSettings.globalize_path("user://test_lifecycle_manual_save.json" + suffix)
+			if FileAccess.file_exists(abs_f):
+				DirAccess.remove_absolute(abs_f)
+	else:
+		_fail("GameStateService missing in _test_overworld_hardware_back_hierarchy")
+
+	var ow_save_btn := ow.find_child("SaveBtn", true, false) as Button
+	var ow_toast := ow.find_child("SaveToastBanner", true, false)
+	if ow_save_btn and ow_toast:
+		_pass("OverworldWorld exposes explicit SaveBtn and SaveToastBanner")
+	else:
+		_fail("Missing SaveBtn or SaveToastBanner in OverworldWorld")
+
 	ow.queue_free()

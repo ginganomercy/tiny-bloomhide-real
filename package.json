@@ -12,9 +12,9 @@
     "build:pixel": "python scripts/pipeline/build_pixel_overworld_assets.py",
     "test:godot": "python scripts/run_godot_tests.py",
     "verify:all": "bun run sync:assets && bun run test && bun run test:godot",
-    "build:windows": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Windows Desktop' ..\\dist\\AmberTerrarium.exe\"",
-    "build:android": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Android' ..\\dist\\AmberTerrarium.aab\"",
-    "build:apk": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Android APK' ..\\dist\\AmberTerrarium.apk\"",
+    "build:windows": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Windows Desktop' ..\\dist\\TinyBloomhide.exe\"",
+    "build:android": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Android' ..\\dist\\TinyBloomhide.aab\"",
+    "build:apk": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Android APK' ..\\dist\\TinyBloomhide.apk\"",
     "build:all": "bun run build:windows && bun run build:android && bun run build:apk",
     "run:game": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64.exe' --path godot --rendering-driver opengl3\"",
     "run:editor": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64.exe' --editor --path godot --rendering-driver opengl3\""

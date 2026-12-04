@@ -19,6 +19,14 @@ const JOYSTICK_MAX_RADIUS: float = 44.0
 const JOYSTICK_DEAD_ZONE: float = 10.0
 const TOP_HUD_CLEARANCE_PX: float = 80.0
 const LEFT_JOYSTICK_ZONE_RATIO: float = 0.55
+const CORNER_OFFSET_H_PX: float = 36.0
+const CORNER_OFFSET_V_PX: float = 28.0
+const DPAD_BOX_SIZE_PX: float = 166.0
+const MODE_BTN_WIDTH_PX: float = 92.0
+const MODE_BTN_HEIGHT_PX: float = 36.0
+const MODE_BTN_GAP_PX: float = 10.0
+const ACTION_CLUSTER_WIDTH_PX: float = 190.0
+const ACTION_CLUSTER_HEIGHT_PX: float = 72.0
 
 var current_mode: ControlMode = ControlMode.DPAD_FIXED
 var active_touch_index: int = -1
@@ -29,16 +37,64 @@ var current_virtual_dir: Vector2i = Vector2i.ZERO
 @onready var mode_toggle_btn: Button = %ModeToggleBtn
 @onready var sneak_btn: Button = %SneakToggleBtn
 @onready var interact_btn: Button = %InteractBtn
+@onready var action_cluster: HBoxContainer = get_node_or_null("ActionCluster") as HBoxContainer
 @onready var floating_root: Control = %FloatingJoystickRoot
 @onready var joystick_base: Panel = %JoystickBase
 @onready var joystick_knob: Panel = %JoystickKnob
 
 
-## Binds fixed D-Pad buttons, action controls, and synchronizes active touch mode visuals.
+## Binds fixed D-Pad buttons, action controls, safe-area corner offsets, and active touch mode visuals.
 func _ready() -> void:
 	_wire_dpad_buttons()
 	_wire_action_buttons()
+	_connect_safe_area_insets()
 	_sync_mode_visuals()
+
+
+func _connect_safe_area_insets() -> void:
+	var safe_svc := get_node_or_null("/root/MobileSafeAreaService")
+	if safe_svc:
+		if safe_svc.has_signal("safe_area_changed") and not safe_svc.safe_area_changed.is_connected(_on_safe_area_changed):
+			safe_svc.safe_area_changed.connect(_on_safe_area_changed)
+		if safe_svc.has_method("get_safe_area_insets"):
+			_apply_corner_safe_insets(safe_svc.get_safe_area_insets())
+			return
+	_apply_corner_safe_insets({})
+
+
+func _on_safe_area_changed(insets: Dictionary) -> void:
+	_apply_corner_safe_insets(insets)
+
+
+func _apply_corner_safe_insets(insets: Dictionary) -> void:
+	var inset_l: float = float(insets.get("left", 0))
+	var inset_r: float = float(insets.get("right", 0))
+	var inset_b: float = float(insets.get("bottom", 0))
+	var left_pad: float = CORNER_OFFSET_H_PX + inset_l
+	var right_pad: float = CORNER_OFFSET_H_PX + inset_r
+	var bottom_pad: float = CORNER_OFFSET_V_PX + inset_b
+
+	var d_cont := get_dpad_container()
+	if is_instance_valid(d_cont):
+		d_cont.offset_left = left_pad
+		d_cont.offset_right = left_pad + DPAD_BOX_SIZE_PX
+		d_cont.offset_bottom = -bottom_pad
+		d_cont.offset_top = -(bottom_pad + DPAD_BOX_SIZE_PX)
+
+	var m_btn := get_mode_toggle_btn()
+	if is_instance_valid(m_btn):
+		m_btn.offset_left = left_pad
+		m_btn.offset_right = left_pad + MODE_BTN_WIDTH_PX
+		var m_bottom: float = -(bottom_pad + DPAD_BOX_SIZE_PX + MODE_BTN_GAP_PX)
+		m_btn.offset_bottom = m_bottom
+		m_btn.offset_top = m_bottom - MODE_BTN_HEIGHT_PX
+
+	var a_cluster := action_cluster if is_instance_valid(action_cluster) else (find_child("ActionCluster", true, false) as HBoxContainer)
+	if is_instance_valid(a_cluster):
+		a_cluster.offset_right = -right_pad
+		a_cluster.offset_left = -(right_pad + ACTION_CLUSTER_WIDTH_PX)
+		a_cluster.offset_bottom = -bottom_pad
+		a_cluster.offset_top = -(bottom_pad + ACTION_CLUSTER_HEIGHT_PX)
 
 
 func get_dpad_container() -> Control:

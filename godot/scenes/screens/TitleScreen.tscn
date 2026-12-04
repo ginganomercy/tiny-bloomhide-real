@@ -237,6 +237,15 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
 text = "Lanjutkan Petualangan"
 
+[node name="SaveSummaryLabel" type="Label" parent="MainContainer/HBox/MenuSection"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Belum ada catatan tersimpan"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.369, 0.275, 0.439, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+
 [node name="NewGameBtn" type="Button" parent="MainContainer/HBox/MenuSection"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(340, 52)
@@ -303,11 +312,12 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -32.0
+offset_top = -38.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 18
 
 [node name="VersionLabel" type="Label" parent="FooterContainer"]
 unique_name_in_owner = true

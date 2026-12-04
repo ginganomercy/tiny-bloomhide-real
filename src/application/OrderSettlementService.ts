@@ -23,6 +23,11 @@ import { SessionActionResult } from "./TerrariumSessionController";
 const MAX_REGULAR_ORDERS = 2;
 const UNCOMMON_ORDER_CHANCE_CUTOFF = 0.65;
 const ORDER_ID_PREFIX_LEN = 8;
+const DARMAWAN_REJECT_BIOME_DELTA = 10;
+const DARMAWAN_REJECT_MIRA_TRUST = 2;
+const DARMAWAN_ACCEPT_BIOME_DELTA = -5;
+const MIN_BIOME_VITALITY = 0;
+const MAX_BIOME_VITALITY = 100;
 
 const REGULAR_CUSTOMER_NAMES: readonly string[] = [
   "Rani (Warga Lembah)",
@@ -158,12 +163,17 @@ export class OrderSettlementService {
       nextState: {
         ...state,
         conservationAlignment: state.conservationAlignment + bonus,
+        biomeVitality: this.shiftAllBiomes(state.biomeVitality, DARMAWAN_REJECT_BIOME_DELTA),
         storyProgress: {
           ...progress,
           darmawanResolvedChoice: "REJECTED",
+          npcTrust: {
+            ...progress.npcTrust,
+            NPC_mira: (progress.npcTrust["NPC_mira"] ?? 0) + DARMAWAN_REJECT_MIRA_TRUST,
+          },
         },
       },
-      message: `Kamu menolak tawaran Tuan Darmawan! (+${bonus} Konservasi — jalur True Ending terbuka.)`,
+      message: `Kamu menolak Tuan Darmawan! (+${bonus} Konservasi, bioma +10%, Trust Mira +2 — jalur True Ending terbuka.)`,
     };
   }
 
@@ -185,6 +195,10 @@ export class OrderSettlementService {
       ? Array.from(new Set([...(state.unlockedDiets ?? []), chapter.rewardDietTag]))
       : state.unlockedDiets ?? [];
     const totalCoins = evalRes.coinsEarned + chapter.rewardBonusCoins;
+
+    const nextDiaries = chapter.rewardDiaryId
+      ? Array.from(new Set([...(progress.unlockedDiaryIds ?? ["DIARY_PAGE_1"]), chapter.rewardDiaryId]))
+      : progress.unlockedDiaryIds;
 
     return {
       nextState: {
@@ -210,6 +224,11 @@ export class OrderSettlementService {
           },
           darmawanUnlocked:
             progress.darmawanUnlocked || chapter.unlockDarmawanDilemma === true,
+          darmawanResolvedChoice:
+            progress.darmawanResolvedChoice ?? (chapter.triggersEpilogue ? "REJECTED" : null),
+          unlockedDiaryIds: nextDiaries,
+          epilogueUnlocked:
+            progress.epilogueUnlocked === true || chapter.triggersEpilogue === true,
         },
       },
       message: `${chapter.dialogueComplete} (+${totalCoins} Koin)`,
@@ -234,14 +253,30 @@ export class OrderSettlementService {
         coins: state.coins + evalRes.coinsEarned,
         amberGems: state.amberGems + evalRes.amberGemsEarned,
         conservationAlignment: state.conservationAlignment + evalRes.conservationAlignmentDelta,
+        biomeVitality: this.shiftAllBiomes(state.biomeVitality, DARMAWAN_ACCEPT_BIOME_DELTA),
         insects: state.insects.filter((i) => i.instanceId !== insect.instanceId),
         storyProgress: {
           ...progress,
           darmawanResolvedChoice: "ACCEPTED",
+          npcTrust: {
+            ...progress.npcTrust,
+            NPC_mira: Math.max(0, (progress.npcTrust["NPC_mira"] ?? 0) - 1),
+          },
         },
       },
       message: `Tuan Darmawan membeli spesimenmu (+${evalRes.coinsEarned} Koin, +${evalRes.amberGemsEarned} Amber Gems), namun reputasi konservasi menurun.`,
     };
+  }
+
+  private shiftAllBiomes(
+    vitality: GameSaveState["biomeVitality"],
+    delta: number
+  ): GameSaveState["biomeVitality"] {
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(vitality)) {
+      out[k] = Math.min(MAX_BIOME_VITALITY, Math.max(MIN_BIOME_VITALITY, v + delta));
+    }
+    return out as unknown as GameSaveState["biomeVitality"];
   }
 
   private settleRegularOrder(

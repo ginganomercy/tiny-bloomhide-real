@@ -51,9 +51,9 @@ func _check_workflow_files() -> void:
 		_assert_true(content.contains("build-android-aab"), "release.yml splits build-android-aab job")
 		_assert_true(content.contains("setup-android@v4"), "release.yml uses setup-android@v4")
 		_assert_true(not content.contains("setup-android@v3"), "release.yml avoids setup-android@v3")
-		_assert_true(content.contains("TheAmberTerrarium.apk"), "release.yml exports APK")
-		_assert_true(content.contains("TheAmberTerrarium.aab"), "release.yml exports AAB")
-		_assert_true(content.contains("TheAmberTerrarium-Windows-x86_64.zip"), "release.yml packages Windows zip")
+		_assert_true(content.contains("TinyBloomhide.apk"), "release.yml exports APK")
+		_assert_true(content.contains("TinyBloomhide.aab"), "release.yml exports AAB")
+		_assert_true(content.contains("TinyBloomhide-Windows-x86_64.zip"), "release.yml packages Windows zip")
 
 
 func _check_export_presets() -> void:
@@ -72,7 +72,7 @@ func _check_export_presets() -> void:
 	if FileAccess.file_exists(presets_path):
 		var content := FileAccess.get_file_as_string(presets_path)
 		_assert_true(content.contains('name="Android APK"'), "export_presets.cfg has 'Android APK' preset")
-		_assert_true(content.contains("TheAmberTerrarium.apk"), "export_presets.cfg outputs TheAmberTerrarium.apk")
+		_assert_true(content.contains("TinyBloomhide.apk"), "export_presets.cfg outputs TinyBloomhide.apk")
 		_assert_true(content.contains("gradle_build/use_gradle_build=true"), "export_presets.cfg enables Gradle for AAB")
 
 
@@ -83,7 +83,7 @@ func _check_docs() -> void:
 	if FileAccess.file_exists(guide_path):
 		var content := FileAccess.get_file_as_string(guide_path)
 		_assert_true(content.contains("Install Unknown Apps"), "guide instructs Android APK installation")
-		_assert_true(content.contains("TheAmberTerrarium-Windows-x86_64.zip"), "guide instructs Windows execution")
+		_assert_true(content.contains("TinyBloomhide-Windows-x86_64.zip"), "guide instructs Windows execution")
 
 
 func _assert_true(condition: bool, label: String) -> void:

@@ -3409,6 +3409,26 @@
           ],
           "facing": "UP",
           "requiresUnlock": true
+        },
+        {
+          "npcId": "NPC_laksmi",
+          "rowIdx": 4,
+          "tile": [
+            20,
+            19
+          ],
+          "facing": "UP",
+          "biomeRef": "LANTERN_MARSH"
+        },
+        {
+          "npcId": "NPC_raka",
+          "rowIdx": 5,
+          "tile": [
+            27,
+            4
+          ],
+          "facing": "LEFT",
+          "biomeRef": "AMBER_CANOPY"
         }
       ],
       "signposts": [

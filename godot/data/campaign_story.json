@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 2,
+  "campaignId": "MIST_VALLEY_CHRONICLES",
+  "actId": "CAMPAIGN_FULL",
+  "title": "Kronik Rumah Kaca Tua & Mekarnya Lembah Kabut",
+  "subtitle": "Warisan Kakek Ardi · 4 Babak Konservasi",
+  "prologueSlides": [
+    {
+      "slideId": "PROLOG_1",
+      "speaker": "Narasi",
+      "headline": "Rumah Kaca yang Tertidur",
+      "body": "Lima tahun setelah kepergian Kakek Ardi, atap kaca konservatori Lembah Kabut diselimuti lumut dan kabut pagi. Di meja kerja kayu tua, sebuah kapsul ooteka Belalang Anggrek berkilau hangat di balik surat bersegel lilin.",
+      "accent": "EMERALD"
+    },
+    {
+      "slideId": "PROLOG_2",
+      "speaker": "Surat Kakek Ardi",
+      "headline": "Warisan Sayap & Kesabaran",
+      "body": "\"Cucuku, serangga liar bukanlah pajangan mati di dalam bingkai kaca. Rawat mereka dengan sabar hingga bermetamorfosis, dengarkan kisah warga lembah, dan kembalikan tarian penyerbuk ke kebun kita.\"",
+      "accent": "ORCHID"
+    },
+    {
+      "slideId": "PROLOG_3",
+      "speaker": "Tuan Darmawan",
+      "headline": "Bayang-Bayang Lelang Kota",
+      "body": "Di gerbang utama lembah, pengembang kota Tuan Darmawan memeriksa jam saku emasnya. Dewan Kota hanya memberi waktu empat musim sebelum rumah kaca tua ini dilelang menjadi galeri resor beton.",
+      "accent": "GOLD"
+    },
+    {
+      "slideId": "PROLOG_4",
+      "speaker": "Bu Sekar",
+      "headline": "Hari Pertama Sang Penjaga",
+      "body": "\"Selamat datang pulang! Aku menemukan satu Kupu-kupu Ekor Layang muda untuk menemani nimfa Orchid Mantis warisan kakekmu. Tentukan fokus pertamamu sebelum melangkah ke jalan setapak lembah.\"",
+      "accent": "EMERALD"
+    }
+  ],
+  "prologueChoices": [
+    {
+      "choiceId": "FOCUS_POLLINATORS",
+      "label": "Fokus Pulihkan Kebun Penyerbuk (+5 Konservasi)",
+      "alignmentBonus": 5,
+      "coinsBonus": 40,
+      "unlockDietTag": ""
+    },
+    {
+      "choiceId": "FOCUS_ORCHID_STUDY",
+      "label": "Pelajari Kapsul Orchid Mantis (+50 Koin & Resep Nektar)",
+      "alignmentBonus": 2,
+      "coinsBonus": 50,
+      "unlockDietTag": "ORCHID_PINK_MORPH"
+    }
+  ],
+  "acts": [
+    {
+      "actId": "ACT_1_ROOTS_UNDER_GLASS",
+      "actNumber": 1,
+      "title": "Babak I — Akar di Bawah Kaca",
+      "subtitle": "Menghidupkan kembali penyerbuk kebun timur & pengurai relung lumut.",
+      "targetBiomes": ["SUNLIT_MEADOW", "MOSSY_HOLLOW"],
+      "summary": "Selamatkan kebun bunga Bu Sekar, bantu Pak Bram memperbaiki rak tua konservatori, dan kumpulkan bukti kehidupan awal untuk Dr. Mira."
+    },
+    {
+      "actId": "ACT_2_LANTERNS_AND_LITTER",
+      "actNumber": 2,
+      "title": "Babak II — Lentera & Serasah Hutan",
+      "subtitle": "Menembus kabut Rawa Lentera bersama Nenek Laksmi & rahasia mutasi pakan.",
+      "targetBiomes": ["LANTERN_MARSH", "MOSSY_HOLLOW"],
+      "summary": "Pelajari sinyal cahaya Kunang-kunang Sinkron saat malam tiba dan bukalah rahasia pakan nektar morf langka warisan Kakek Ardi."
+    },
+    {
+      "actId": "ACT_3_CITY_HALL_HEARING",
+      "actNumber": 3,
+      "title": "Babak III — Sidang Balai Kota & Godaan Kolektor",
+      "subtitle": "Ekspedisi Kanopi Damar bersama Raka & pertarungan prinsip melawan Tuan Darmawan.",
+      "targetBiomes": ["AMBER_CANOPY", "ORCHID_MIST_RIDGE"],
+      "summary": "Bantu Dr. Mira menyusun berkas konservasi untuk Dewan Kota, temukan Raka di Kanopi Damar, dan hadapi tawaran 4x lipat Tuan Darmawan."
+    },
+    {
+      "actId": "ACT_4_ORCHID_BLOOM_CLIMAX",
+      "actNumber": 4,
+      "title": "Babak IV — Puncak Punggung Anggrek",
+      "subtitle": "Ritual mekarnya Lembah Kabut & pembuktian akhir Orchid Mantis (ORC_01).",
+      "targetBiomes": ["ORCHID_MIST_RIDGE", "AMBER_CANOPY"],
+      "summary": "Besarkan Belalang Anggrek hingga mekar penuh dan buktikan bahwa konservatori hidup jauh lebih berharga dari galeri kaca mati."
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "DAY_1_SEKAR_POLLINATORS",
+      "actId": "ACT_1_ROOTS_UNDER_GLASS",
+      "dayRequired": 1,
+      "npcId": "NPC_sekar",
+      "npcName": "Bu Sekar",
+      "npcRole": "Pemilik Toko Kue & Kebun Herbal",
+      "headline": "Kebun Bunga Tanpa Sayap",
+      "objectiveHint": "Rawat spesimen POLLINATOR (mis. Kupu-kupu Ekor Layang) hingga IMAGO lalu serahkan kepada Bu Sekar.",
+      "dialogueIntro": "Selamat datang pulang ke Lembah Kabut! Kebun bunga telang dan beriku sepi sekali tahun ini—hampir tak ada lebah atau kupu-kupu yang mampir. Kamu punya serangga penyerbuk yang sehat?",
+      "dialoguePages": [
+        "Selamat datang pulang ke Lembah Kabut! Kebun bunga telang dan Lantana di samping tokoku sepi sekali sejak kabut kering melanda.",
+        "Kakekmu dulu sering melepas kupu-kupu sehat pagi hari. Jika kamu punya penyerbuk fase IMAGO yang bugar, bawalah ke sini agar kebun ini kembali bernyawa!"
+      ],
+      "dialogueComplete": "Lihat! Baru dilepas pagi ini, bunga-bunga langsung ramai dikunjungi. Ini kubawakan nektar anggrek segar dan halaman diari kakek yang tertinggal di tokoku!",
+      "choices": [
+        { "choiceId": "SEKAR_HUMBLE", "label": "Kakek yang mengajarkan semuanya padaku.", "trustDelta": 1 },
+        { "choiceId": "SEKAR_PROMISE", "label": "Aku berjanji kebun Lembah Kabut akan mekar lagi.", "trustDelta": 2 }
+      ],
+      "order": {
+        "orderId": "story-day1-sekar",
+        "customerName": "Bu Sekar",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["POLLINATOR"],
+        "minRarity": "COMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 150,
+      "rewardDietTag": "ORCHID_PINK_MORPH",
+      "rewardDiaryId": "DIARY_PAGE_2"
+    },
+    {
+      "chapterId": "DAY_2_BRAM_HOLLOW",
+      "actId": "ACT_1_ROOTS_UNDER_GLASS",
+      "dayRequired": 2,
+      "npcId": "NPC_bram",
+      "npcName": "Pak Bram",
+      "npcRole": "Pengrajin Terarium Tua",
+      "headline": "Kayu Lapuk & Kehidupan Kecil",
+      "objectiveHint": "Cari atau biakkan pengurai (DECOMPOSER) minimal UNCOMMON hingga IMAGO untuk Pak Bram.",
+      "dialogueIntro": "Kakekmu dulu sering bilang: terarium yang hidup dimulai dari pengurai kecil di bawah lumut. Kalau kamu punya pengurai minimal Uncommon, kuserahkan rak terarium kakek yang sudah kuperbaiki.",
+      "dialoguePages": [
+        "Lima tahun aku merawat bengkel kaca di tepi barat ini sambil menjaga rak terarium pesanan terakhir Kakek Ardi.",
+        "Membesarkan anggrek megah takkan berhasil tanpa kumbang atau isopod pengurai yang mengolah serasah. Bawakan aku pengurai UNCOMMON yang sehat untuk menguji rak baru ini!"
+      ],
+      "dialogueComplete": "Bagus sekali! Pola cangkangnya tegas dan sehat. Kapasitas terariummu kini kuperluas (+2 slot) agar kamu bisa mengawinkan lebih banyak spesimen.",
+      "choices": [
+        { "choiceId": "BRAM_CRAFT", "label": "Kaca buatan Bapak masih sekuat dulu.", "trustDelta": 2 },
+        { "choiceId": "BRAM_ECOLOGY", "label": "Pengurai memang pahlawan tak terlihat di hutan.", "trustDelta": 1 }
+      ],
+      "order": {
+        "orderId": "story-day2-bram",
+        "customerName": "Pak Bram",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["DECOMPOSER"],
+        "minRarity": "UNCOMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 240,
+      "terrariumSlotUpgrade": 2,
+      "rewardDiaryId": "DIARY_PAGE_3"
+    },
+    {
+      "chapterId": "DAY_3_MIRA_EVIDENCE",
+      "actId": "ACT_1_ROOTS_UNDER_GLASS",
+      "dayRequired": 3,
+      "npcId": "NPC_mira",
+      "npcName": "Dr. Mira Halim",
+      "npcRole": "Peneliti Ekologi Muda",
+      "headline": "Bukti Hidup Lembah Kabut",
+      "objectiveHint": "Siapkan spesimen minimal RARE (lewat pembiakan Lab atau ekspedisi) hingga IMAGO bagi Dr. Mira.",
+      "dialogueIntro": "Dewan kota menunda lelang konservatori sampai besok! Aku butuh satu spesimen Indikator atau serangga Rare+ hasil rawatanmu untuk membuktikan ekosistem lembah ini bisa pulih.",
+      "dialoguePages": [
+        "Dewan Kota menuntut bukti ilmiah sebelum memutuskan nasib rumah kaca kakekmu melawan proposal resor Tuan Darmawan.",
+        "Aku butuh spesimen RARE atau lebih tinggi yang terawat sempurna di laboratoriummu sebagai spesimen acuan hidup!"
+      ],
+      "dialogueComplete": "Luar biasa—silsilah dan kesehatannya sempurna! Namun hati-hati, Tuan Darmawan baru saja melihat catatan penelitian ini dari balik pagar...",
+      "choices": [
+        { "choiceId": "MIRA_SCIENCE", "label": "Data ekologi kita akan mematahkan argumen Darmawan.", "trustDelta": 2 },
+        { "choiceId": "MIRA_WORRY", "label": "Bagaimana kalau Darmawan menaikkan tawarannya?", "trustDelta": 1 }
+      ],
+      "order": {
+        "orderId": "story-day3-mira",
+        "customerName": "Dr. Mira Halim",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": [],
+        "minRarity": "RARE",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 450,
+      "unlockDarmawanDilemma": true
+    },
+    {
+      "chapterId": "ACT2_CH4_SEKAR_ORCHID_NECTAR",
+      "actId": "ACT_2_LANTERNS_AND_LITTER",
+      "dayRequired": 4,
+      "npcId": "NPC_sekar",
+      "npcName": "Bu Sekar",
+      "npcRole": "Pemilik Toko Kue & Kebun Herbal",
+      "headline": "Tarian Penyerbuk Anggrek Hutan",
+      "objectiveHint": "Kirim spesimen POLLINATOR minimal UNCOMMON yang sudah mencapai IMAGO kepada Bu Sekar.",
+      "dialogueIntro": "Berkatmu penyerbuk mulai kembali ke lembah, tetapi anggrek langka di utara butuh penyerbuk yang lebih kuat! Bawakan aku satu Pollinator Uncommon+ untuk festival taman minggu ini.",
+      "dialoguePages": [
+        "Kupu-kupu dan lebah biru mulai terlihat lagi di kebun herbal barat daya, namun bunga-bunga di lereng utara masih menunggu penyerbuk tangguh.",
+        "Jika kamu punya Pollinator UNCOMMON+ fase IMAGO, antarkan ke kebun agar aku bisa meracik pakan Amber Gold warisan kakekmu."
+      ],
+      "dialogueComplete": "Sayapnya memantulkan cahaya matahari dengan anggun! Ambillah resep pakan Amber Gold ini untuk eksperimen genetikamu!",
+      "order": {
+        "orderId": "story-act2-sekar",
+        "customerName": "Bu Sekar",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["POLLINATOR"],
+        "minRarity": "UNCOMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 360,
+      "rewardDietTag": "AMBER_GOLD_MORPH"
+    },
+    {
+      "chapterId": "ACT2_CH5_LAKSMI_LANTERN_NIGHT",
+      "actId": "ACT_2_LANTERNS_AND_LITTER",
+      "dayRequired": 5,
+      "npcId": "NPC_laksmi",
+      "npcName": "Nenek Laksmi",
+      "npcRole": "Penjaga Rawa Lentera & Penenun Sutra",
+      "headline": "Sinyal Cahaya Rawa Lentera",
+      "objectiveHint": "Ubah waktu ke Malam di peta, tangkap atau biakkan serangga BIOLUMINESCENT di Rawa Lentera selatan, lalu temui Nenek Laksmi.",
+      "dialogueIntro": "Angin malam di Rawa Lentera selatan terasa terlalu gelap tahun ini. Kunang-kunang sinkron takkan berkerlap jika rawa terlalu sunyi. Bawakan satu serangga bercahaya untuk menuntun dermaga tua ini.",
+      "dialoguePages": [
+        "Aku menjaga dermaga Rawa Lentera selama empat puluh musim hujan. Kakekmu dahulu sering duduk di sini mencatat irama kedip kunang-kunang.",
+        "Tekan tombol fase waktu hingga Malam tiba di rawa selatan, tangkap dan besarkan satu serangga BIOLUMINESCENT hingga dewasa!"
+      ],
+      "dialogueComplete": "Kerlap-kerlip kehijauan ini persis seperti malam-malam saat Kakek Ardi masih muda... Ini kubuka lembaran catatan rahasianya untukmu.",
+      "order": {
+        "orderId": "story-act2-laksmi",
+        "customerName": "Nenek Laksmi",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["BIOLUMINESCENT"],
+        "minRarity": "COMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 420,
+      "terrariumSlotUpgrade": 1,
+      "rewardDiaryId": "DIARY_PAGE_4"
+    },
+    {
+      "chapterId": "ACT2_CH6_BRAM_CANOPY_FRAME",
+      "actId": "ACT_2_LANTERNS_AND_LITTER",
+      "dayRequired": 6,
+      "npcId": "NPC_bram",
+      "npcName": "Pak Bram",
+      "npcRole": "Pengrajin Terarium Tua",
+      "headline": "Kaca Embun & Kayu Damar",
+      "objectiveHint": "Siapkan spesimen DECOMPOSER tingkat RARE (hasil kawin silang Lab) hingga IMAGO untuk Pak Bram.",
+      "dialogueIntro": "Aku menemukan bingkai kayu damar tersembunyi di gudang, tetapi hanya ekosistem mikro tingkat Rare yang bisa menguji keawetan sirkulasi udara kaca ini.",
+      "dialoguePages": [
+        "Kakekmu menitipkan desain kaca berkubah ganda untuk menampung serangga berukuran besar di musim berbunga.",
+        "Aku butuh pengurai tingkat RARE untuk menguji keseimbangan kelembapan kubah baru sebelum kupasang di konservatorimu."
+      ],
+      "dialogueComplete": "Sempurna! Kubah kaca tambahan sekarang terpasang—konservatorimu kini siap menampung koleksimu lebih luas!",
+      "order": {
+        "orderId": "story-act2-bram",
+        "customerName": "Pak Bram",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["DECOMPOSER"],
+        "minRarity": "RARE",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 550,
+      "terrariumSlotUpgrade": 2,
+      "rewardDiaryId": "DIARY_PAGE_5"
+    },
+    {
+      "chapterId": "ACT3_CH7_MIRA_COUNCIL_BRIEF",
+      "actId": "ACT_3_CITY_HALL_HEARING",
+      "dayRequired": 7,
+      "npcId": "NPC_mira",
+      "npcName": "Dr. Mira Halim",
+      "npcRole": "Peneliti Ekologi Muda",
+      "headline": "Kamulflase di Sidang Balai Kota",
+      "objectiveHint": "Besarkan spesimen bertag CAMOUFLAGE minimal UNCOMMON hingga IMAGO untuk presentasi Dr. Mira.",
+      "dialogueIntro": "Tuan Darmawan mengatakan serangga lembah terlalu rapuh dan tak kasatmata untuk dilindungi! Tunjukkan keajaiban kamuflase serangga daun/ranting agar juri Dewan Kota terkesima.",
+      "dialoguePages": [
+        "Sidang dengar pendapat Balai Kota tinggal sebentar lagi. Tuan Darmawan mengklaim hutan lembah hampir kosong tak bernilai.",
+        "Bawakan aku spesimen CAMOUFLAGE minimal UNCOMMON—ketika serangga daun bergerak di depan para dewan, mereka akan melihat betapa hidupnya kamuflase alam!"
+      ],
+      "dialogueComplete": "Para anggota dewan sampai menahan napas saat serangga kamuflase itu mengepakkan sayapnya! Kemenangan tinggal selangkah lagi.",
+      "order": {
+        "orderId": "story-act3-mira",
+        "customerName": "Dr. Mira Halim",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["CAMOUFLAGE"],
+        "minRarity": "UNCOMMON",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 650,
+      "rewardDietTag": "AZURE_MIST_MORPH",
+      "rewardDiaryId": "DIARY_PAGE_6"
+    },
+    {
+      "chapterId": "ACT3_CH8_RAKA_CANOPY_SCOUT",
+      "actId": "ACT_3_CITY_HALL_HEARING",
+      "dayRequired": 8,
+      "npcId": "NPC_raka",
+      "npcName": "Raka Pratama",
+      "npcRole": "Fotografer Ekspedisi Kanopi",
+      "headline": "Jejak Emas di Kanopi Damar",
+      "objectiveHint": "Temukan Raka di pos Kanopi Damar timur laut dan serahkan spesimen PREDATOR tingkat RARE (IMAGO).",
+      "dialogueIntro": "Hei penjelajah! Lensa kameraku menangkap kilau predator puncak di balik kanopi damar, tapi kabut terlalu tebal. Aku butuh satu predator Rare sehat untuk studi perilaku berburu alami!",
+      "dialoguePages": [
+        "Namaku Raka—aku mendaki pos timur laut ini mengikuti catatan lapangan lama Kakek Ardi soal ekosistem Kanopi Damar.",
+        "Di puncak kanopi, keseimbangan hanya terjaga jika ada predator alami yang tangguh. Bawakan aku PREDATOR tingkat RARE untuk difoto sebelum kulepas lagi!"
+      ],
+      "dialogueComplete": "Jepretan terbaik tahun ini! Foto ini membuktikan rantai makanan lembah pulih utuh—lihat, bahkan gerbang Punggung Anggrek kini mulai berbunga!",
+      "order": {
+        "orderId": "story-act3-raka",
+        "customerName": "Raka Pratama",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["PREDATOR"],
+        "minRarity": "RARE",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 800
+    },
+    {
+      "chapterId": "ACT4_CH9_LAKSMI_MIST_RIDGE",
+      "actId": "ACT_4_ORCHID_BLOOM_CLIMAX",
+      "dayRequired": 9,
+      "npcId": "NPC_laksmi",
+      "npcName": "Nenek Laksmi",
+      "npcRole": "Penjaga Rawa Lentera & Penenun Sutra",
+      "headline": "Lentera Menuju Punggung Anggrek",
+      "objectiveHint": "Serahkan spesimen BIOLUMINESCENT tingkat RARE (hasil Lab genetik) kepada Nenek Laksmi.",
+      "dialogueIntro": "Musim berbunga raya sudah di depan mata. Agar kabut perak di puncak tak tersesat arah, kita butuh cahaya langka hasil asuhanmu sendiri.",
+      "dialoguePages": [
+        "Menurut penuturan Kakek Ardi, malam sebelum Anggrek Hantu bermekaran, Rawa Lentera dan Punggung Anggrek harus saling bersahut cahaya.",
+        "Aku butuh spesimen BIOLUMINESCENT tingkat RARE yang menetas dari ketekunanmu merawat kehidupan di terarium."
+      ],
+      "dialogueComplete": "Seluruh lembah berkilau lembut sekarang! Sekarang pergilah ke Dr. Mira dengan Belalang Anggrek kebanggaanmu!",
+      "order": {
+        "orderId": "story-act4-laksmi",
+        "customerName": "Nenek Laksmi",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": ["BIOLUMINESCENT"],
+        "minRarity": "RARE",
+        "exactSpeciesId": null
+      },
+      "rewardBonusCoins": 950
+    },
+    {
+      "chapterId": "ACT4_CH10_GRAND_ORCHID_BLOOM",
+      "actId": "ACT_4_ORCHID_BLOOM_CLIMAX",
+      "dayRequired": 10,
+      "npcId": "NPC_mira",
+      "npcName": "Dr. Mira Halim",
+      "npcRole": "Peneliti Ekologi Muda",
+      "headline": "Mekarnya Sang Mantis Anggrek",
+      "objectiveHint": "Biakkan atau rawat Belalang Anggrek (ORC_01) tingkat RARE+ hingga fase IMAGO, lalu hadirkan kepada Dr. Mira!",
+      "dialogueIntro": "Inilah saat penentuannya—Tuan Darmawan dan Dewan Kota hadir hari ini. Tunjukkan Belalang Anggrek (ORC_01) tingkat Rare+ hasil pemuliaanmu di hadapan seluruh warga lembah!",
+      "dialoguePages": [
+        "Lima tahun kita menunggu kembalinya spesies indikator utama Lembah Kabut: Hymenopus coronatus—Sang Belalang Anggrek sejati.",
+        "Hadapkan Belalang Anggrek (ORC_01) minimal tingkat RARE dalam wujud dewasa penuhnya kepada kami agar rumah kaca warisan Kakek Ardi resmi menjadi Cagar Alam Abadi!"
+      ],
+      "dialogueComplete": "Kelopak merah jambunya mekar sempurna di bawah sinar matahari! Bahkan Tuan Darmawan terdiam menatapnya—Lembah Kabut resmi merdeka sebagai Taman Konservatori!",
+      "order": {
+        "orderId": "story-act4-climax-orc01",
+        "customerName": "Dr. Mira Halim",
+        "isNarrativeVip": true,
+        "isDarmawanOffer": false,
+        "requiredTags": [],
+        "minRarity": "RARE",
+        "exactSpeciesId": "ORC_01"
+      },
+      "rewardBonusCoins": 1500,
+      "rewardDiaryId": "DIARY_PAGE_7",
+      "triggersEpilogue": true
+    }
+  ],
+  "diaryEntries": [
+    {
+      "diaryId": "DIARY_PAGE_1",
+      "pageNumber": 1,
+      "title": "Catatan I · Kapsul di Bawah Kaca",
+      "biomeTag": "VALLEY_HUB",
+      "text": "Hari pertama cucuku memegang kunci rumah kaca. Jika ooteka Belalang Anggrek itu menetas, ketahuilah bahwa kelembapan 72–85% RH dan suhu 25°C adalah nyanyian yang membangunkannya."
+    },
+    {
+      "diaryId": "DIARY_PAGE_2",
+      "pageNumber": 2,
+      "title": "Catatan II · Rahasia Nektar Telang",
+      "biomeTag": "SUNLIT_MEADOW",
+      "text": "Bu Sekar selalu tertawa saat kupu-kupu ekor layang menari di kebunnya. Pakan nektar anggrek yang diberikan tiga kali pada fase remaja akan mewariskan rona kelopak merah muda pada keturunan selanjutnya."
+    },
+    {
+      "diaryId": "DIARY_PAGE_3",
+      "pageNumber": 3,
+      "title": "Catatan III · Kehidupan di Serasah",
+      "biomeTag": "MOSSY_HOLLOW",
+      "text": "Orang kota sering lupa bahwa hutan berdiri di atas kerja sunyi para pengurai. Pak Bram membangun rak terbaik justru dari kayu tumbang yang dikerjakan ribuan kumbang kecil."
+    },
+    {
+      "diaryId": "DIARY_PAGE_4",
+      "pageNumber": 4,
+      "title": "Catatan IV · Denyut Rawa Lentera",
+      "biomeTag": "LANTERN_MARSH",
+      "text": "Nenek Laksmi mengajariku mendengar malam: kunang-kunang rawa berkedip serempak bukan untuk manusia, melainkan menjaga pasangan tetap saling menemukan di tengah kabut lembap."
+    },
+    {
+      "diaryId": "DIARY_PAGE_5",
+      "pageNumber": 5,
+      "title": "Catatan V · Kesabaran Tanpa Kepunahan",
+      "biomeTag": "CONSERVATORY",
+      "text": "Di rumah kaca ini, tak ada makhluk yang boleh kubiarkan binasa sia-sia. Saat lapar atau kering, mereka hanya tertidur (dorman)—cukup sentuhan embun dan makanan untuk membangunkan kembali."
+    },
+    {
+      "diaryId": "DIARY_PAGE_6",
+      "pageNumber": 6,
+      "title": "Catatan VI · Nama yang Tersembunyi",
+      "biomeTag": "ORCHID_MIST_RIDGE",
+      "text": "Mengapa kusebut tempat ini 'Tiny Bloomhide'? Karena keajaiban terbesar alam selalu kecil, mekar bak bunga, dan bersembunyi tepat di depan mata mereka yang mau melambat sejenak."
+    },
+    {
+      "diaryId": "DIARY_PAGE_7",
+      "pageNumber": 7,
+      "title": "Catatan VII · Untuk Penjaga Berikutnya",
+      "biomeTag": "AMBER_CANOPY",
+      "text": "Jika kau membaca halaman terakhir ini, berarti Orchid Mantis telah mekar kembali dan Lembah Kabut telah pulih. Terima kasih telah menjaga rumah kaca kita tetap bernapas, Cucuku."
+    }
+  ],
+  "darmawanDilemma": {
+    "eventId": "DARMAWAN_PINNED_OFFER",
+    "speakerName": "Tuan Darmawan",
+    "speakerRole": "Pengembang Properti & Kolektor Pribadi",
+    "prompt": "Konservatori tua ini indah, tapi butuh modal besar. Serahkan spesimen Rare atau lebih tinggi milikmu untuk koleksi bingkai kacaku—kubayar 4x lipat ditambah Permata Amber!",
+    "acceptLabel": "Terima Tawaran (4x Koin + 5 Permata Amber)",
+    "rejectLabel": "Tolak — Biarkan Serangga Hidup & Pulihkan Lembah (+15 Konservasi)",
+    "rejectAlignmentBonus": 15
+  },
+  "epilogue": {
+    "title": "Festival Mekarnya Lembah Kabut",
+    "subtitle": "Rumah Kaca Kakek Ardi Kini Resmi Menjadi Cagar Alam",
+    "bodyConserver": "Dengan penolakanmu terhadap komersialisasi dan kembalinya Sang Mantis Anggrek hidup ke alam bebas, Dewan Kota membatalkan lelang selamanya. Tuan Darmawan terharu melihat keindahan serangga hidup dan menghentikan alat beratnya. Lembah Kabut kini mekar sepanjang musim!",
+    "bodyRedeemed": "Meski dahulu sempat tergoda gemerlap koin galeri, dedikasimu membangkitkan seluruh 5 bioma dan menghadirkan Belalang Anggrek dewasa meluluhkan hati seluruh warga. Dewan Kota meresmikan konservatori sebagai suaka abadi—selamat datang di Mode Sanctuary Bebas!",
+    "rewardBadgeTitle": "Penjaga Abadi Lembah Kabut"
+  }
+}

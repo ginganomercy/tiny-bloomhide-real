@@ -75,7 +75,10 @@ var ambient_particles: Dictionary = {}
 @onready var dialogue_box: InkDialogueBoxController = %InkDialogueBox
 @onready var settings_modal: PanelContainer = %MobileSettingsModal
 @onready var quit_confirm_modal: PanelContainer = %QuitConfirmModal
-
+@onready var save_toast: SaveToastBannerController = %SaveToastBanner
+@onready var prologue_modal: PrologueModalController = get_node_or_null("%PrologueModal") as PrologueModalController
+@onready var journal_modal: StoryJournalModalController = get_node_or_null("%StoryJournalModal") as StoryJournalModalController
+@onready var epilogue_modal: PanelContainer = get_node_or_null("%EpilogueModal") as PanelContainer
 
 ## Builds world tile layers, actors, ambient biome particles, and connects HUD/modal signals.
 func _ready() -> void:
@@ -110,7 +113,11 @@ func _ready() -> void:
 	WorldBuilder.refresh_npc_quest_badges(npc_nodes, gs)
 	WorldBuilder.refresh_restoration_visuals(restoration_nodes, gs)
 	HudController.apply_hud_nav_styles(self)
-
+	HudController.wire_story_modals(journal_modal, prologue_modal, epilogue_modal, gs, {
+		"journal_closed": _on_journal_closed, "replay_prologue": _on_replay_prologue_requested,
+		"prologue_finished": _on_prologue_finished, "epilogue_finished": _on_epilogue_finished,
+		"pause": _pause_overworld_input,
+	})
 
 func _setup_biome_ambient_particles() -> void:
 	for def_raw in BIOME_PARTICLE_DEFS:
@@ -138,7 +145,6 @@ func _setup_biome_ambient_particles() -> void:
 		add_child(particles)
 		ambient_particles[biome_id] = particles
 
-
 func _update_biome_particles(biome_id: String) -> void:
 	for key in ambient_particles.keys():
 		var node: CPUParticles2D = ambient_particles[key] as CPUParticles2D
@@ -147,20 +153,16 @@ func _update_biome_particles(biome_id: String) -> void:
 			if node.emitting != should_emit:
 				node.emitting = should_emit
 
-
 func _get_game_state() -> Node:
 	return get_tree().root.get_node_or_null("GameStateService") if is_inside_tree() else null
 
-
 func _get_audio() -> Node:
 	return get_tree().root.get_node_or_null("AudioFeedbackService") if is_inside_tree() else null
-
 
 func _play_sfx(cue_id: String) -> void:
 	var audio := _get_audio()
 	if audio and audio.has_method("play_sfx"):
 		audio.play_sfx(cue_id)
-
 
 func _load_map_data(target_map_id: String) -> void:
 	map_id = target_map_id
@@ -171,7 +173,6 @@ func _load_map_data(target_map_id: String) -> void:
 	portals = map_data.get("portals", [])
 	encounter_zones = map_data.get("encounterZones", [])
 	signposts = map_data.get("signposts", [])
-
 
 func _spawn_player() -> void:
 	player = PlayerOverworld2D.new()
@@ -192,31 +193,25 @@ func _spawn_player() -> void:
 	player.stepped_on_tile.connect(_on_player_stepped_on_tile)
 	player.interacted_ahead.connect(_on_player_interacted_ahead)
 
-
 func _process(_delta: float) -> void:
 	_update_ecological_compass()
-
 
 func _on_dpad_direction_changed(dir: Vector2i) -> void:
 	if is_instance_valid(player):
 		player.set_virtual_direction(dir)
 
-
 func _on_dpad_sneak_toggled(pressed: bool) -> void:
 	if is_instance_valid(player):
 		player.set_sneak_mode(pressed)
-
 
 func _on_dpad_interact_pressed() -> void:
 	if is_instance_valid(player):
 		player.trigger_interact()
 
-
 func _on_dpad_mode_changed(new_mode: String) -> void:
 	var gs := _get_game_state()
 	if gs and gs.has_method("set_joystick_mode"):
 		gs.set_joystick_mode(new_mode)
-
 
 func _update_ecological_compass() -> void:
 	if not is_instance_valid(compass_label) or not is_instance_valid(player):
@@ -239,13 +234,11 @@ func _update_ecological_compass() -> void:
 	var compass_color: Color = BotanicalTheme.BIOME_COMPASS_COLORS.get(current_biome_id, BotanicalTheme.COLOR_BORDER_TERRA)
 	compass_label.add_theme_color_override("font_color", compass_color)
 
-
 func _decor_at_tile(tile: Vector2i) -> int:
 	if tile.y < 0 or tile.y >= decor_layer_data.size():
 		return -1
 	var row: Array = decor_layer_data[tile.y] as Array
 	return int(row[tile.x]) if (tile.x >= 0 and tile.x < row.size()) else -1
-
 
 func _on_player_stepped_on_tile(tile: Vector2i) -> void:
 	var decor_id: int = _decor_at_tile(tile)
@@ -284,7 +277,6 @@ func _on_player_stepped_on_tile(tile: Vector2i) -> void:
 	elif active_critter == null:
 		prompt_panel.visible = false
 
-
 func _spawn_wild_critter(biome_id: String, bait_tag: String, world_pos: Vector2) -> void:
 	if active_critter != null and is_instance_valid(active_critter):
 		active_critter.queue_free()
@@ -299,7 +291,6 @@ func _spawn_wild_critter(biome_id: String, bait_tag: String, world_pos: Vector2)
 	_play_sfx("ENCOUNTER_ALERT")
 	prompt_label.text = "(!) Serangga liar bergerak di %s — Tekan Aksi / Space untuk mengamati!" % str(BIOME_DISPLAY_NAMES.get(biome_id, biome_id))
 	prompt_panel.visible = true
-
 
 ## Opens the wild encounter capture modal for a biome zone and circadian phase.
 func trigger_zone_encounter(biome_id: String, bait_tag: String = "", is_sneaking_override: bool = false) -> Dictionary:
@@ -316,7 +307,6 @@ func trigger_zone_encounter(biome_id: String, bait_tag: String = "", is_sneaking
 		prompt_panel.visible = true
 	return res
 
-
 func _pause_overworld_input(paused: bool) -> void:
 	if is_instance_valid(player):
 		player.set_physics_process(not paused)
@@ -327,7 +317,6 @@ func _pause_overworld_input(paused: bool) -> void:
 	if paused:
 		prompt_panel.visible = false
 
-
 func _on_encounter_modal_closed(go_to_terrarium: bool) -> void:
 	_pause_overworld_input(false)
 	_refresh_top_hud()
@@ -335,12 +324,12 @@ func _on_encounter_modal_closed(go_to_terrarium: bool) -> void:
 		_persist_position()
 		get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
 
-
 func _on_dialogue_box_closed() -> void:
 	_pause_overworld_input(false)
 	_refresh_top_hud()
-	WorldBuilder.refresh_npc_quest_badges(npc_nodes, _get_game_state())
-
+	var gs := _get_game_state()
+	WorldBuilder.refresh_npc_quest_badges(npc_nodes, gs)
+	HudController.try_open_pending_epilogue(epilogue_modal, gs, _pause_overworld_input)
 
 func _on_player_interacted_ahead(target_world_pos: Vector2, _facing_dir: Vector2i) -> void:
 	if (is_instance_valid(encounter_modal) and encounter_modal.visible) or (is_instance_valid(dialogue_box) and dialogue_box.visible):
@@ -382,7 +371,6 @@ func _on_player_interacted_ahead(target_world_pos: Vector2, _facing_dir: Vector2
 	else:
 		prompt_panel.visible = false
 
-
 ## Faces the NPC toward the player and opens contextual story or dilemma dialogue.
 func interact_with_npc(actor: OverworldNpc2D) -> void:
 	if not is_instance_valid(actor) or not is_instance_valid(dialogue_box):
@@ -393,13 +381,15 @@ func interact_with_npc(actor: OverworldNpc2D) -> void:
 	dialogue_box.open_npc_dialogue(_get_game_state(), actor.npc_id, phase)
 	_pause_overworld_input(true)
 
-
 func _on_cycle_time_phase_pressed() -> void:
 	if is_instance_valid(circadian_lighting):
 		circadian_lighting.cycle_next_phase()
 		_play_sfx("NIGHT_CHIRP" if circadian_lighting.current_phase == "NIGHT" else "UI_TAP")
 		_refresh_top_hud()
-
+		var cue: String = HudController.get_phase_story_prompt(_get_game_state(), circadian_lighting.current_phase)
+		if not cue.is_empty() and is_instance_valid(prompt_panel) and is_instance_valid(prompt_label):
+			prompt_label.text = cue
+			prompt_panel.visible = true
 
 func _on_toggle_audio_mute_pressed() -> void:
 	var audio := _get_audio()
@@ -407,24 +397,39 @@ func _on_toggle_audio_mute_pressed() -> void:
 		audio.toggle_mute()
 	_refresh_top_hud()
 
+func _on_manual_save_pressed() -> void:
+	_persist_position()
+	HudController.perform_manual_save(_get_game_state(), save_toast, _get_audio())
+
+func _on_open_journal_pressed() -> void:
+	_play_sfx("UI_TAP")
+	if is_instance_valid(journal_modal):
+		_pause_overworld_input(true)
+		journal_modal.open_modal(_get_game_state())
+
+func _on_journal_closed() -> void:
+	_pause_overworld_input(false)
+
+func _on_replay_prologue_requested() -> void:
+	if is_instance_valid(prologue_modal):
+		_pause_overworld_input(true)
+		prologue_modal.open_modal(_get_game_state(), true)
 
 func _on_game_state_changed() -> void:
 	_refresh_top_hud()
 	var gs := _get_game_state()
+	WorldBuilder.ensure_darmawan_spawned(y_sort_actors, npc_nodes, map_data, gs, TILE_SIZE_PX)
 	WorldBuilder.refresh_npc_quest_badges(npc_nodes, gs)
 	WorldBuilder.refresh_restoration_visuals(restoration_nodes, gs)
-
 
 func _on_portal_entered(portal_data: Dictionary) -> void:
 	if not is_transitioning_scene and is_inside_tree():
 		_enter_portal(portal_data)
 
-
 ## Computes the tile center directly in front of a portal door for clean return spawns.
 func compute_portal_return_pos(portal: Dictionary) -> Vector2:
 	var pt: Array = portal.get("tile", [19, 10])
 	return Vector2(float(pt[0]) * TILE_SIZE_PX + 16.0, float(int(pt[1]) + 1) * TILE_SIZE_PX + 16.0)
-
 
 func _enter_portal(portal: Dictionary) -> void:
 	if is_transitioning_scene:
@@ -434,7 +439,6 @@ func _enter_portal(portal: Dictionary) -> void:
 	_persist_position(compute_portal_return_pos(portal), "DOWN")
 	get_tree().call_deferred("change_scene_to_file", str(portal.get("targetScene", TERRARIUM_SCENE_PATH)))
 
-
 func _persist_position(custom_pos: Vector2 = Vector2.ZERO, custom_facing: String = "") -> void:
 	var gs := _get_game_state()
 	if not gs or not is_instance_valid(player):
@@ -443,54 +447,49 @@ func _persist_position(custom_pos: Vector2 = Vector2.ZERO, custom_facing: String
 	var save_f: String = player.facing_name if custom_facing.is_empty() else custom_facing
 	gs.save_overworld_position(map_id, save_p, save_f)
 
-
 func _refresh_top_hud() -> void:
 	HudController.refresh_top_hud(
 		{"mute_audio_btn": mute_audio_btn, "time_phase_btn": time_phase_btn, "circadian_lighting": circadian_lighting, "location_label": location_label, "stats_label": stats_label},
 		_get_game_state(), _get_audio(), current_biome_id, BIOME_DISPLAY_NAMES
 	)
 
-
-func _on_open_terrarium_pressed() -> void:
-	_persist_position()
-	get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
-
-
-func _on_open_lab_shop_pressed() -> void:
-	_persist_position()
-	get_tree().change_scene_to_file(BREEDING_SHOP_SCENE_PATH)
-
-
+func _on_open_terrarium_pressed() -> void: _navigate_to_scene(TERRARIUM_SCENE_PATH)
+func _on_open_lab_shop_pressed() -> void: _navigate_to_scene(BREEDING_SHOP_SCENE_PATH)
 func _on_open_catalog_pressed() -> void:
-	_persist_position()
 	var gs := _get_game_state()
 	if gs and gs.has_method("set_catalog_return_scene"):
 		gs.set_catalog_return_scene("res://scenes/screens/OverworldWorld.tscn")
-	get_tree().change_scene_to_file(CATALOG_SCENE_PATH)
+	_navigate_to_scene(CATALOG_SCENE_PATH)
 
+func _navigate_to_scene(scene_path: String) -> void:
+	_persist_position()
+	get_tree().change_scene_to_file(scene_path)
 
 func _on_open_settings_pressed() -> void:
 	_play_sfx("UI_TAP")
 	if is_instance_valid(settings_modal):
 		_pause_overworld_input(true)
-		if settings_modal.has_method("open_modal"):
-			settings_modal.open_modal()
-		else:
-			settings_modal.visible = true
-
+		if settings_modal.has_method("open_modal"): settings_modal.open_modal()
+		else: settings_modal.visible = true
 
 func _on_settings_modal_closed() -> void:
 	_pause_overworld_input(false)
 	_refresh_top_hud()
 
+func _on_quit_modal_canceled() -> void: _pause_overworld_input(false)
+func _on_prologue_finished(_choice_id: String) -> void: _resume_with_prompt("Hari 1 dimulai! Temui Bu Sekar (!) atau jelajahi lembah.")
+func _on_epilogue_finished(_entered_sanctuary: bool) -> void: _resume_with_prompt("Mode Sanctuary Bebas aktif! Lengkapi 100% Atlas & Koleksi Morf langka.")
 
-func _on_quit_modal_canceled() -> void:
+func _resume_with_prompt(msg: String) -> void:
 	_pause_overworld_input(false)
-
+	_refresh_top_hud()
+	if is_instance_valid(prompt_panel) and is_instance_valid(prompt_label):
+		prompt_label.text = msg
+		prompt_panel.visible = true
 
 ## Dismisses stacked overworld modals or opens the exit confirmation prompt.
 func handle_back_request() -> bool:
-	for modal in [quit_confirm_modal, settings_modal, encounter_modal, dialogue_box]:
+	for modal in [quit_confirm_modal, settings_modal, epilogue_modal, journal_modal, prologue_modal, encounter_modal, dialogue_box]:
 		if is_instance_valid(modal) and modal.visible:
 			if modal.has_method("close_modal"):
 				modal.close_modal()
@@ -506,7 +505,6 @@ func handle_back_request() -> bool:
 			quit_confirm_modal.visible = true
 		return true
 	return false
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

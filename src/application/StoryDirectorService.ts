@@ -23,6 +23,8 @@ export interface StoryChapterSpec {
   readonly rewardDietTag?: string;
   readonly terrariumSlotUpgrade?: number;
   readonly unlockDarmawanDilemma?: boolean;
+  readonly rewardDiaryId?: string;
+  readonly triggersEpilogue?: boolean;
 }
 
 export interface DarmawanDilemmaSpec {
@@ -35,12 +37,31 @@ export interface DarmawanDilemmaSpec {
   readonly rejectAlignmentBonus: number;
 }
 
+export interface ActMetaSpec {
+  readonly actId: string;
+  readonly actNumber: number;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly targetBiomes: readonly string[];
+  readonly summary: string;
+}
+
+export interface DiaryEntrySpec {
+  readonly diaryId: string;
+  readonly pageNumber: number;
+  readonly title: string;
+  readonly biomeTag: string;
+  readonly text: string;
+}
+
 export interface ActStoryScript {
   readonly schemaVersion: number;
   readonly actId: string;
   readonly title: string;
   readonly chapters: readonly StoryChapterSpec[];
   readonly darmawanDilemma: DarmawanDilemmaSpec;
+  readonly acts?: readonly ActMetaSpec[];
+  readonly diaryEntries?: readonly DiaryEntrySpec[];
 }
 
 export interface StoryProgressState {
@@ -49,6 +70,9 @@ export interface StoryProgressState {
   readonly npcTrust: Readonly<Record<string, number>>;
   readonly darmawanResolvedChoice: "ACCEPTED" | "REJECTED" | null;
   readonly darmawanUnlocked: boolean;
+  readonly prologueCompleted?: boolean;
+  readonly unlockedDiaryIds?: readonly string[];
+  readonly epilogueUnlocked?: boolean;
 }
 
 /**

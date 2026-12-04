@@ -28,6 +28,7 @@ const FADE_DURATION_SEC: float = 0.25
 @onready var mantis_logo: TextureRect = %MantisLogo
 @onready var sparkles_layer: TextureRect = %SparklesLayer
 @onready var continue_btn: Button = %ContinueBtn
+@onready var save_summary_label: Label = get_node_or_null("%SaveSummaryLabel") as Label
 @onready var new_game_btn: Button = %NewGameBtn
 @onready var catalog_btn: Button = %CatalogBtn
 @onready var settings_btn: Button = %SettingsBtn
@@ -130,9 +131,19 @@ func _update_save_availability() -> void:
 		continue_btn.disabled = not has_save
 		if not has_save:
 			continue_btn.tooltip_text = "Belum ada catatan ekspedisi tersimpan."
+			if is_instance_valid(save_summary_label):
+				save_summary_label.text = "Mulai Ekspedisi Baru untuk membuka Rumah Kaca."
 			if is_instance_valid(new_game_btn):
 				new_game_btn.grab_focus()
 		else:
+			if is_instance_valid(save_summary_label) and gs and gs.has_method("get_save_summary"):
+				var summary: Dictionary = gs.get_save_summary()
+				save_summary_label.text = "Hari %d · %s · %d Spesimen (Save %s)" % [
+					int(summary.get("day", 1)),
+					str(summary.get("actTitle", "Babak I")),
+					int(summary.get("insectsCount", 0)),
+					str(summary.get("formattedTime", "--:--"))
+				]
 			continue_btn.grab_focus()
 
 
@@ -252,6 +263,9 @@ func _on_continue_pressed() -> void:
 	var gs := _get_game_state()
 	if gs and gs.has_method("set_catalog_return_scene"):
 		gs.set_catalog_return_scene("")
+	if gs and gs.has_method("is_prologue_completed") and not gs.is_prologue_completed():
+		if gs.has_method("request_prologue_autoplay"):
+			gs.request_prologue_autoplay()
 	_transition_to(OVERWORLD_SCENE_PATH)
 
 
@@ -273,6 +287,8 @@ func _start_new_game() -> void:
 		gs.set_catalog_return_scene("")
 	if gs and gs.has_method("reset_save"):
 		gs.reset_save()
+	if gs and gs.has_method("request_prologue_autoplay"):
+		gs.request_prologue_autoplay()
 	_transition_to(OVERWORLD_SCENE_PATH)
 
 

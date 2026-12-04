@@ -140,31 +140,76 @@ static func spawn_npcs(
 		var npc: Dictionary = npc_raw as Dictionary
 		if bool(npc.get("requiresUnlock", false)) and not darmawan_unlocked:
 			continue
-		var t_arr: Array = npc.get("tile", [19, 13])
-		var pos := Vector2(float(t_arr[0]) * tile_size_px + 16.0, float(t_arr[1]) * tile_size_px + 16.0)
-		var actor := OverworldNpc2D.new()
-		actor.name = str(npc.get("npcId", "NPC"))
-		actor.setup(str(npc.get("npcId", "")), int(npc.get("rowIdx", 0)), str(npc.get("facing", "DOWN")), pos)
-		y_sort_actors.add_child(actor)
-		spawned.append(actor)
+		spawned.append(_spawn_single_npc(y_sort_actors, npc, tile_size_px))
 	return spawned
 
 
-## Highlights active story quest indicators above matching overworld NPC actors.
+## Dynamically spawns NPC_darmawan mid-session when darmawanUnlocked flips true without reloading.
+static func ensure_darmawan_spawned(
+	y_sort_actors: Node2D,
+	npc_nodes: Array,
+	map_data: Dictionary,
+	gs: Node,
+	tile_size_px: int
+) -> void:
+	if not gs or not bool(gs.state.get("storyProgress", {}).get("darmawanUnlocked", false)):
+		return
+	for actor_raw in npc_nodes:
+		var actor: OverworldNpc2D = actor_raw as OverworldNpc2D
+		if is_instance_valid(actor) and actor.npc_id == "NPC_darmawan":
+			return
+	for npc_raw in map_data.get("npcSpawns", []):
+		var npc: Dictionary = npc_raw as Dictionary
+		if str(npc.get("npcId", "")) == "NPC_darmawan":
+			npc_nodes.append(_spawn_single_npc(y_sort_actors, npc, tile_size_px))
+			return
+
+
+static func _spawn_single_npc(y_sort_actors: Node2D, npc: Dictionary, tile_size_px: int) -> OverworldNpc2D:
+	var t_arr: Array = npc.get("tile", [19, 13])
+	var pos := Vector2(float(t_arr[0]) * tile_size_px + 16.0, float(t_arr[1]) * tile_size_px + 16.0)
+	var actor := OverworldNpc2D.new()
+	var npc_id: String = str(npc.get("npcId", "NPC"))
+	actor.name = npc_id
+	actor.setup(npc_id, int(npc.get("rowIdx", 0)), str(npc.get("facing", "DOWN")), pos)
+	y_sort_actors.add_child(actor)
+	return actor
+
+
+## Highlights active story quest indicators ("AVAILABLE" vs "READY") above matching overworld NPC actors.
 static func refresh_npc_quest_badges(npc_nodes: Array, gs: Node) -> void:
 	var active_npc := ""
+	var active_order: Dictionary = {}
 	var darmawan_ready := false
 	if gs:
 		var ch: Dictionary = gs.get_active_story_chapter()
 		active_npc = str(ch.get("npcId", ""))
+		active_order = ch.get("order", {})
 		darmawan_ready = not gs.get_active_darmawan_dilemma().is_empty()
+
+	var has_ready_for_active: bool = _has_eligible_specimen(gs, active_order) if (gs and not active_order.is_empty()) else false
+	var has_ready_darmawan: bool = _has_eligible_specimen(gs, {"minRarity": "RARE", "requiredTags": [], "exactSpeciesId": null}) if (gs and darmawan_ready) else false
 
 	for actor_raw in npc_nodes:
 		var actor: OverworldNpc2D = actor_raw as OverworldNpc2D
 		if not is_instance_valid(actor):
 			continue
-		var is_target: bool = (actor.npc_id == active_npc) or (actor.npc_id == "NPC_darmawan" and darmawan_ready)
-		actor.set_has_active_quest(is_target)
+		if actor.npc_id == active_npc and not active_npc.is_empty():
+			actor.set_quest_state("READY" if has_ready_for_active else "AVAILABLE")
+		elif actor.npc_id == "NPC_darmawan" and darmawan_ready:
+			actor.set_quest_state("READY" if has_ready_darmawan else "AVAILABLE")
+		else:
+			actor.set_quest_state("NONE")
+
+
+static func _has_eligible_specimen(gs: Node, order: Dictionary) -> bool:
+	for inst_raw in gs.get_owned_insects():
+		var inst: Dictionary = inst_raw as Dictionary
+		var def: Dictionary = gs.get_species_def(str(inst.get("speciesId", "")))
+		var ev: Dictionary = gs.evaluate_order_sale(order, inst, def)
+		if bool(ev.get("isEligible", false)):
+			return true
+	return false
 
 
 ## Creates restoration visual overlays and thriving pollen particles per biome zone.

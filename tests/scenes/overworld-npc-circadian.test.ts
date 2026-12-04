@@ -26,5 +26,7 @@ describe("Sprint 10: Interactive Overworld NPCs, InkDialogueBox & Circadian Ligh
     assert.ok(dlgData.npcs["NPC_bram"]);
     assert.ok(dlgData.npcs["NPC_mira"]);
     assert.ok(dlgData.npcs["NPC_darmawan"]);
+    assert.ok(dlgData.npcs["NPC_laksmi"]);
+    assert.ok(dlgData.npcs["NPC_raka"]);
   });
 });
