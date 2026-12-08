@@ -9,12 +9,15 @@ signal replay_prologue_requested
 
 const BotanicalTheme = preload("res://scripts/ui/BotanicalTheme.gd")
 const UiNavStyleHelper = preload("res://scripts/ui/UiNavStyleHelper.gd")
+const PortraitChoreographer = preload("res://scripts/ui/PortraitChoreographer.gd")
 const DIALOGUES_JSON_PATH := "res://data/overworld_dialogues.json"
 const NPC_DISPLAY_ORDER := ["NPC_sekar", "NPC_bram", "NPC_mira", "NPC_laksmi", "NPC_raka", "NPC_darmawan"]
+const MAX_TRUST_HEARTS: int = 6
 
 var _gs: Node = null
 var _active_tab: String = "MISSION"
 var _npc_specs: Dictionary = {}
+var _cast_specs: Dictionary = {}
 
 @onready var tab_mission_btn: Button = %TabMissionBtn
 @onready var tab_acts_btn: Button = %TabActsBtn
@@ -29,7 +32,9 @@ func _ready() -> void:
 	if FileAccess.file_exists(DIALOGUES_JSON_PATH):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIALOGUES_JSON_PATH))
 		if typeof(parsed) == TYPE_DICTIONARY:
-			_npc_specs = (parsed as Dictionary).get("npcs", {})
+			var parsed_dict: Dictionary = parsed as Dictionary
+			_npc_specs = parsed_dict.get("npcs", {})
+			_cast_specs = parsed_dict.get("castProfiles", {})
 
 	if is_instance_valid(tab_mission_btn):
 		tab_mission_btn.pressed.connect(func() -> void: switch_tab("MISSION"))
@@ -165,20 +170,65 @@ func _render_acts_tab() -> void:
 
 
 func _render_npcs_tab() -> void:
-	var trust_map: Dictionary = _gs.state.get("storyProgress", {}).get("npcTrust", {})
+	var player_spec: Dictionary = _cast_specs.get("Player_naturalist", {})
+	if not player_spec.is_empty():
+		var align: int = int(_gs.state.get("conservationAlignment", 10))
+		var p_title := "%s · %s" % [str(player_spec.get("displayName", "Penjaga Lembah")), str(player_spec.get("role", ""))]
+		var p_body := "Skor Konservasi: %d · Babak Aktif: %s" % [align, _gs.get_active_act_title() if _gs.has_method("get_active_act_title") else "Babak I"]
+		_add_card(p_title, p_body, BotanicalTheme.COLOR_BRAND_ORCHID_PURPLE, _resolve_portrait_path(player_spec))
+
+	var ardi_spec: Dictionary = _cast_specs.get("NPC_ardi", {})
+	if not ardi_spec.is_empty():
+		var ardi_deep: Dictionary = ardi_spec.get("deepProfile", {}) as Dictionary
+		var ardi_body := "%s\nWarisan: %s" % [
+			str(ardi_deep.get("backstory", "Pendiri Rumah Kaca Konservatori Lembah Kabut.")),
+			str(ardi_deep.get("memoryWithArdi", ""))
+		]
+		_add_card("%s · %s" % [str(ardi_spec.get("displayName", "Kakek Ardi")), str(ardi_spec.get("role", ""))], ardi_body, BotanicalTheme.COLOR_INK_DARK, _resolve_portrait_path(ardi_spec))
+
+	var progress: Dictionary = _gs.state.get("storyProgress", {})
+	var trust_map: Dictionary = progress.get("npcTrust", {})
+	var viewed_hearts: Array = progress.get("viewedHeartEvents", [])
 	for npc_id in NPC_DISPLAY_ORDER:
 		var spec: Dictionary = _npc_specs.get(npc_id, {})
 		if spec.is_empty():
 			continue
 		var trust_pts: int = int(trust_map.get(npc_id, 0))
-		var hearts: String = "♥".repeat(clampi(trust_pts + 1, 1, 5))
+		var filled: int = clampi(trust_pts, 0, MAX_TRUST_HEARTS)
+		var hearts: String = "♥".repeat(filled) + "♡".repeat(MAX_TRUST_HEARTS - filled)
+		var deep: Dictionary = spec.get("deepProfile", {}) as Dictionary
+		var events: Array = deep.get("heartEvents", [])
+		var ev_done: int = 0
+		for ev_raw in events:
+			var ev_id: String = str((ev_raw as Dictionary).get("eventId", ""))
+			if viewed_hearts.has(ev_id):
+				ev_done += 1
+		var fav_label: String = str(deep.get("favoriteLabel", "-"))
 		var title := "%s · %s" % [str(spec.get("displayName", npc_id)), str(spec.get("role", ""))]
-		var body := "Kedekatan: %s (Poin: %d)\nCatatan: \"%s\"" % [hearts, trust_pts, str(spec.get("greetingsByTime", {}).get("DAY", ""))]
-		_add_card(title, body, BotanicalTheme.COLOR_BORDER_TERRA, str(spec.get("portraitPath", "")))
+		var body := "Kedekatan: %s (%d/%d)  ·  Kisah Hati: %d/%d  ·  Favorit: 🦋 %s\nKepribadian: %s\nKisah: %s\nKenangan Ardi: \"%s\"" % [
+			hearts, trust_pts, MAX_TRUST_HEARTS, ev_done, events.size(), fav_label,
+			str(deep.get("personality", "")),
+			str(deep.get("backstory", str(spec.get("greetingsByTime", {}).get("DAY", "")))),
+			str(deep.get("memoryWithArdi", ""))
+		]
+		var mood_preview: String = "HAPPY" if trust_pts >= 3 else "NEUTRAL"
+		var icon_tex: Texture2D = PortraitChoreographer.resolve_expression_texture(npc_id, mood_preview, spec)
+		_add_card(title, body, BotanicalTheme.COLOR_BORDER_TERRA, _resolve_portrait_path(spec), icon_tex)
 
 
 func _render_diary_tab() -> void:
 	var entries: Array = _gs.get_diary_entries() if _gs.has_method("get_diary_entries") else []
+	var ardi_spec: Dictionary = _cast_specs.get("NPC_ardi", {})
+	var ardi_icon: String = _resolve_portrait_path(ardi_spec)
+	if ardi_icon.is_empty():
+		ardi_icon = _resolve_portrait_path(_cast_specs.get("Player_naturalist", {}))
+	var unlocked_cnt: int = (_gs.state.get("storyProgress", {}).get("unlockedDiaryIds", []) as Array).size()
+	_add_card(
+		"📖 Catatan Warisan Kakek Ardi (%d / %d Terbuka)" % [unlocked_cnt, entries.size()],
+		"Setiap lembaran diari menyimpan rahasia perawatan serangga langka dan sejarah berdirinya Konservatori Lembah Kabut.",
+		BotanicalTheme.COLOR_BORDER_TERRA,
+		ardi_icon
+	)
 	for d_raw in entries:
 		var d: Dictionary = d_raw as Dictionary
 		var is_open: bool = bool(d.get("unlocked", false))
@@ -188,17 +238,28 @@ func _render_diary_tab() -> void:
 		_add_card(title, txt, col)
 
 
-func _add_card(title_txt: String, body_txt: String, title_col: Color, icon_path: String = "") -> void:
+func _resolve_portrait_path(spec: Dictionary) -> String:
+	for key in ["bustPortraitPath", "portraitPath"]:
+		var p: String = str(spec.get(key, ""))
+		if not p.is_empty() and ResourceLoader.exists(p):
+			return p
+	return ""
+
+
+func _add_card(title_txt: String, body_txt: String, title_col: Color, icon_path: String = "", icon_tex: Texture2D = null) -> void:
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", BotanicalTheme.make_card_style(false))
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 10)
+	hbox.add_theme_constant_override("separation", 12)
 	panel.add_child(hbox)
 
-	if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
+	var resolved_tex: Texture2D = icon_tex
+	if resolved_tex == null and not icon_path.is_empty() and ResourceLoader.exists(icon_path):
+		resolved_tex = load(icon_path) as Texture2D
+	if resolved_tex != null:
 		var tex_rect := TextureRect.new()
-		tex_rect.texture = load(icon_path) as Texture2D
-		tex_rect.custom_minimum_size = Vector2(48, 48)
+		tex_rect.texture = resolved_tex
+		tex_rect.custom_minimum_size = Vector2(76, 84)
 		tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		hbox.add_child(tex_rect)

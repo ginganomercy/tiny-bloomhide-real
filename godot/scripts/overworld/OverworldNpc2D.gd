@@ -16,6 +16,7 @@ var facing_name: String = "DOWN"
 var sprite_node: Sprite2D
 var quest_badge: Sprite2D
 var bob_clock: float = 0.0
+var idle_clock: float = randf() * TAU
 var _quest_state: String = "NONE"
 
 
@@ -67,17 +68,29 @@ func set_has_active_quest(active: bool) -> void:
 	set_quest_state("AVAILABLE" if active else "NONE")
 
 
-## Sets NPC quest marker state ("NONE", "AVAILABLE", or "READY" when player holds deliverable Imago).
+## Sets NPC quest marker state ("NONE", "AVAILABLE", "READY", or "HEART_READY").
 func set_quest_state(state_kind: String) -> void:
 	_quest_state = state_kind
 	if is_instance_valid(quest_badge):
 		quest_badge.visible = (state_kind != "NONE")
-		quest_badge.modulate = Color(0.32, 0.96, 0.52, 1.0) if state_kind == "READY" else Color(1.0, 1.0, 1.0, 1.0)
+		if state_kind == "READY":
+			quest_badge.region_rect = Rect2(0, 0, 32, 32)
+			quest_badge.modulate = Color(0.32, 0.96, 0.52, 1.0)
+		elif state_kind == "HEART_READY":
+			quest_badge.region_rect = Rect2(96, 32, 32, 32)
+			quest_badge.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		else:
+			quest_badge.region_rect = Rect2(0, 0, 32, 32)
+			quest_badge.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 
 func _process(delta: float) -> void:
+	idle_clock += delta * 2.4
+	if is_instance_valid(sprite_node):
+		var breath: float = 0.5 + 0.5 * sin(idle_clock)
+		sprite_node.scale = Vector2(lerpf(1.01, 0.99, breath), lerpf(0.98, 1.02, breath))
 	if is_instance_valid(quest_badge) and quest_badge.visible:
-		var spd: float = 6.2 if _quest_state == "READY" else 4.2
+		var spd: float = 6.2 if _quest_state == "READY" else (5.0 if _quest_state == "HEART_READY" else 4.2)
 		bob_clock += delta * spd
 		quest_badge.position.y = -40.0 + sin(bob_clock) * 2.5
 

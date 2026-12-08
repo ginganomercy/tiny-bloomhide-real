@@ -271,18 +271,15 @@ func advance_time(raw_elapsed_sec: float) -> Dictionary:
 
 ## Sprays mist on a specimen to restore hydration.
 func care_mist(instance_id: String) -> Dictionary:
-	var res: Dictionary = _lifecycle.care_mist(state, instance_id)
-	return _commit_if_ok(res)
+	return _commit_if_ok(_lifecycle.care_mist(state, instance_id))
 
 ## Feeds a specimen standard food or special diet morph food.
 func care_feed(instance_id: String, diet_morph_tag: String = "") -> Dictionary:
-	var res: Dictionary = _lifecycle.care_feed(state, instance_id, diet_morph_tag)
-	return _commit_if_ok(res)
+	return _commit_if_ok(_lifecycle.care_feed(state, instance_id, diet_morph_tag))
 
 ## Adjusts terrarium temperature and humidity controls.
 func adjust_environment(delta_temp_c: int, delta_humidity_pct: int) -> Dictionary:
-	var env: Dictionary = _lifecycle.adjust_environment(state, delta_temp_c, delta_humidity_pct)
-	return _commit_and_return(env)
+	return _commit_and_return(_lifecycle.adjust_environment(state, delta_temp_c, delta_humidity_pct))
 
 ## Evaluates an entomology quiz answer and unlocks species badges when mastered.
 func submit_quiz_answer(species_id: String, question_idx: int, choice_idx: int) -> Dictionary:
@@ -315,30 +312,15 @@ func can_breed(parent_a: Dictionary, parent_b: Dictionary) -> bool:
 
 ## Calculates genetic upgrade odds, dominant diet morph, and pity counters for a pair.
 func preview_breeding_odds(parent_a_id: String, parent_b_id: String) -> Dictionary:
-	return _breeding.preview_breeding_odds(
-		_lifecycle.find_insect_mut(state, parent_a_id),
-		_lifecycle.find_insect_mut(state, parent_b_id),
-		state,
-		species_by_id,
-		balance_constants
-	)
+	return _breeding.preview_breeding_odds(_lifecycle.find_insect_mut(state, parent_a_id), _lifecycle.find_insect_mut(state, parent_b_id), state, species_by_id, balance_constants)
 
 ## Breeds two adult parents, mutating pity counters and producing a new EGG.
 func breed_pair(parent_a_id: String, parent_b_id: String, forced_rolls: Dictionary = {}) -> Dictionary:
-	var res: Dictionary = _breeding.breed_pair(
-		_lifecycle.find_insect_mut(state, parent_a_id),
-		_lifecycle.find_insect_mut(state, parent_b_id),
-		state,
-		species_by_id,
-		balance_constants,
-		forced_rolls
-	)
-	return _commit_if_ok(res)
+	return _commit_if_ok(_breeding.breed_pair(_lifecycle.find_insect_mut(state, parent_a_id), _lifecycle.find_insect_mut(state, parent_b_id), state, species_by_id, balance_constants, forced_rolls))
 
 ## Applies Warmth Lamp rewarded boost to accelerate metamorphosis.
 func boost_warmth_lamp(instance_id: String) -> Dictionary:
-	var res: Dictionary = _lifecycle.boost_warmth_lamp(state, instance_id, species_by_id, balance_constants, _emit_evolved)
-	return _commit_if_ok(res)
+	return _commit_if_ok(_lifecycle.boost_warmth_lamp(state, instance_id, species_by_id, balance_constants, _emit_evolved))
 
 ## Returns the active Act I story chapter matching current day/completion progress.
 func get_active_story_chapter() -> Dictionary:
@@ -371,31 +353,36 @@ func reject_darmawan_offer() -> Dictionary:
 
 ## Completes the opening Prologue, records focus choice, and saves atomically.
 func complete_prologue(choice_id: String = "") -> Dictionary:
-	var res: Dictionary = _story.complete_prologue(state, story_script, choice_id)
-	return _commit_if_ok(res)
-
-## Returns whether the opening Prologue has been seen/completed.
+	return _commit_if_ok(_story.complete_prologue(state, story_script, choice_id))
 func is_prologue_completed() -> bool:
 	return bool(state.get("storyProgress", {}).get("prologueCompleted", false))
-
-## Records an NPC dialogue branch choice and optional trust delta.
 func record_dialogue_choice(choice_key: String, npc_id: String, choice_id: String, trust_delta: int = 1) -> Dictionary:
-	var res: Dictionary = _story.record_dialogue_choice(state, choice_key, npc_id, choice_id, trust_delta)
-	return _commit_if_ok(res)
-
-## Marks the grand Epilogue ending as viewed and emits master guardian badge unlock.
+	return _commit_if_ok(_story.record_dialogue_choice(state, choice_key, npc_id, choice_id, trust_delta))
 func mark_epilogue_completed() -> Dictionary:
 	var res: Dictionary = _story.mark_epilogue_completed(state)
 	if bool(res.get("ok", false)):
 		badge_unlocked.emit("MASTER_GUARDIAN")
 	return _commit_if_ok(res)
-## Returns campaign acts progress, diary entries, and active act title from StoryCampaignService.
 func get_campaign_acts() -> Array:
 	return _story.get_acts_overview(state, story_script)
 func get_diary_entries() -> Array:
 	return _story.get_diary_entries_with_status(state, story_script)
 func get_active_act_title() -> String:
 	return _story.get_active_act_title(state, story_script)
+func get_next_unseen_heart_event(npc_id: String, npc_spec: Dictionary) -> Dictionary:
+	return _story.get_next_unseen_heart_event(state, npc_id, npc_spec)
+func complete_heart_event(npc_id: String, ev_spec: Dictionary) -> Dictionary:
+	return _commit_if_ok(_story.complete_heart_event(state, npc_id, ev_spec))
+func show_specimen_to_npc(npc_id: String, species_id: String, npc_spec: Dictionary) -> Dictionary:
+	var res: Dictionary = _story.show_specimen_to_npc(state, npc_id, species_id, npc_spec)
+	if bool(res.get("changed", false)):
+		_commit_state()
+	return res
+func next_daily_chatter(npc_id: String, npc_spec: Dictionary) -> Dictionary:
+	var out: Dictionary = _story.next_daily_chatter(state, npc_id, npc_spec)
+	if not out.is_empty():
+		_repo.write_atomic_save(save_file_path, state)
+	return out
 
 func _commit_state() -> void:
 	_repo.write_atomic_save(save_file_path, state)

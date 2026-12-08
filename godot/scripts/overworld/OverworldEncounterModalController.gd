@@ -6,6 +6,7 @@ extends PanelContainer
 
 signal encounter_closed(go_to_terrarium: bool)
 
+const RIG_SHADER: Shader = preload("res://shaders/wingspan_creature_rig.gdshader")
 const MANIFEST_JSON_PATH := "res://assets/sprites/manifest.json"
 const CLUE_BONUS_PURITY: int = 12
 const MASCOT_SPECIES_ID: String = "ORC_01"
@@ -18,6 +19,7 @@ var clue_was_correct: bool = false
 var stealth_bonus: bool = false
 var needle_t: float = 0.0
 var needle_u: float = 0.5
+var _result_shader_mat: ShaderMaterial = null
 
 @onready var modal_card: PanelContainer = %ModalCard
 @onready var gold_sparkles: CPUParticles2D = %GoldSparkles
@@ -146,11 +148,33 @@ func swing_with_needle(u_val: float) -> Dictionary:
 	var tex_rel: String = str(manifest_species.get(sp_id, {}).get("stages", {}).get("JUVENILE", ""))
 	if not tex_rel.is_empty() and ResourceLoader.exists("res://" + tex_rel):
 		result_sprite.texture = load("res://" + tex_rel) as Texture2D
+		_apply_result_rig_shader(sp_id, rarity_str)
 
 	result_summary_label.text = "%s\nRawat di Rumah Kaca hingga IMAGO untuk kawinkan atau lepas liar (+Vitality)." % str(res.get("message", ""))
 	result_row.visible = true
 	modal_status_label.text = "Tangkapan berhasil dikirim ke Rumah Kaca Konservatori!"
 	return res
+
+
+func _apply_result_rig_shader(sp_id: String, rarity_str: String) -> void:
+	if not is_instance_valid(result_sprite):
+		return
+	if _result_shader_mat == null:
+		_result_shader_mat = ShaderMaterial.new()
+		_result_shader_mat.shader = RIG_SHADER
+	result_sprite.material = _result_shader_mat
+	var behavior: String = str(manifest_species.get(sp_id, {}).get("behavior", "PATROL_CRAWLER"))
+	var profile: int = 2 if behavior == "AMBUSH_STALKER" else 3
+	var r_idx: int = maxi(0, ["COMMON", "UNCOMMON", "RARE", "EPIC", "MYTHIC"].find(rarity_str))
+	_result_shader_mat.set_shader_parameter("motion_profile", profile)
+	_result_shader_mat.set_shader_parameter("peristalsis_mix", 0.85 if profile == 3 else 0.0)
+	_result_shader_mat.set_shader_parameter("sway_amp_rad", 0.028)
+	_result_shader_mat.set_shader_parameter("speed_hz", 0.85)
+	_result_shader_mat.set_shader_parameter("rarity_mode", r_idx)
+	_result_shader_mat.set_shader_parameter("tap_spring", 0.65)
+	result_sprite.scale = Vector2(0.86, 1.14)
+	var tw := create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(result_sprite, "scale", Vector2.ONE, 0.45)
 
 
 func _trigger_micro_shake() -> void:

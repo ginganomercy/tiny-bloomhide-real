@@ -87,10 +87,43 @@ static func populate_collection_inspector(
 	if tex:
 		insp_sprite.texture = tex
 	var mat: ShaderMaterial = ui["insp_shader_mat"]
-	mat.set_shader_parameter("rarity_mode", r_idx)
-	mat.set_shader_parameter("dormant_mix", DORMANT_MIX_ACTIVE if dormant else 0.0)
-	mat.set_shader_parameter("motion_profile", 1 if (stage_str == "IMAGO" and sp_id in ["MDW_01", "MRS_01"]) else (2 if sp_id == "ORC_01" and stage_str == "IMAGO" else 3))
-	mat.set_shader_parameter("glow_pulse", 0.75 if (sp_id == "MRS_01" and stage_str == "IMAGO") else 0.0)
+	_apply_inspector_shader_motion(mat, manifest_species, sp_id, stage_str, r_idx, dormant)
+
+
+## Configures species-aware shader motion parameters cleanly across all 12 species & stages.
+static func _apply_inspector_shader_motion(
+	mat: ShaderMaterial,
+	manifest_species: Dictionary,
+	sp_id: String,
+	stage_str: String,
+	rarity_idx: int,
+	is_dormant: bool
+) -> void:
+	mat.set_shader_parameter("rarity_mode", rarity_idx)
+	mat.set_shader_parameter("dormant_mix", DORMANT_MIX_ACTIVE if is_dormant else 0.0)
+	var entry: Dictionary = manifest_species.get(sp_id, {}) as Dictionary
+	var adult_behavior: String = str(entry.get("behavior", "PATROL_CRAWLER"))
+	var profile: int = 3
+	var wing_hz: float = 0.0
+	var peristalsis: float = 0.0
+
+	if stage_str == "EGG" or stage_str == "PUPA":
+		profile = 0
+	elif stage_str == "JUVENILE":
+		profile = 2 if adult_behavior == "AMBUSH_STALKER" else 3
+		peristalsis = 0.85 if profile == 3 else 0.0
+	elif adult_behavior == "FLYER_GLIDE":
+		profile = 1
+		wing_hz = 14.0 if sp_id in ["MRS_02", "MDW_03"] else 4.5
+	elif adult_behavior == "AMBUSH_STALKER":
+		profile = 2
+	else:
+		profile = 3
+
+	mat.set_shader_parameter("motion_profile", profile)
+	mat.set_shader_parameter("wing_beat_hz", wing_hz)
+	mat.set_shader_parameter("peristalsis_mix", peristalsis)
+	mat.set_shader_parameter("glow_pulse", 0.78 if (sp_id == "MRS_01" and stage_str in ["IMAGO", "ELDER"]) else 0.0)
 
 
 ## Populates the right-hand inspector panel with taxonomy, anatomy pins, and naturalist quiz UI.
@@ -134,10 +167,7 @@ static func populate_atlas_inspector(
 	if tex:
 		insp_sprite.texture = tex
 	var mat: ShaderMaterial = ui["insp_shader_mat"]
-	mat.set_shader_parameter("rarity_mode", 0)
-	mat.set_shader_parameter("dormant_mix", 0.0)
-	mat.set_shader_parameter("motion_profile", 1 if sp_id in ["MDW_01", "MRS_01"] else (2 if sp_id == "ORC_01" else 3))
-	mat.set_shader_parameter("glow_pulse", 0.75 if sp_id == "MRS_01" else 0.0)
+	_apply_inspector_shader_motion(mat, manifest_species, sp_id, "IMAGO", 0, false)
 
 	(ui["taxonomy_label"] as Label).text = "Taksonomi: %s / %s / %s" % [str(tax.get("className", "")), str(tax.get("order", "")), str(tax.get("family", ""))]
 	(ui["ecology_label"] as Label).text = "Peran Ekologi: " + str(edu.get("ecologicalRoleSummary", ""))

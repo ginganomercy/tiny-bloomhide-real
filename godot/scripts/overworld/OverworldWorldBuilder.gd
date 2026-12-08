@@ -176,16 +176,21 @@ static func _spawn_single_npc(y_sort_actors: Node2D, npc: Dictionary, tile_size_
 	return actor
 
 
-## Highlights active story quest indicators ("AVAILABLE" vs "READY") above matching overworld NPC actors.
+## Highlights active story quest or unseen Heart Event indicators above matching overworld NPC actors.
 static func refresh_npc_quest_badges(npc_nodes: Array, gs: Node) -> void:
 	var active_npc := ""
 	var active_order: Dictionary = {}
 	var darmawan_ready := false
+	var npc_dialogues: Dictionary = {}
 	if gs:
 		var ch: Dictionary = gs.get_active_story_chapter()
 		active_npc = str(ch.get("npcId", ""))
 		active_order = ch.get("order", {})
 		darmawan_ready = not gs.get_active_darmawan_dilemma().is_empty()
+		if FileAccess.file_exists("res://data/overworld_dialogues.json"):
+			var parsed_dlg: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/overworld_dialogues.json"))
+			if typeof(parsed_dlg) == TYPE_DICTIONARY:
+				npc_dialogues = (parsed_dlg as Dictionary).get("npcs", {})
 
 	var has_ready_for_active: bool = _has_eligible_specimen(gs, active_order) if (gs and not active_order.is_empty()) else false
 	var has_ready_darmawan: bool = _has_eligible_specimen(gs, {"minRarity": "RARE", "requiredTags": [], "exactSpeciesId": null}) if (gs and darmawan_ready) else false
@@ -198,6 +203,8 @@ static func refresh_npc_quest_badges(npc_nodes: Array, gs: Node) -> void:
 			actor.set_quest_state("READY" if has_ready_for_active else "AVAILABLE")
 		elif actor.npc_id == "NPC_darmawan" and darmawan_ready:
 			actor.set_quest_state("READY" if has_ready_darmawan else "AVAILABLE")
+		elif gs and gs.has_method("get_next_unseen_heart_event") and not (gs.get_next_unseen_heart_event(actor.npc_id, npc_dialogues.get(actor.npc_id, {}) as Dictionary) as Dictionary).is_empty():
+			actor.set_quest_state("HEART_READY")
 		else:
 			actor.set_quest_state("NONE")
 

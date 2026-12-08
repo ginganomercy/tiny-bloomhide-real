@@ -33,6 +33,12 @@ func ensure_story_progress_v2(state: Dictionary) -> Dictionary:
 		progress["epilogueCompleted"] = false
 	if not progress.has("unlockedBadges"):
 		progress["unlockedBadges"] = []
+	if not progress.has("viewedHeartEvents"):
+		progress["viewedHeartEvents"] = []
+	if not progress.has("dailyShownNpcs"):
+		progress["dailyShownNpcs"] = []
+	if not progress.has("dailyChatterIdx"):
+		progress["dailyChatterIdx"] = {}
 	state["storyProgress"] = progress
 	return progress
 
@@ -208,3 +214,81 @@ func get_diary_entries_with_status(state: Dictionary, story_script: Dictionary) 
 			"unlocked": unlocked.has(d_id),
 		})
 	return out
+
+
+## Returns the first unseen Heart Event eligible for npc_id based on current npcTrust.
+func get_next_unseen_heart_event(state: Dictionary, npc_id: String, npc_spec: Dictionary) -> Dictionary:
+	var progress: Dictionary = ensure_story_progress_v2(state)
+	var viewed: Array = progress.get("viewedHeartEvents", [])
+	var trust_score: int = int(progress.get("npcTrust", {}).get(npc_id, 0))
+	var deep: Dictionary = npc_spec.get("deepProfile", {}) as Dictionary
+	for ev_raw in deep.get("heartEvents", []):
+		var ev: Dictionary = ev_raw as Dictionary
+		var ev_id: String = str(ev.get("eventId", ""))
+		if not ev_id.is_empty() and not viewed.has(ev_id) and trust_score >= int(ev.get("minTrust", 1)):
+			return ev
+	return {}
+
+
+## Records completion of an NPC Heart Event idempotently and grants trust & coin rewards.
+func complete_heart_event(state: Dictionary, npc_id: String, ev_spec: Dictionary) -> Dictionary:
+	var progress: Dictionary = ensure_story_progress_v2(state)
+	var ev_id: String = str(ev_spec.get("eventId", ""))
+	if ev_id.is_empty():
+		return {"ok": false}
+	var viewed: Array = progress.get("viewedHeartEvents", [])
+	if viewed.has(ev_id):
+		return {"ok": true, "alreadyViewed": true, "changed": false}
+	viewed.append(ev_id)
+	progress["viewedHeartEvents"] = viewed
+
+	var trust_delta: int = int(ev_spec.get("trustReward", 1))
+	var coins_delta: int = int(ev_spec.get("coinsReward", 60))
+	var trust: Dictionary = progress.get("npcTrust", {})
+	trust[npc_id] = maxi(0, int(trust.get(npc_id, 0)) + trust_delta)
+	progress["npcTrust"] = trust
+	state["coins"] = int(state.get("coins", 0)) + coins_delta
+	return {"ok": true, "changed": true, "eventId": ev_id, "trustReward": trust_delta, "coinsReward": coins_delta}
+
+
+## Evaluates showing a Terrarium specimen to an NPC, awarding daily bonding trust (+2 if favorite, +1 otherwise).
+func show_specimen_to_npc(state: Dictionary, npc_id: String, species_id: String, npc_spec: Dictionary) -> Dictionary:
+	var progress: Dictionary = ensure_story_progress_v2(state)
+	var deep: Dictionary = npc_spec.get("deepProfile", {}) as Dictionary
+	var fav_id: String = str(deep.get("favoriteSpeciesId", ""))
+	var is_fav: bool = (not fav_id.is_empty() and species_id == fav_id)
+	var day_num: int = int(progress.get("currentDay", 1))
+	var token := "%s:d%d" % [npc_id, day_num]
+	var shown: Array = progress.get("dailyShownNpcs", [])
+	var trust_delta: int = 0
+	if not shown.has(token):
+		shown.append(token)
+		progress["dailyShownNpcs"] = shown
+		trust_delta = 2 if is_fav else 1
+		var trust: Dictionary = progress.get("npcTrust", {})
+		trust[npc_id] = maxi(0, int(trust.get(npc_id, 0)) + trust_delta)
+		progress["npcTrust"] = trust
+
+	var reactions: Dictionary = deep.get("showSpecimen", {}) as Dictionary
+	var msg_spec: Dictionary = reactions.get("favorite" if is_fav else "other", {}) as Dictionary
+	return {
+		"ok": true,
+		"changed": trust_delta > 0,
+		"isFavorite": is_fav,
+		"trustDelta": trust_delta,
+		"reaction": msg_spec,
+		"newTrust": int(progress.get("npcTrust", {}).get(npc_id, 0)),
+	}
+
+
+## Advances and returns the next rotating personal chatter line for an NPC.
+func next_daily_chatter(state: Dictionary, npc_id: String, npc_spec: Dictionary) -> Dictionary:
+	var progress: Dictionary = ensure_story_progress_v2(state)
+	var list: Array = (npc_spec.get("deepProfile", {}) as Dictionary).get("dailyChatter", [])
+	if list.is_empty():
+		return {}
+	var idx_map: Dictionary = progress.get("dailyChatterIdx", {})
+	var idx: int = int(idx_map.get(npc_id, 0)) % list.size()
+	idx_map[npc_id] = (idx + 1) % list.size()
+	progress["dailyChatterIdx"] = idx_map
+	return (list[idx] as Dictionary)

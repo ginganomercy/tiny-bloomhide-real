@@ -5,84 +5,411 @@
       "displayName": "Bu Sekar",
       "role": "Pemilik Toko Kue & Kebun Herbal",
       "portraitPath": "res://assets/sprites/characters/NPC_sekar_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_sekar_bust.webp",
+      "accentHex": "#C86D44",
       "greetingsByTime": {
         "DAY": "Kebun bunga timur sedang bermekaran! Kupu-kupu ekor layang (Papilio polytes) suka mengisap nektar Lantana di siang hari.",
         "DUSK": "Menjelang senja penyerbuk mulai beristirahat di balik daun. Jangan lupa semprot embun terariummu!",
         "NIGHT": "Malam sudah larut—kebun bunga tidur, tapi rawa lentera di selatan justru menyala terang."
       },
+      "greetingsMetaByTime": {
+        "DAY": { "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" },
+        "DUSK": { "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" },
+        "NIGHT": { "emotion": "WORRIED", "emote": "IDEA", "posture": "IDLE_BREATH" }
+      },
       "darmawanReactions": {
         "REJECTED": "Keberanianmu menolak Tuan Darmawan membangkitkan semangat seluruh warga lembah! Kupu-kupu di kebunku serasa terbang lebih tinggi hari ini.",
         "ACCEPTED": "Aku dengar satu spesimen langka jatuh ke bingkai kaca Darmawan... Aku mengerti butuh biaya, tapi tolong jaga sisa konservatori ini di Babak IV ya."
+      },
+      "darmawanReactionsMeta": {
+        "REJECTED": { "emotion": "PROUD", "emote": "HEART", "posture": "JOY_HOP" },
+        "ACCEPTED": { "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" }
+      },
+      "deepProfile": {
+        "personality": "Hangat, penuh perhatian seperti kakak/bibi sendiri, namun menyimpan kekhawatiran bila tradisi botani lembah tergerus modernisasi.",
+        "backstory": "Bu Sekar pernah bekerja 4 tahun di toko kue besar di kota sebelum kembali saat melihat kebun herbal peninggalan ibunya kehilangan para penyerbuk.",
+        "memoryWithArdi": "Kakek Ardi selalu menyempatkan mampir membawa stoples madu hutan tiap Selasa dan menggambar pola sayap kupu-kupu di serbet dapur.",
+        "favoriteSpeciesId": "MDW_01",
+        "favoriteLabel": "Kupu-kupu Ekor Layang",
+        "dailyChatter": [
+          { "text": "Pagi tadi aku menjemur kelopak bunga telang biru untuk bolu kukus. Kalau kupu-kupu rajin mampir, warna bunganya terasa lebih pekat!", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" },
+          { "text": "Kadang aku takut anak muda lembah semua merantau ke kota dan lupa cara mendengarkan dengung lebah di kebun sendiri...", "emotion": "WORRIED", "emote": "SWEAT", "posture": "TREMBLE_DROOP" },
+          { "text": "Pak Bram sempat memperbaiki engsel pintu rumah kaca kecilku diam-diam sambil mengomel soal paku berkarat. Hatinya lembut sekali.", "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" }
+        ],
+        "showSpecimen": {
+          "favorite": { "text": "Astaga—Kupu-kupu Ekor Layang yang kau rawat! Sayapnya segar sekali, persis seperti saat kebun ibuku masih mekar penuh!", "emotion": "EXCITED", "emote": "HEART", "posture": "EXCITED_DOUBLE_HOP" },
+          "other": { "text": "Wah, bersih dan aktif sekali serangga rawatanmu! Rasanya seperti melihat halaman baru kebun ini tumbuh lagi.", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" }
+        },
+        "heartEvents": [
+          {
+            "eventId": "SEKAR_HEART_1",
+            "minTrust": 1,
+            "title": "Aroma Bolu Telang & Surat Dapur",
+            "pages": [
+              { "text": "Boleh aku bercerita sebentar? Sebenarnya buku resep sirup nektar di laci tokoku ditulis berdua oleh ibuku dan Kakek Ardi dua puluh tahun lalu.", "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" },
+              { "text": "Waktu rumah kaca sepi lima tahun terakhir, aku hampir menyerah menutup kebun herbal ini. Melihatmu membawa jaring kupu-kupu pagi ini rasanya seperti melihat keajaiban lama pulang.", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 60
+          },
+          {
+            "eventId": "SEKAR_HEART_2",
+            "minTrust": 3,
+            "title": "Janji Kebun Timur di Musim Mekar",
+            "pages": [
+              { "text": "Kemarin pagi seorang pelanggan kota menawar tanah kebunku untuk dijadikan tempat parkir kafe waralaba... Jujur aku sempat goyah melihat angkanya.", "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" },
+              { "text": "Tapi begitu keluar rumah dan melihat dua kupu-kupu yang kau lepas menari di atas Lantana, aku langsung menolak tawaran itu! Kebun ini milik para penyerbuk, bukan aspal.", "emotion": "PROUD", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 120
+          }
+        ]
       }
     },
     "NPC_bram": {
       "displayName": "Pak Bram",
       "role": "Pengrajin Terarium Tua",
       "portraitPath": "res://assets/sprites/characters/NPC_bram_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_bram_bust.webp",
+      "accentHex": "#8C6239",
       "greetingsByTime": {
         "DAY": "Di barat ada Relung Lumut penuh kayu lapuk—tempat kumbang tanduk dan isopod mengurai serasah hutan.",
         "DUSK": "Kayu lapuk menyimpan kelembapan lama. Kalau ada kumbang Uncommon, bawalah kepadaku untuk memperluas rak terarium!",
         "NIGHT": "Kumbang tanduk Kabuto sering lebih aktif saat gelap turun di balik kulit kayu."
       },
+      "greetingsMetaByTime": {
+        "DAY": { "emotion": "WARM", "emote": "IDEA", "posture": "PROUD_SWELL" },
+        "DUSK": { "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" },
+        "NIGHT": { "emotion": "SERIOUS", "emote": "NONE", "posture": "LEAN_SERIOUS" }
+      },
       "darmawanReactions": {
         "REJECTED": "Kakek Ardi pasti tersenyum di sana! Karena kau menolak memajang serangga mati di galeri, seluruh kayu terarium ini terasa lebih bernyawa.",
         "ACCEPTED": "Hmm... kaca bingkai milik Darmawan tidak punya sirkulasi napas seperti terarium kita. Pastikan kau menebusnya sebelum sidang Balai Kota selesai."
+      },
+      "darmawanReactionsMeta": {
+        "REJECTED": { "emotion": "PROUD", "emote": "HEART", "posture": "PROUD_SWELL" },
+        "ACCEPTED": { "emotion": "WORRIED", "emote": "SWEAT", "posture": "TREMBLE_DROOP" }
+      },
+      "deepProfile": {
+        "personality": "Pendiam, teliti pada kayu dan kaca, kadang tampak galak padahal sangat penyayang pada makhluk kecil.",
+        "backstory": "Pak Bram merancang seluruh rangka besi dan kaca konservatori Kakek Ardi 30 tahun lalu, namun sempat berhenti memahat karena radang sendi.",
+        "memoryWithArdi": "Ardi dan aku sering berdebat semalaman soal kemiringan ventilasi atap kaca hanya demi memberi embun tepat 75% untuk nimfa mantis.",
+        "favoriteSpeciesId": "MSH_03",
+        "favoriteLabel": "Kumbang Tanduk Kabuto",
+        "dailyChatter": [
+          { "text": "Kayu merbau tua yang lapuk bukan sampah—di sanalah larva kumbang bertahun-tahun mengubah batang mati menjadi tanah subur.", "emotion": "WARM", "emote": "IDEA", "posture": "PROUD_SWELL" },
+          { "text": "Tanganku memang tak sekuat dulu waktu memotong kaca, tapi melihat rak terarium terisi penuh lagi rasanya nyeri sendiku hilang separuh.", "emotion": "HAPPY", "emote": "HEART", "posture": "IDLE_BREATH" },
+          { "text": "Darmawan dulu pernah datang ke bengkelku meminta bingkai kaca kedap udara tanpa lubang napas. Langsung kutolak di depan pintu!", "emotion": "SERIOUS", "emote": "EXCLAIM", "posture": "LEAN_SERIOUS" }
+        ],
+        "showSpecimen": {
+          "favorite": { "text": "Ho! Kumbang Tanduk Kabuto yang gagah! Lihat kilau tanduknya—tandanya serasah hutan dan kelembapannya pas sempurna!", "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" },
+          "other": { "text": "Hmm, spesimen terawat baik. Perhatikan selalu suhu kayu dan embunnya agar ia tak perlu tertidur dorman.", "emotion": "WARM", "emote": "IDEA", "posture": "IDLE_BREATH" }
+        },
+        "heartEvents": [
+          {
+            "eventId": "BRAM_HEART_1",
+            "minTrust": 1,
+            "title": "Bekas Pahatan di Rak Pertama",
+            "pages": [
+              { "text": "Pernahkah kau lihat ukiran kecil huruf 'A & B' di sudut meja kaca konservatori? Itu kami pahat pada hari atap kaca selesai dipasang.", "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" },
+              { "text": "Setelah kakekmu tiada, kututup kunci bengkel hampir empat tahun karena kupikir tak ada lagi yang peduli pada pengurai kecil di bawah lumut.", "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 70
+          },
+          {
+            "eventId": "BRAM_HEART_2",
+            "minTrust": 3,
+            "title": "Estafet Kunci Kaca Tua",
+            "pages": [
+              { "text": "Hari ini tangan tuaku akhirnya berani memegang kaca patri lagi. Aku sedang menyiapkan pola kaca cadangan agar kelak anak cucu kita punya rumah kaca kedua!", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" },
+              { "text": "Kalau kau menemukan spesimen besar lagi, jangan ragu bawa kemari. Selama aku masih bernapas, takkan kubiarkan lembah ini kehilangan tempat berteduh.", "emotion": "PROUD", "emote": "HEART", "posture": "PROUD_SWELL" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 130
+          }
+        ]
       }
     },
     "NPC_mira": {
       "displayName": "Dr. Mira Halim",
       "role": "Peneliti Ekologi Muda",
       "portraitPath": "res://assets/sprites/characters/NPC_mira_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_mira_bust.webp",
+      "accentHex": "#3E7C59",
       "greetingsByTime": {
         "DAY": "Punggung Anggrek di utara rumah Belalang Anggrek—spesies indikator yang hanya muncul subur jika ekosistem pulih >= 80%!",
         "DUSK": "Perhatikan kelembapan terarium Belalang Anggrek (70–85% RH) agar proses ganti kulit nimfa lancar.",
         "NIGHT": "Saat malam di Rawa Lentera selatan, sinyal cahaya Kunang-kunang Sinkron (Pteroptyx malaccae) bisa diamati dengan jelas."
       },
+      "greetingsMetaByTime": {
+        "DAY": { "emotion": "EXCITED", "emote": "IDEA", "posture": "EXCITED_DOUBLE_HOP" },
+        "DUSK": { "emotion": "SERIOUS", "emote": "EXCLAIM", "posture": "LEAN_SERIOUS" },
+        "NIGHT": { "emotion": "HAPPY", "emote": "SPARKLE", "posture": "IDLE_BREATH" }
+      },
       "darmawanReactions": {
         "REJECTED": "Penolakanmu memperkuat posisi kita di depan Dewan Kota! Laporan ekologi seluruh lima bioma meningkat pesat dan semua warga memercayaimu.",
         "ACCEPTED": "Aku kecewa melihat spesimen konservasi pindah ke koleksi pribadi Darmawan... Tapi kita masih punya kesempatan membuktikan nilai hidup Orchid Mantis di puncak!"
+      },
+      "darmawanReactionsMeta": {
+        "REJECTED": { "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" },
+        "ACCEPTED": { "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" }
+      },
+      "deepProfile": {
+        "personality": "Cerdas, sedikit perfeksionis di depan berkas penelitian, tetapi hatinya berbinar seperti anak kecil begitu membahas Orchid Mantis.",
+        "backstory": "Lulusan biologi kota yang menolak tawaran gaji lab farmasi demi melanjutkan riset indikator ekologi Kakek Ardi di Lembah Kabut.",
+        "memoryWithArdi": "Saat aku masih mahasiswi magang yang canggung, Kakek Ardi membiarkanku memegang spesimen Orchid Mantis pertama dengan catatan: 'Jangan hanya ukur—rasakan napasnya.'",
+        "favoriteSpeciesId": "ORC_01",
+        "favoriteLabel": "Belalang Anggrek",
+        "dailyChatter": [
+          { "text": "Tahukah kamu? Belalang Anggrek tidak mengejar mangsa—ia menari pelan meniru kelopak bunga yang bergoyang tertiup angin pagi.", "emotion": "EXCITED", "emote": "IDEA", "posture": "JOY_HOP" },
+          { "text": "Laporan keuangan Dewan Kota lagi-lagi menekan hibah riset kami... Rasanya berat melawan modal beton hanya bermodalkan buku catatan.", "emotion": "WORRIED", "emote": "SWEAT", "posture": "TREMBLE_DROOP" },
+          { "text": "Eh, maaf kalau kaca mataku sedikit berdebu! Tadi aku terlalu dekat mengamati pergantian kulit nimfa di balik daun.", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "IDLE_BREATH" }
+        ],
+        "showSpecimen": {
+          "favorite": { "text": "Ya ampun—Hymenopus coronatus!! Lihat simetri lobus kakinya yang bak kelopak mawar muda! Ini bukti riset terindah sepanjang tahun!", "emotion": "EXCITED", "emote": "HEART", "posture": "EXCITED_DOUBLE_HOP" },
+          "other": { "text": "Menarik sekali! Data morfologi dan kemurniannya bagus—semakin banyak data sehat seperti ini, semakin kuat argumen kita di Balai Kota.", "emotion": "HAPPY", "emote": "IDEA", "posture": "JOY_HOP" }
+        },
+        "heartEvents": [
+          {
+            "eventId": "MIRA_HEART_1",
+            "minTrust": 1,
+            "title": "Di Balik Kacamata & Keraguan Riset",
+            "pages": [
+              { "text": "Orang tuaku di kota masih bertanya-tanya setiap bulan: 'Mira, kapan pulang bekerja di perusahaan besar daripada tinggal di pos lembap itu?'", "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" },
+              { "text": "Tapi saat melihatmu merawat tiap telur hingga bermetamorfosis tanpa membiarkan satu pun mati sia-sia... aku sadar pilihan hidupku di lembah ini benar.", "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 80
+          },
+          {
+            "eventId": "MIRA_HEART_2",
+            "minTrust": 3,
+            "title": "Catatan Margin Buku Hijau",
+            "pages": [
+              { "text": "Semalam aku menemukan catatan kaki Kakek Ardi di buku referensi lamaku—ternyata beliau selalu menulis nama asisten dan cucunya di akhir tiap pengamatan.", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" },
+              { "text": "Nanti setelah sidang Balai Kota menang, mari terbitkan Atlas Serangga Lembah Kabut dengan namamu sebagai rekan penulis utama!", "emotion": "EXCITED", "emote": "HEART", "posture": "EXCITED_DOUBLE_HOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 140
+          }
+        ]
       }
     },
     "NPC_darmawan": {
       "displayName": "Tuan Darmawan",
       "role": "Pengembang Properti & Kolektor Pribadi",
       "portraitPath": "res://assets/sprites/characters/NPC_darmawan_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_darmawan_bust.webp",
+      "accentHex": "#B8860B",
       "greetingsByTime": {
         "DAY": "Spesimen Rare dalam bingkai kaca bernilai tinggi di galeri kota. Tawaranku 4x lipat masih berlaku.",
         "DUSK": "Pikirkan baik-baik: dana renovasi cepat atau idealismemu menjaga lembah ini.",
         "NIGHT": "Bahkan malam hari pun kolektor bersedia membayar mahal untuk kilau serangga langka."
       },
+      "greetingsMetaByTime": {
+        "DAY": { "emotion": "PROUD", "emote": "SPARKLE", "posture": "PROUD_SWELL" },
+        "DUSK": { "emotion": "SERIOUS", "emote": "EXCLAIM", "posture": "LEAN_SERIOUS" },
+        "NIGHT": { "emotion": "SERIOUS", "emote": "NONE", "posture": "LEAN_SERIOUS" }
+      },
       "darmawanReactions": {
         "REJECTED": "Keras kepala persis seperti Kakek Ardi... Baiklah, kalau kau sanggup memekarkan Orchid Mantis hidup di sidang penutup, aku sendiri yang akan mengaku kalah.",
         "ACCEPTED": "Transaksi yang cerdas secara bisnis, anak muda. Namun entah mengapa melihat sayap terbungkam di dalam kaca membuatku teringat ucapan Kakekmu dulu..."
+      },
+      "darmawanReactionsMeta": {
+        "REJECTED": { "emotion": "SURPRISED", "emote": "EXCLAIM", "posture": "RECOIL_SHOCK" },
+        "ACCEPTED": { "emotion": "WORRIED", "emote": "QUESTION", "posture": "IDLE_BREATH" }
+      },
+      "deepProfile": {
+        "personality": "Kaku, pragmatis, dan terobsesi mengawetkan hal indah agar tidak hilang ditelan waktu—akibat trauma kehilangan masa lalu.",
+        "backstory": "Sahabat sekaligus rival klub alam Kakek Ardi saat muda; setelah museum botani kecil keluarganya bangkrut terbakar, ia percaya hanya bingkai kaca mahal yang bisa menjaga keindahan selamanya.",
+        "memoryWithArdi": "Ardi pernah menang taruhan masa muda melawanku soal kumbang daun—hingga kini jam saku emas ini masih menyimpan foto klub kami berdua.",
+        "favoriteSpeciesId": "ORC_02",
+        "favoriteLabel": "Kupu-kupu Daun Kering",
+        "dailyChatter": [
+          { "text": "Kau kira aku membenci alam? Keliru. Aku membenci kenyataan bahwa bunga dan sayap yang kupuja selalu layu terlalu cepat!", "emotion": "SERIOUS", "emote": "EXCLAIM", "posture": "LEAN_SERIOUS" },
+          { "text": "Jam saku emas ini hadiah ayahku sebelum galeri kota kami disita bank... Kadang kupikir kakekmu beruntung tak perlu mengerti angka neraca.", "emotion": "WORRIED", "emote": "SWEAT", "posture": "IDLE_BREATH" },
+          { "text": "Buktikan saja jika konservasi hidup memang bisa bertahan tanpa investor beton. Aku... bersedia melihat hasilnya dari dekat.", "emotion": "PROUD", "emote": "QUESTION", "posture": "PROUD_SWELL" }
+        ],
+        "showSpecimen": {
+          "favorite": { "text": "...Kallima paralekta! Kupu-kupu Daun Kering... Mengapa sayap hidupnya berkilau safir jauh lebih indah daripada koleksi awetanku di rumah?!", "emotion": "SURPRISED", "emote": "EXCLAIM", "posture": "RECOIL_SHOCK" },
+          "other": { "text": "Hmm. Spesimen hidup yang cukup terawat. Terus terang, melihatnya bergerak bebas sedikit mengganggu teori galeriku.", "emotion": "SERIOUS", "emote": "QUESTION", "posture": "LEAN_SERIOUS" }
+        },
+        "heartEvents": [
+          {
+            "eventId": "DARMAWAN_HEART_1",
+            "minTrust": 1,
+            "title": "Foto Pudar di Balik Jam Saku",
+            "pages": [
+              { "text": "Kau melihat jam saku ini terus? Di balik tutupnya tidak hanya ada jarum emas—ada potret usang diriku dan Ardi berpose di depan rumah kaca yang baru berdiri.", "emotion": "WORRIED", "emote": "QUESTION", "posture": "IDLE_BREATH" },
+              { "text": "Saat aku kehilangan segalanya dan beralih ke bisnis properti, Ardi menolak menjual sayap awetan bersamaku. Sejak itu... kuanggap ia naif. Atau mungkin akulah yang penakut.", "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 90
+          },
+          {
+            "eventId": "DARMAWAN_HEART_2",
+            "minTrust": 3,
+            "title": "Bingkai Kaca yang Dibuka",
+            "pages": [
+              { "text": "Malam tadi kupandangi koleksi bingkai kacaku di rumah besar... sunyi sekali. Tak ada satu pun yang bernapas atau menari menembus cahaya seperti di kebunmu.", "emotion": "WARM", "emote": "SPARKLE", "posture": "IDLE_BREATH" },
+              { "text": "Apapun keputusan akhir Dewan Kota nanti, tolong izinkan aku sesekali duduk di bangku konservatori Ardi—sekadar mendengar kepak sayap yang hidup.", "emotion": "HAPPY", "emote": "HEART", "posture": "PROUD_SWELL" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 150
+          }
+        ]
       }
     },
     "NPC_laksmi": {
       "displayName": "Nenek Laksmi",
       "role": "Penjaga Rawa Lentera & Penenun Sutra",
       "portraitPath": "res://assets/sprites/characters/NPC_laksmi_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_laksmi_bust.webp",
+      "accentHex": "#207A8E",
       "greetingsByTime": {
         "DAY": "Siang hari rawa tampak tenang, nak—tetapi benang kehidupan sejati di sini menunggu senja tiba.",
         "DUSK": "Sebentar lagi malam turun. Perhatikan kelip hijau lembut dari balik rumpun teratai rawa!",
         "NIGHT": "Nah, di saat malam inilah Kunang-kunang Sinkron (Pteroptyx malaccae) menari menyatukan cahaya."
       },
+      "greetingsMetaByTime": {
+        "DAY": { "emotion": "WARM", "emote": "NONE", "posture": "IDLE_BREATH" },
+        "DUSK": { "emotion": "HAPPY", "emote": "IDEA", "posture": "IDLE_BREATH" },
+        "NIGHT": { "emotion": "EXCITED", "emote": "SPARKLE", "posture": "JOY_HOP" }
+      },
       "darmawanReactions": {
         "REJECTED": "Rawa lentera ikut bernapas lega mendengar pilihanmu, cucuku. Cahaya kunang-kunang takkan pernah bisa dibeli oleh jam saku emas.",
         "ACCEPTED": "Uang bisa membeli lampu kaca, tapi tak bisa menenun kembali kilau rawa yang meredup. Tebuslah kesilapan itu demi Orchid Mantis!"
+      },
+      "darmawanReactionsMeta": {
+        "REJECTED": { "emotion": "HAPPY", "emote": "HEART", "posture": "JOY_HOP" },
+        "ACCEPTED": { "emotion": "SAD", "emote": "SWEAT", "posture": "TREMBLE_DROOP" }
+      },
+      "deepProfile": {
+        "personality": "Tenang, puitis seperti angin senja, bijaksana membaca irama alam dan hati anak muda.",
+        "backstory": "Penenun kain sutra alam yang menjaga dermaga Rawa Lentera selama empat puluh musim hujan, mewarisi lagu pengantar kunang-kunang dari mendiang suaminya.",
+        "memoryWithArdi": "Dulu setiap gerhana dan malam purnama, Ardi duduk diam bersamaku menghitung jeda kilau Pteroptyx sambil minum teh jahe hangat.",
+        "favoriteSpeciesId": "MRS_01",
+        "favoriteLabel": "Kunang-kunang Sinkron",
+        "dailyChatter": [
+          { "text": "Orang terburu-buru selalu mengira malam gelap itu menakutkan. Padahal tanpa gelap, cahaya kunang-kunang takkan pernah belajar saling menyapa.", "emotion": "WARM", "emote": "SPARKLE", "posture": "IDLE_BREATH" },
+          { "text": "Benang sutra terkuat lahir dari ulat dan kepompong yang tidak dipaksa tergesa-gesa keluar sebelum waktunya.", "emotion": "HAPPY", "emote": "IDEA", "posture": "IDLE_BREATH" },
+          { "text": "Saat kabut rawa menebal, lentera di tanganku ini terasa ringan kalau melihat masih ada penjelajah muda yang mau mengendap pelan.", "emotion": "WARM", "emote": "HEART", "posture": "JOY_HOP" }
+        ],
+        "showSpecimen": {
+          "favorite": { "text": "Oalah, anak cucu... cahaya Kunang-kunang Sinkronmu hangat sekali! Lihat bagaimana lenteraku ikut memantulkan kedip emasnya!", "emotion": "EXCITED", "emote": "HEART", "posture": "EXCITED_DOUBLE_HOP" },
+          "other": { "text": "Cantik sekali, nak. Rawatlah ia dengan embun sejuk sebagaimana alam merawat rawa di sini.", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "IDLE_BREATH" }
+        },
+        "heartEvents": [
+          {
+            "eventId": "LAKSMI_HEART_1",
+            "minTrust": 1,
+            "title": "Lentera Dermaga Empat Puluh Musim",
+            "pages": [
+              { "text": "Tahukah kau mengapa lentera hijau ini selalu kunyalakan tiap senja di dermaga kayu, meski tak ada perahu yang merapat lagi?", "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" },
+              { "text": "Suamiku dulu takut para penyerbuk malam tersesat saat pepohonan rawa ditebangi. Kini cahaya kunang-kunang yang kau pulihkan jauh lebih terang dari lenteraku.", "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 75
+          },
+          {
+            "eventId": "LAKSMI_HEART_2",
+            "minTrust": 3,
+            "title": "Selendang Cahaya untuk Rumah Kaca",
+            "pages": [
+              { "text": "Selama seminggu terakhir aku menenun selembar sutra teratai bermotif sayap kupu-kupu untuk digantung di konser epilog Lembah Kabut nanti.", "emotion": "PROUD", "emote": "MUSIC", "posture": "PROUD_SWELL" },
+              { "text": "Kakek Ardi pasti bahagia tahu cucunya tidak cuma memelihara serangga—melainkan menyambungkan kembali benang cinta warga lembah.", "emotion": "HAPPY", "emote": "HEART", "posture": "JOY_HOP" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 135
+          }
+        ]
       }
     },
     "NPC_raka": {
       "displayName": "Raka Pratama",
       "role": "Fotografer Ekspedisi Kanopi",
       "portraitPath": "res://assets/sprites/characters/NPC_raka_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_raka_bust.webp",
+      "accentHex": "#5C8D4A",
       "greetingsByTime": {
         "DAY": "Sinar matahari miring di Kanopi Damar ini memantulkan kilau hijau metalik Kumbang Permata! Siap berburu foto?",
         "DUSK": "Kabut damar mulai turun, tapi predator daun seperti Belalang Ranting masih mengintai tenang.",
         "NIGHT": "Lampu pijar kamera kusimpan dulu malam ini—jangan ganggu serangga kanopi yang sedang istirahat!"
       },
+      "greetingsMetaByTime": {
+        "DAY": { "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" },
+        "DUSK": { "emotion": "SERIOUS", "emote": "IDEA", "posture": "LEAN_SERIOUS" },
+        "NIGHT": { "emotion": "WORRIED", "emote": "MUSIC", "posture": "IDLE_BREATH" }
+      },
       "darmawanReactions": {
         "REJECTED": "Luar biasa! Kabar penolakanmu terhadap Darmawan tersebar sampai pos kanopi—aku siap memotret bukti akhir keanekaragaman hayati kita!",
         "ACCEPTED": "Foto dokumentasiku di kanopi tetap menunggu bukti hidupmu... Tunjukkan pada Darmawan apa arti konservasi sejati di Babak IV!"
+      },
+      "darmawanReactionsMeta": {
+        "REJECTED": { "emotion": "EXCITED", "emote": "EXCLAIM", "posture": "EXCITED_DOUBLE_HOP" },
+        "ACCEPTED": { "emotion": "SERIOUS", "emote": "SWEAT", "posture": "LEAN_SERIOUS" }
+      },
+      "deepProfile": {
+        "personality": "Antusias, petualang ekspresif, dulu ceroboh mengejar kecepatan namun belajar menghargai ketenangan lewat fotografi makro.",
+        "backstory": "Mantan fotografer berita cepat kota yang mengalami kelelahan mental hingga menemukan kedamaian memotret kumbang dan belalang ranting di puncak Kanopi Damar.",
+        "memoryWithArdi": "Tiga tahun lalu Kakek Ardi meminjamkanku lensa makro tuanya dan berpesan: 'Kalau langkahmu ribut, seluruh tajuk damar hanya terlihat seperti daun biasa.'",
+        "favoriteSpeciesId": "AMB_01",
+        "favoriteLabel": "Kumbang Permata Zamrud",
+        "dailyChatter": [
+          { "text": "Lihat sudut cahaya jam sepuluh pagi di Kanopi Damar—kilau metalik Kumbang Permata memantulkan tujuh spektrum hijau tanpa perlu filter kamera!", "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" },
+          { "text": "Dulu tanganku gemetar setiap mengendap. Sekarang aku bisa menunggu belalang ranting bergoyang hampir setengah jam hanya demi satu jepretan!", "emotion": "HAPPY", "emote": "MUSIC", "posture": "JOY_HOP" },
+          { "text": "Kalau kau ingin menjaring serangga puncak kanopi tanpa membuatnya panik, cobalah aktifkan mode mengendap sebelum melangkah ke tajuk!", "emotion": "WARM", "emote": "IDEA", "posture": "IDLE_BREATH" }
+        ],
+        "showSpecimen": {
+          "favorite": { "text": "WHOA!! Kumbang Permata Zamrud!! Tahan posisi itu sebentar—kilau karapasnya memantulkan cahaya matahari secara alami! Jepretan impian!", "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" },
+          "other": { "text": "Keren banget! Detil antena dan kakinya tajam sekali—kapan-kapan harus kita dokumentasikan di Album Ekspedisi Lembah!", "emotion": "HAPPY", "emote": "EXCLAIM", "posture": "JOY_HOP" }
+        },
+        "heartEvents": [
+          {
+            "eventId": "RAKA_HEART_1",
+            "minTrust": 1,
+            "title": "Lensa Retak di Kanopi Damar",
+            "pages": [
+              { "text": "Dulu di redaksi berita kota, semua harus instan—kejar tenggat, kejar sensasi. Aku bahkan tak pernah memperhatikan sekuntum anggrek liar di pinggir jalan.", "emotion": "WORRIED", "emote": "SWEAT", "posture": "TREMBLE_DROOP" },
+              { "text": "Saat tersesat hujan di lembah ini, Kakek Ardi memberiku sup hangat dan menunjukkan seekor Belalang Ranting di ranting sebelah bahuku. Di sanalah mataku terbuka kembali.", "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 85
+          },
+          {
+            "eventId": "RAKA_HEART_2",
+            "minTrust": 3,
+            "title": "Pameran Foto Kehidupan Kecil",
+            "pages": [
+              { "text": "Aku sedang menyiapkan pameran foto mini berisi seluruh makhluk mikro lembah untuk ditayangkan di papan kota saat sidang Dewan nanti!", "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" },
+              { "text": "Berkat kerja kerasmu merawat spesimen dan membuktikan kelestariannya, foto-foto ini punya akhir cerita yang paling bahagia.", "emotion": "PROUD", "emote": "HEART", "posture": "PROUD_SWELL" }
+            ],
+            "trustReward": 1,
+            "coinsReward": 145
+          }
+        ]
+      }
+    }
+  },
+  "castProfiles": {
+    "Player_naturalist": {
+      "displayName": "Penjaga Lembah",
+      "role": "Protagonis Naturalis & Cucu Kakek Ardi",
+      "portraitPath": "res://assets/sprites/characters/Player_naturalist_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/Player_naturalist_bust.webp",
+      "accentHex": "#5B2BD6"
+    },
+    "NPC_ardi": {
+      "displayName": "Kakek Ardi",
+      "role": "Pendiri Konservatori Lembah Kabut",
+      "portraitPath": "res://assets/sprites/characters/NPC_ardi_cutout.webp",
+      "bustPortraitPath": "res://assets/sprites/characters/NPC_ardi_bust.webp",
+      "accentHex": "#7B5E42",
+      "deepProfile": {
+        "personality": "Hangat, penuh rasa ingin tahu, dan percaya bahwa melambat sejenak membuat manusia mampu melihat keajaiban mikro alam.",
+        "backstory": "Mendirikan rumah kaca Lembah Kabut 35 tahun lalu untuk menangkarkan spesies asli Nusantara tanpa sistem pajangan mati.",
+        "memoryWithArdi": "Kunci kuningan di meja kerjamu dan kapsul ooteka Orchid Mantis adalah warisan harapan terakhirnya kepadamu."
       }
     }
   }

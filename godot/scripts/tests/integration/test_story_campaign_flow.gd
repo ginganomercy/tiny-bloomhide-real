@@ -97,7 +97,7 @@ func _init() -> void:
 	# 6. Verify Journal displays Sanctuary + 7 diaries cleanly
 	var jrn := ow.find_child("StoryJournalModal", true, false) as PanelContainer
 	jrn.open_modal(gs, "DIARY")
-	_assert_true(jrn.visible and jrn.body_vbox.get_child_count() == 7, "StoryJournalModal renders all 7 unlocked diaries")
+	_assert_true(jrn.visible and jrn.body_vbox.get_child_count() == 8, "StoryJournalModal renders Kakek Ardi banner + all 7 unlocked diaries")
 	jrn.close_modal()
 	ow.queue_free()
 	await process_frame

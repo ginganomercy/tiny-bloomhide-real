@@ -8,13 +8,18 @@ signal prologue_finished(choice_id: String)
 
 const BotanicalTheme = preload("res://scripts/ui/BotanicalTheme.gd")
 const UiNavStyleHelper = preload("res://scripts/ui/UiNavStyleHelper.gd")
+const OrderShopPresenter = preload("res://scripts/scenes/breeding/OrderShopPresenter.gd")
+const PortraitChoreographer = preload("res://scripts/ui/PortraitChoreographer.gd")
 
 var _gs: Node = null
 var _slides: Array = []
 var _choices: Array = []
 var _slide_idx: int = 0
 var _is_replay: bool = false
+var _portrait_shader_mat: ShaderMaterial = null
+var _blink_state: Dictionary = {"timer": 2.9, "blinking": false}
 
+@onready var speaker_portrait: TextureRect = get_node_or_null("%PrologueSpeakerPortrait") as TextureRect
 @onready var progress_label: Label = %PrologueProgressLabel
 @onready var speaker_label: Label = %PrologueSpeakerLabel
 @onready var headline_label: Label = %PrologueHeadlineLabel
@@ -30,6 +35,11 @@ func _ready() -> void:
 		skip_btn.pressed.connect(_on_skip_pressed)
 	if is_instance_valid(next_btn) and not next_btn.pressed.is_connected(_on_next_pressed):
 		next_btn.pressed.connect(_on_next_pressed)
+
+
+func _process(delta: float) -> void:
+	if visible:
+		PortraitChoreographer.step_blink(_portrait_shader_mat, _blink_state, delta)
 
 
 ## Opens the Prologue cutscene from campaign_story.json slides (starting at slide 0).
@@ -65,6 +75,12 @@ func _render_current_slide() -> void:
 		progress_label.text = "PROLOG KISAH · %d / %d" % [_slide_idx + 1, total]
 	if is_instance_valid(speaker_label):
 		speaker_label.text = str(slide.get("speaker", "Narasi")).to_upper()
+	_update_speaker_portrait(
+		str(slide.get("speaker", "")),
+		str(slide.get("emotion", "NEUTRAL")),
+		str(slide.get("emote", "NONE")),
+		str(slide.get("posture", "IDLE_BREATH"))
+	)
 	if is_instance_valid(headline_label):
 		headline_label.text = str(slide.get("headline", ""))
 	if is_instance_valid(body_label):
@@ -93,6 +109,35 @@ func _render_current_slide() -> void:
 	if is_instance_valid(next_btn):
 		next_btn.visible = (not is_last_slide) or _is_replay or _choices.is_empty()
 		next_btn.text = "Tutup Putar Ulang" if (is_last_slide and _is_replay) else ("Mulai Hari 1 →" if is_last_slide else "Lanjutkan Kisah →")
+
+
+func _update_speaker_portrait(
+	speaker_name: String,
+	emotion: String = "NEUTRAL",
+	emote: String = "NONE",
+	posture: String = "IDLE_BREATH"
+) -> void:
+	if not is_instance_valid(speaker_portrait):
+		return
+	var lower: String = speaker_name.to_lower()
+	var cast_id := "Player_naturalist"
+	if lower.contains("sekar"):
+		cast_id = "NPC_sekar"
+	elif lower.contains("darmawan"):
+		cast_id = "NPC_darmawan"
+	elif lower.contains("ardi"):
+		cast_id = "NPC_ardi"
+	var tex: Texture2D = PortraitChoreographer.resolve_expression_texture(cast_id, emotion)
+	if tex == null:
+		tex = OrderShopPresenter.resolve_portrait_texture(cast_id)
+	if tex == null:
+		tex = OrderShopPresenter.resolve_portrait_texture("Player_naturalist")
+	speaker_portrait.texture = tex
+	speaker_portrait.visible = (tex != null)
+	if speaker_portrait.visible:
+		_portrait_shader_mat = PortraitChoreographer.apply_live_portrait_shader(speaker_portrait, emotion, "#7B5E42", false, 0.4)
+		PortraitChoreographer.spawn_emote_bubble(self, speaker_portrait, emote, false)
+		PortraitChoreographer.play_posture(self, speaker_portrait, posture)
 
 
 func _on_next_pressed() -> void:

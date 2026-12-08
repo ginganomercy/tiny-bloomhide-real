@@ -37,22 +37,27 @@ static func apply_shader_motion_profile(
 	lifecycle_stage: String
 ) -> void:
 	shader_mat.set_shader_parameter("phase_offset", randf() * TAU)
+	shader_mat.set_shader_parameter("wing_beat_hz", 0.0)
+	shader_mat.set_shader_parameter("peristalsis_mix", 0.0)
+	shader_mat.set_shader_parameter("reaction_shake", 0.0)
 	if behavior == "STATIONARY_STAGE":
 		shader_mat.set_shader_parameter("motion_profile", 0)
 		shader_mat.set_shader_parameter("sway_amp_rad", 0.008 if lifecycle_stage == "PUPA" else 0.004)
 		shader_mat.set_shader_parameter("speed_hz", 0.40)
 	elif behavior == "FLYER_GLIDE":
 		shader_mat.set_shader_parameter("motion_profile", 1)
-		shader_mat.set_shader_parameter("sway_amp_rad", 0.022 if species_id == "MRS_01" else 0.036)
-		shader_mat.set_shader_parameter("speed_hz", 1.25 if species_id == "MRS_01" else 0.85)
+		shader_mat.set_shader_parameter("sway_amp_rad", 0.024 if species_id == "MRS_01" else 0.036)
+		var base_hz: float = 1.65 if species_id in ["MRS_02", "MDW_03"] else (1.25 if species_id == "MRS_01" else 0.85)
+		shader_mat.set_shader_parameter("speed_hz", base_hz)
 	elif behavior == "AMBUSH_STALKER":
 		shader_mat.set_shader_parameter("motion_profile", 2)
-		shader_mat.set_shader_parameter("sway_amp_rad", 0.030)
-		shader_mat.set_shader_parameter("speed_hz", 0.45)
+		shader_mat.set_shader_parameter("sway_amp_rad", 0.032)
+		shader_mat.set_shader_parameter("speed_hz", 0.48)
 	else:
 		shader_mat.set_shader_parameter("motion_profile", 3)
-		shader_mat.set_shader_parameter("sway_amp_rad", 0.020)
-		shader_mat.set_shader_parameter("speed_hz", 0.58)
+		shader_mat.set_shader_parameter("sway_amp_rad", 0.022 if lifecycle_stage == "JUVENILE" else 0.020)
+		shader_mat.set_shader_parameter("speed_hz", 0.72 if lifecycle_stage == "JUVENILE" else 0.58)
+		shader_mat.set_shader_parameter("peristalsis_mix", 0.85 if lifecycle_stage == "JUVENILE" else 0.0)
 
 
 ## Builds the soft elliptical drop shadow polygon underneath the specimen.
@@ -138,6 +143,45 @@ static func build_animation_library(host: Node2D, behavior: String) -> Animation
 	patrol.track_insert_key(tr_p_rot, 0.42, 0.012)
 	patrol.track_insert_key(tr_p_rot, 0.84, -0.012)
 	lib.add_animation("patrol_step", patrol)
+
+	var sip := Animation.new()
+	sip.length = 1.10
+	sip.loop_mode = Animation.LOOP_LINEAR
+	var tr_sip_rot: int = sip.add_track(Animation.TYPE_VALUE)
+	sip.track_set_path(tr_sip_rot, NodePath("SlopeRoot/BodyPivot:rotation"))
+	sip.track_set_interpolation_type(tr_sip_rot, Animation.INTERPOLATION_CUBIC)
+	sip.track_insert_key(tr_sip_rot, 0.0, 0.0)
+	sip.track_insert_key(tr_sip_rot, 0.35, 0.085)
+	sip.track_insert_key(tr_sip_rot, 0.70, 0.035)
+	sip.track_insert_key(tr_sip_rot, 1.10, 0.0)
+	var tr_sip_pos: int = sip.add_track(Animation.TYPE_VALUE)
+	sip.track_set_path(tr_sip_pos, NodePath("SlopeRoot/BodyPivot:position"))
+	sip.track_insert_key(tr_sip_pos, 0.0, Vector2.ZERO)
+	sip.track_insert_key(tr_sip_pos, 0.35, Vector2(0.0, 3.0))
+	sip.track_insert_key(tr_sip_pos, 1.10, Vector2.ZERO)
+	lib.add_animation("nectar_sip", sip)
+
+	var tilt := Animation.new()
+	tilt.length = 0.65
+	tilt.loop_mode = Animation.LOOP_NONE
+	var tr_tilt_rot: int = tilt.add_track(Animation.TYPE_VALUE)
+	tilt.track_set_path(tr_tilt_rot, NodePath("SlopeRoot/BodyPivot:rotation"))
+	tilt.track_insert_key(tr_tilt_rot, 0.0, 0.0)
+	tilt.track_insert_key(tr_tilt_rot, 0.20, -0.105)
+	tilt.track_insert_key(tr_tilt_rot, 0.45, 0.075)
+	tilt.track_insert_key(tr_tilt_rot, 0.65, 0.0)
+	lib.add_animation("curious_tilt", tilt)
+
+	var mist := Animation.new()
+	mist.length = 0.50
+	mist.loop_mode = Animation.LOOP_NONE
+	var tr_mist_sc: int = mist.add_track(Animation.TYPE_VALUE)
+	mist.track_set_path(tr_mist_sc, NodePath("SlopeRoot/BodyPivot:scale"))
+	mist.track_insert_key(tr_mist_sc, 0.0, Vector2.ONE)
+	mist.track_insert_key(tr_mist_sc, 0.14, Vector2(0.92, 1.10))
+	mist.track_insert_key(tr_mist_sc, 0.30, Vector2(1.08, 0.94))
+	mist.track_insert_key(tr_mist_sc, 0.50, Vector2.ONE)
+	lib.add_animation("mist_shake", mist)
 
 	anim_player.add_animation_library("", lib)
 	anim_player.play("idle_breath")

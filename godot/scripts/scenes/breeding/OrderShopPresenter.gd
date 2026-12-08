@@ -10,7 +10,26 @@ const NPC_PORTRAITS := {
 	"NPC_laksmi": "res://assets/sprites/characters/NPC_laksmi_cutout.webp",
 	"NPC_raka": "res://assets/sprites/characters/NPC_raka_cutout.webp",
 	"NPC_darmawan": "res://assets/sprites/characters/NPC_darmawan_cutout.webp",
+	"Player_naturalist": "res://assets/sprites/characters/Player_naturalist_cutout.webp",
 }
+const NPC_BUST_PORTRAITS := {
+	"NPC_sekar": "res://assets/sprites/characters/NPC_sekar_bust.webp",
+	"NPC_bram": "res://assets/sprites/characters/NPC_bram_bust.webp",
+	"NPC_mira": "res://assets/sprites/characters/NPC_mira_bust.webp",
+	"NPC_laksmi": "res://assets/sprites/characters/NPC_laksmi_bust.webp",
+	"NPC_raka": "res://assets/sprites/characters/NPC_raka_bust.webp",
+	"NPC_darmawan": "res://assets/sprites/characters/NPC_darmawan_bust.webp",
+	"Player_naturalist": "res://assets/sprites/characters/Player_naturalist_bust.webp",
+}
+
+
+## Resolves crisp Bust-Up portrait texture first, falling back cleanly to cutout when bust is absent.
+static func resolve_portrait_texture(npc_id: String) -> Texture2D:
+	for map_dict in [NPC_BUST_PORTRAITS, NPC_PORTRAITS]:
+		var p_path: String = str((map_dict as Dictionary).get(npc_id, ""))
+		if not p_path.is_empty() and ResourceLoader.exists(p_path):
+			return load(p_path) as Texture2D
+	return null
 
 
 ## Refreshes Story Chapter (Acts I-IV) order UI, Tuan Darmawan panel, and regular order rows.
@@ -40,6 +59,9 @@ func refresh_shop(
 	darmawan_panel.visible = not dilemma.is_empty()
 	if not dilemma.is_empty():
 		darmawan_prompt_label.text = "\"%s\"" % str(dilemma.get("prompt", ""))
+		var d_portrait := darmawan_panel.find_child("DarmawanPortrait", true, false) as TextureRect
+		if is_instance_valid(d_portrait):
+			d_portrait.texture = resolve_portrait_texture("NPC_darmawan")
 		var d_ord := {"minRarity": "RARE", "requiredTags": [], "exactSpeciesId": null, "isNarrativeVip": true, "isDarmawanOffer": true}
 		populate_eligible_option_button(gs, darmawan_specimen_select, d_ord)
 
@@ -82,13 +104,11 @@ func _render_story_chapter(
 		story_dialogue_label.text = "Terima kasih telah menemani Bu Sekar, Pak Bram, Nenek Laksmi, Raka, dan Dr. Mira Halim membangkitkan kembali konservatori."
 		story_req_label.text = "Terus kembangkan genetika langka, penuhi pesanan reguler, & pulihkan seluruh bioma hingga 100%."
 		story_action_row.visible = false
-		npc_portrait.texture = null
+		npc_portrait.texture = resolve_portrait_texture("Player_naturalist")
 		return
 
 	story_action_row.visible = true
-	var p_path: String = str(NPC_PORTRAITS.get(str(ch.get("npcId", "NPC_sekar")), ""))
-	if not p_path.is_empty() and ResourceLoader.exists(p_path):
-		npc_portrait.texture = load(p_path) as Texture2D
+	npc_portrait.texture = resolve_portrait_texture(str(ch.get("npcId", "NPC_sekar")))
 
 	var act_title: String = gs.get_active_act_title() if gs.has_method("get_active_act_title") else "Babak Cerita"
 	story_headline_label.text = "%s · Hari %d · %s — %s" % [

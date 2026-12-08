@@ -62,6 +62,7 @@ var state_timer: float = 2.0
 var step_clock: float = 0.0
 var step_phase_b: bool = false
 var tap_spring: float = 0.0
+var reaction_shake: float = 0.0
 
 var air_perches: Array = []
 var current_perch_idx: int = 0
@@ -198,6 +199,11 @@ func set_pose(pose_key: String) -> void:
 ## Emits specimen_selected and triggers tactile squash-and-stretch plus behavior response.
 func trigger_tap_reaction() -> void:
 	specimen_selected.emit(instance_id)
+	trigger_care_reaction("PLAY_TAP")
+
+
+## Triggers species-calibrated physical/pose reactions to Mist, Feed, or Play taps.
+func trigger_care_reaction(reaction_type: String) -> void:
 	tap_spring = 1.25
 	var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(body_pivot, "scale", Vector2(1.15, 0.87), 0.10)
@@ -206,12 +212,35 @@ func trigger_tap_reaction() -> void:
 
 	if is_dormant:
 		return
-	if behavior == "AMBUSH_STALKER" and pose_textures.has("STRIKE_DISPLAY"):
-		set_pose("STRIKE_DISPLAY")
-		state = "PAUSE"
-		state_timer = 1.8
-	elif behavior == "FLYER_GLIDE" and state == "PERCHED":
-		state_timer = 0.05
+
+	var norm_type: String = reaction_type.strip_edges().to_upper()
+	if norm_type == "MIST":
+		reaction_shake = 1.15
+		if anim_player and anim_player.has_animation("mist_shake"):
+			anim_player.play("mist_shake")
+		if behavior == "FLYER_GLIDE" and state == "PERCHED":
+			state_timer = 0.12
+	elif norm_type == "FEED":
+		if anim_player and anim_player.has_animation("nectar_sip"):
+			anim_player.play("nectar_sip")
+		if behavior == "FLYER_GLIDE" and state == "PERCHED":
+			state = "NECTAR_SIP"
+			state_timer = 2.0
+		elif behavior != "FLYER_GLIDE" and behavior != "STATIONARY_STAGE":
+			state = "FORAGE_NIBBLE"
+			state_timer = 2.2
+	else:  # PLAY_TAP
+		if behavior == "AMBUSH_STALKER":
+			if pose_textures.has("STRIKE_DISPLAY"):
+				set_pose("STRIKE_DISPLAY")
+			elif anim_player and anim_player.has_animation("curious_tilt"):
+				anim_player.play("curious_tilt")
+			state = "PAUSE"
+			state_timer = 1.8
+		elif behavior == "FLYER_GLIDE" and (state == "PERCHED" or state == "NECTAR_SIP"):
+			state_timer = 0.05
+		elif anim_player and anim_player.has_animation("curious_tilt"):
+			anim_player.play("curious_tilt")
 
 
 func _process(delta: float) -> void:
@@ -223,6 +252,10 @@ func _process(delta: float) -> void:
 	if tap_spring > 0.0:
 		tap_spring = maxf(0.0, tap_spring - delta * 1.4)
 		shader_mat.set_shader_parameter("tap_spring", tap_spring)
+
+	if reaction_shake > 0.0:
+		reaction_shake = maxf(0.0, reaction_shake - delta * 2.2)
+		shader_mat.set_shader_parameter("reaction_shake", reaction_shake)
 
 	if species_id == "MRS_01" and firefly_light:
 		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.0038)

@@ -94,23 +94,39 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="SparkleLeft" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
-custom_minimum_size = Vector2(26, 26)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3_sparkles")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="HeroBust" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 92)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="EmblemRect" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
-custom_minimum_size = Vector2(62, 62)
+custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2_emblem")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="MiraBust" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 92)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SparkleRight" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
-custom_minimum_size = Vector2(26, 26)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("3_sparkles")

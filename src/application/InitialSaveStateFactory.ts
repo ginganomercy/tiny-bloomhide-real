@@ -36,6 +36,9 @@ export const DEFAULT_STORY_PROGRESS: StoryProgressSnapshot = {
   dialogueChoices: {},
   epilogueUnlocked: false,
   epilogueCompleted: false,
+  viewedHeartEvents: [],
+  dailyShownNpcs: [],
+  dailyChatterIdx: {},
 };
 
 export const INITIAL_CONSERVATION_ALIGNMENT = 10;

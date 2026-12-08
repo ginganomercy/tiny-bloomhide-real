@@ -10,6 +10,8 @@
     "sync:assets": "python scripts/pipeline/sync_godot_assets.py",
     "build:icons": "python scripts/pipeline/build_logo_assets.py",
     "build:pixel": "python scripts/pipeline/build_pixel_overworld_assets.py",
+    "build:portraits": "python scripts/pipeline/build_character_portraits.py",
+    "build:expressions": "python scripts/pipeline/build_character_expressions.py",
     "test:godot": "python scripts/run_godot_tests.py",
     "verify:all": "bun run sync:assets && bun run test && bun run test:godot",
     "build:windows": "powershell -Command \"& 'C:\\Tools\\Godot\\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --export-release 'Windows Desktop' ..\\dist\\TinyBloomhide.exe\"",

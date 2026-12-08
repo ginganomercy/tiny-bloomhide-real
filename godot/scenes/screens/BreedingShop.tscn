@@ -353,8 +353,9 @@ theme_override_constants/separation = 14
 
 [node name="NpcPortrait" type="TextureRect" parent="Margin/RootVBox/ShopPane/ShopVBox/StoryPanel/StoryHBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(128, 128)
+custom_minimum_size = Vector2(168, 196)
 layout_mode = 2
+size_flags_vertical = 4
 expand_mode = 1
 stretch_mode = 5
 
@@ -427,13 +428,30 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_subbox")
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="DarmawanTitleLabel" type="Label" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox"]
+[node name="DarmawanHeaderRow" type="HBoxContainer" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DarmawanPortrait" type="TextureRect" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox/DarmawanHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 96)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DarmawanTextVBox" type="VBoxContainer" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox/DarmawanHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="DarmawanTitleLabel" type="Label" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox/DarmawanHeaderRow/DarmawanTextVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.18, 0.14, 1)
 theme_override_font_sizes/font_size = 15
 text = "Dilema Moral · Tuan Darmawan (Kolektor Pribadi)"
 
-[node name="DarmawanPromptLabel" type="Label" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox"]
+[node name="DarmawanPromptLabel" type="Label" parent="Margin/RootVBox/ShopPane/ShopVBox/DarmawanPanel/DarmawanVBox/DarmawanHeaderRow/DarmawanTextVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.20, 0.14, 0.08, 1)

@@ -1,6 +1,6 @@
 # 📚 Indeks Dokumentasi & Panduan Repositori — *Tiny Bloomhide*
 
-Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–47).
+Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–64).
 
 ---
 
@@ -19,7 +19,7 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 
 ---
 
-## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–47*)
+## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–64*)
 
 | Sprint | Fokus & Modul | Status | Artefak Kunci | Verifikasi |
 |---|---|---|---|---|
@@ -68,6 +68,23 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 | **Sprint 45** | Implementasi Babak II–III: Diet Morph, Misi Malam Rawa Lentera & Dampak Dilema Darmawan | ✅ Selesai | `EconomyOrderService.gd`, `OrderSettlementService.ts`, `OrderShopPresenter.gd`, `overworld_dialogues.json` | `tests/domain/story-campaign.test.ts` |
 | **Sprint 46** | Klimaks Babak IV Kanopi/Anggrek & Selebrasi Epilog menuju Sanctuary Bebas | ✅ Selesai | `EpilogueModal.tscn`, `EpilogueModalController.gd`, `MASTER_GUARDIAN`, `OverworldHudController.gd` | `unit/test_story_campaign_service.gd` |
 | **Sprint 47** | Guardrail Flow Kampanye E2E, Simulasi Viewport `2400×1080` & Rilis `v1.1.0` | ✅ Selesai | `integration/test_story_campaign_flow.gd`, `test_layout_bounds.gd`, docs sync | `bun run verify:all` |
+| **Sprint 48** | Ilustrasi Karakter Penuh (*Bold-Ink Chibi*) & Anti-Overwrite Pipeline | ⏳ 3/5 Jadi *(2 blokir kuota)* | `NPC_laksmi`, `NPC_raka`, `Player_naturalist` `(896×1200 RGBA)` + guard `build_pixel_overworld_assets.py` | `bun run verify:all` |
+| **Sprint 49** | Pipeline Generator Potret *Bust-Up* (`*_bust.webp` `560×600`) & Manifest | ✅ Selesai | `build_character_portraits.py`, `overworld_dialogues.json` (`accentHex`, `castProfiles`) | `bun run build:portraits` |
+| **Sprint 50** | Stage Dialog Besar Gaya *Citampi Stories* di Overworld | ✅ Selesai | `InkDialogueBox.tscn` (`PortraitStage` `250×265`), `InkDialogueBoxController.gd` | `bun run verify:all` |
+| **Sprint 51** | Perbesaran Potret *Bust-Up* di Lab Cerita, Jurnal Warga, Prolog & Epilog | ✅ Selesai | `BreedingShop.tscn`, `OrderShopPresenter.gd`, `StoryJournalModal.*`, `PrologueModal.*`, `EpilogueModal.*` | `bun run verify:all` |
+| **Sprint 52** | Guardrail Potret, Stage Dialog `2400×1080` & Sinkronisasi Docs `v1.2.0` | ✅ Selesai | `tests/pipeline/character-portraits.test.ts`, `integration/test_dialogue_citampi_stage.gd`, `docs/` | `bun run verify:all` |
+| **Sprint 53** | Pipeline Hybrid Multi-Ekspresi (`40` *_expr_*.webp), Fallback Bust & `7` Ikon Emote | ✅ Selesai | `build_character_expressions.py`, `overworld_dialogues.json`, `campaign_story.json` (`emotion`/`emote`) | `bun run build:expressions` |
+| **Sprint 54** | Stage Portrait Hidup: Napas/Kedip Shader, Balon Emote & Koreografi Dialog | ✅ Selesai | `character_portrait_live.gdshader`, `PortraitChoreographer.gd`, `InkDialogueBox`, `Prologue`/`Epilogue` | `unit/test_character_expressions.gd` |
+| **Sprint 55** | State Machine Serangga Multi-Archetype & Reaksi Perawatan (`Mist`/`Feed`/`Tap`) | ✅ Selesai | `InsectFlightBehaviors.gd`, `InsectMotionController.gd`, `InsectCreature2D.gd`, `TerrariumSceneController.gd` | `unit/test_insect_motion_behaviors.gd` |
+| **Sprint 56** | Upgrade Shader Rig v2 (`wing_beat_hz`, `peristalsis_mix`) & Klip Animasi Terartikulasi | ✅ Selesai | `wingspan_creature_rig.gdshader`, `InsectRigBuilder.gd` (`nectar_sip`, `curious_tilt`, `mist_shake`) | `unit/test_shader_particles_budget.gd` |
+| **Sprint 57** | Critter Overworld Bergerak + Stealth-Startle & Live Rig di Atlas/Encounter Modal | ✅ Selesai | `OverworldCritterMotion.gd`, `OverworldWildCritter.gd`, `CatalogInspectorPresenter.gd`, `OverworldEncounterModalController.gd` | `unit/test_insect_motion_behaviors.gd` |
+| **Sprint 58** | Guardrail Ekspresi/Gerak, Verifikasi Penuh & Sinkronisasi Docs `v1.3.0` | ✅ Selesai | `expression-motion-schema.test.ts`, `unit/test_{character_expressions,insect_motion_behaviors}.gd`, `docs/` | `bun run verify:all` |
+| **Sprint 59** | Ilustrasi AI *Bold-Ink* Penuh (`NPC_darmawan` & `NPC_ardi`) + Kalibrasi Expression `v2` (`8/8` Cast) | ✅ Selesai | `NPC_{darmawan,ardi}_{cutout,bust}.webp`, `build_character_expressions.py`, `character-portraits.test.ts` | `bun run build:expressions` |
+| **Sprint 60** | Overhaul Sprite Pixel Chibi Native `32×48` Anti-Copy-Paste & Idle Breath Overworld | ✅ Selesai | `build_pixel_chibi_cast.py`, `build_pixel_overworld_assets.py`, `OverworldNpc2D.gd` (`HEART_READY`) | `pipeline/test_pixel_assets.gd` |
+| **Sprint 61** | Skema Kedalaman NPC (`deepProfile`, `Heart Events`, `Daily Chatter`) & Persistensi Save v2 | ✅ Selesai | `overworld_dialogues.json`, `StoryCampaignService.gd`, `GameStateService.gd`, `GameModels.ts` | `unit/test_npc_depth_and_pixel_chibi.gd` |
+| **Sprint 62** | Interaksi Dialog Mendalam: `Kisah Hati`, `Obrolan Warga` & `Tunjukkan Serangga` | ✅ Selesai | `DialogueBondingController.gd`, `InkDialogueBox.{tscn,gd}` (`SocialRow`) | `unit/test_npc_depth_and_pixel_chibi.gd` |
+| **Sprint 63** | Dossier Lengkap Warga di `StoryJournalModal` & Indikator `HEART_READY` Overworld | ✅ Selesai | `StoryJournalModalController.gd`, `OverworldWorldBuilder.gd` | `unit/test_npc_depth_and_pixel_chibi.gd` |
+| **Sprint 64** | Verifikasi Menyeluruh, Guardrail Piksel Unik & Sinkronisasi Docs `v1.4.0` | ✅ Selesai | `test_npc_depth_and_pixel_chibi.gd`, `npc-depth-and-pixel.test.ts`, `docs/` | `bun run verify:all` |
 
 ---
 
@@ -86,12 +103,12 @@ bun run verify:all
 ```
 
 ### Rilis Binary & Download
-- Rilis resmi dipublikasikan melalui `.github/workflows/release.yml` di [GitHub Releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases) dengan memicu tag `v*` (`git tag v1.1.0 && git push origin v1.1.0`) atau **Actions → Build & Publish Release Packages → Run workflow** (menghasilkan `TinyBloomhide.apk`, `TinyBloomhide.aab`, dan `TinyBloomhide-Windows-x86_64.zip`).
+- Rilis resmi dipublikasikan melalui `.github/workflows/release.yml` di [GitHub Releases](https://github.com/ginganomercy/tiny-bloomhide-real/releases) dengan memicu tag `v*` (`git tag v1.2.0 && git push origin v1.2.0`) atau **Actions → Build & Publish Release Packages → Run workflow** (menghasilkan `TinyBloomhide.apk`, `TinyBloomhide.aab`, dan `TinyBloomhide-Windows-x86_64.zip`).
 
 ### Dokumen Operasional (`docs/operations/`)
 - [github-actions-cicd-guide.md](operations/github-actions-cicd-guide.md) — Pipeline CI/CD GitHub Actions (Windows & Android APK/AAB terpisah) serta panduan sideloading Android.
 - [android-keystore-guide.md](operations/android-keystore-guide.md) — Pembuatan RSA keytool, konfigurasi CI/CD secrets, dan Google Play App Signing.
-- [release-checklist.md](operations/release-checklist.md) — Checklist rilis v1.1.0 (target sentuh 44px, Sensor Landscape Android, safe-area 20:9, anggaran WebP, Play Console).
+- [release-checklist.md](operations/release-checklist.md) — Checklist rilis v1.2.0 (target sentuh 44px, Sensor Landscape Android, safe-area 20:9, Citampi dialogue portrait stage, anggaran WebP, Play Console).
 
 ### Arsip Perencanaan (`docs/planning/`)
 - [sprint-plan.md](planning/sprint-plan.md), [sprint-plan-overworld-v2.md](planning/sprint-plan-overworld-v2.md), [sprint-22-motion-polish-plan.md](planning/sprint-22-motion-polish-plan.md)

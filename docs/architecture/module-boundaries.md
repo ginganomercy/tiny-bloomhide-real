@@ -19,6 +19,6 @@ flowchart TD
 2. **Data Single Source of Truth (`data/` → `godot/data/`):** Seluruh definisi spesies, rig anatomi, dan konfigurasi bioma berasal dari `data/*.xml` dan `data/*.json`, disinkronkan ke `godot/` lewat `bun run sync:assets` (`scripts/pipeline/sync_godot_assets.py`). Jangan mengedit file hasil sinkronisasi di `godot/data/` secara manual tanpa memperbarui sumbernya.
 3. **Domain Parity (`src/` vs `godot/`):** Logika deterministik pada `src/domain/` dan `src/application/` menjadi referensi matematika yang diverifikasi oleh suite TypeScript dan dicerminkan pada modul domain GDScript.
 4. **CI & Asset Tooling (`scripts/`):**
-   - `scripts/pipeline/`: Skrip aktif build & sinkronisasi aset (`sync_godot_assets.py`, `build_pixel_overworld_assets.py`, `build_logo_assets.py`).
+   - `scripts/pipeline/`: Skrip aktif build & sinkronisasi aset (`sync_godot_assets.py`, `build_character_portraits.py`, `build_character_expressions.py`, `build_pixel_overworld_assets.py`, `build_pixel_chibi_cast.py`, `build_logo_assets.py`).
    - `scripts/ci/`: Helper teruji untuk GitHub Actions (`configure_android_export.py`).
    - `scripts/tools/`: Utilitas offline & legacy preview server.

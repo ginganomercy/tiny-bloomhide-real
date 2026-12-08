@@ -52,13 +52,13 @@ game-dev/
 │   │   ├── screens/          # TitleScreen, OverworldWorld, TerrariumMain, CollectionCatalog, BreedingShop, FieldExpedition
 │   │   └── ui/               # MobileDPadOverlay, MobileSettingsModal, QuitConfirmModal, InkDialogueBox, OverworldEncounterModal
 │   ├── scripts/
-│   │   ├── entities/         # InsectCreature2D, InsectRigBuilder, InsectMotionController
-│   │   ├── overworld/        # OverworldController, PlayerOverworld2D, CircadianLighting2D, NPC/Critter/Portal
+│   │   ├── entities/         # InsectCreature2D, InsectRigBuilder, InsectMotionController, InsectFlightBehaviors
+│   │   ├── overworld/        # OverworldController, PlayerOverworld2D, CircadianLighting2D, NPC/Critter/Motion/Portal
 │   │   ├── scenes/           # Scene controllers & presenters ({title,terrarium,catalog,breeding,expedition}/)
 │   │   ├── services/         # Autoload Facades (GameStateService, AudioFeedbackService, MobileSafeAreaService) + domains/
-│   │   ├── tests/            # 23 Godot headless verification suites ({unit,integration,pipeline}/)
-│   │   └── ui/               # BotanicalTheme, UiNavStyleHelper & reusable modal/DPad controllers
-│   ├── shaders/              # wingspan_creature_rig.gdshader & wingspan_rarity.gdshader
+│   │   ├── tests/            # 29 Godot headless verification suites ({unit,integration,pipeline}/)
+│   │   └── ui/               # BotanicalTheme, PortraitChoreographer, UiNavStyleHelper & modal/DPad controllers
+│   ├── shaders/              # wingspan_creature_rig.gdshader, wingspan_rarity.gdshader, character_portrait_live.gdshader
 │   ├── data/                 # Synced runtime configs (terrarium_habitat.json, species_catalog.json, overworld_maps.json)
 │   └── assets/               # Synced WebP cutouts, pixel sheets, branding icons & backdrops
 ├── src/                      # Clean Architecture TypeScript simulation ({domain,application,infrastructure}/)
@@ -85,7 +85,7 @@ game-dev/
 # 1. Sinkronkan katalog XML, peta overworld, manifest & WebP sprites ke godot/
 bun run sync:assets
 
-# 2. Jalankan verifikasi penuh lokal (asset sync + 42 suite TypeScript [128 tests] + 23 suite Godot headless)
+# 2. Jalankan verifikasi penuh lokal (asset sync + 47 suite TypeScript + 29 suite Godot headless)
 bun run verify:all
 
 # 3. Jalankan unit test helper CI Python

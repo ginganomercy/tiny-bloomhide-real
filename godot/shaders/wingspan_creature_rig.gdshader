@@ -30,6 +30,9 @@ uniform float speed_hz : hint_range(0.1, 12.0) = 0.55;
 uniform float phase_offset : hint_range(0.0, 6.283185) = 0.0;
 uniform float tap_spring : hint_range(0.0, 1.5) = 0.0;
 uniform float flip_dir : hint_range(-1.0, 1.0) = 1.0;
+uniform float wing_beat_hz : hint_range(0.0, 24.0) = 0.0;
+uniform float peristalsis_mix : hint_range(0.0, 1.0) = 0.0;
+uniform float reaction_shake : hint_range(0.0, 1.5) = 0.0;
 
 uniform int rarity_mode : hint_range(0, 4) = 0; // 0=Common, 1=Uncommon, 2=Rare, 3=EpicPearl, 4=MythicIridescent
 uniform float light_angle : hint_range(0.0, 1.0) = 0.38;
@@ -48,10 +51,11 @@ void vertex() {
 		float gust = sin(t) * 0.65 + sin(t * 0.43 + 1.2) * 0.25;
 		offset.x += gust * sway_amp_rad * 22.0 * root_weight;
 	} else if (motion_profile == 1) {
-		// Smooth single-harmonic wing breath without frantic corner jitter
+		// Smooth wing breath + optional rapid hover flutter when wing_beat_hz > 0
 		float smooth_flap = sin(t);
 		float wing_zone = smoothstep(0.75, 0.12, UV.y);
-		offset.y -= smooth_flap * sway_amp_rad * 14.0 * wing_zone * (1.0 + tap_spring * 0.50);
+		float flutter = sin((TIME * max(wing_beat_hz, 0.5) * 6.283185) + phase_offset) * clamp(wing_beat_hz * 0.05, 0.0, 0.85);
+		offset.y -= (smooth_flap * sway_amp_rad * 14.0 + flutter * 4.5) * wing_zone * (1.0 + tap_spring * 0.50);
 		offset.x -= flip_dir * (0.5 + 0.5 * smooth_flap) * sway_amp_rad * 6.0 * wing_zone;
 	} else if (motion_profile == 2) {
 		// Orchid Mantis calm leaf-mimic sway (pure continuous sine, no sharp spikes)
@@ -60,10 +64,20 @@ void vertex() {
 		offset.x += stalk_sway * sway_amp_rad * 14.0 * root_weight - flip_dir * lunge * 10.0;
 		offset.y -= lunge * 5.0;
 	} else {
-		// Symmetric serene breathing scaled strictly by sway_amp_rad (no high-freq corner twitch)
+		// Symmetric serene breathing + optional juvenile inchworm peristalsis wave along body X
 		float breath = sin(t * 0.65) * 0.5 + 0.5;
 		offset.y -= breath * sway_amp_rad * 7.0 * root_weight;
 		offset.x += flip_dir * sin(t * 0.65 + 0.8) * sway_amp_rad * 4.0 * root_weight;
+		if (peristalsis_mix > 0.01) {
+			float arch = sin(UV.x * 7.5 - t * 2.2 * flip_dir);
+			offset.y -= max(0.0, arch) * 3.4 * peristalsis_mix * smoothstep(0.95, 0.30, UV.y);
+			offset.x += cos(UV.x * 7.5 - t * 2.2 * flip_dir) * 1.8 * peristalsis_mix;
+		}
+	}
+
+	if (reaction_shake > 0.01) {
+		offset.x += sin(TIME * 46.0 + UV.y * 8.0) * reaction_shake * 2.4;
+		offset.y += cos(TIME * 38.0) * reaction_shake * 1.2;
 	}
 
 	VERTEX += offset;

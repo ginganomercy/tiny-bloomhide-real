@@ -217,6 +217,7 @@ func _on_mist_selected_pressed() -> void:
 	if gs and not selected_instance_id.is_empty():
 		_play_sfx("MIST_SPRAY")
 		gs.care_mist(selected_instance_id)
+		_trigger_selected_reaction("MIST")
 
 
 func _on_feed_selected_pressed() -> void:
@@ -224,6 +225,7 @@ func _on_feed_selected_pressed() -> void:
 	if gs and not selected_instance_id.is_empty():
 		_play_sfx("FEED_CRUNCH")
 		gs.care_feed(selected_instance_id, "")
+		_trigger_selected_reaction("FEED")
 
 
 func _on_morph_feed_selected_pressed() -> void:
@@ -231,6 +233,13 @@ func _on_morph_feed_selected_pressed() -> void:
 	if gs and not selected_instance_id.is_empty():
 		_play_sfx("FEED_CRUNCH")
 		gs.care_feed(selected_instance_id, "ORCHID_PINK_MORPH")
+		_trigger_selected_reaction("FEED")
+
+
+func _trigger_selected_reaction(reaction_type: String) -> void:
+	var node: Node2D = creature_nodes.get(selected_instance_id) as Node2D
+	if is_instance_valid(node) and node.has_method("trigger_care_reaction"):
+		node.trigger_care_reaction(reaction_type)
 
 
 func _on_toggle_audio_mute_pressed() -> void:

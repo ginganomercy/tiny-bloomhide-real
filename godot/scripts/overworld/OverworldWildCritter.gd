@@ -5,6 +5,7 @@ extends Node2D
 
 signal expired(critter: OverworldWildCritter)
 
+const MotionHelper = preload("res://scripts/overworld/OverworldCritterMotion.gd")
 const BUBBLES_TEX: Texture2D = preload("res://assets/pixel/wild_critter_bubbles.png")
 const CRITTER_PATIENCE_SEC: float = 8.0
 const BIOME_CRITTER_COL := {
@@ -19,6 +20,9 @@ var biome_id: String = "SUNLIT_MEADOW"
 var bait_tag: String = ""
 var patience_left: float = CRITTER_PATIENCE_SEC
 var bob_clock: float = 0.0
+var motion_clock: float = 0.0
+var spawn_origin: Vector2 = Vector2.ZERO
+var _cached_player: PlayerOverworld2D = null
 var critter_sprite: Sprite2D
 var alert_sprite: Sprite2D
 var rustle_sprite: Sprite2D
@@ -28,8 +32,10 @@ var rustle_sprite: Sprite2D
 func setup(p_biome_id: String, p_bait_tag: String, world_pos: Vector2) -> void:
 	biome_id = p_biome_id
 	bait_tag = p_bait_tag
+	spawn_origin = world_pos
 	position = world_pos
 	patience_left = CRITTER_PATIENCE_SEC
+	motion_clock = randf() * TAU
 	_build_sprites()
 
 
@@ -60,13 +66,9 @@ func _build_sprites() -> void:
 
 
 func _process(delta: float) -> void:
-	bob_clock += delta * 5.0
-	if is_instance_valid(critter_sprite):
-		critter_sprite.position.y = -4.0 + sin(bob_clock) * 2.5
-	if is_instance_valid(alert_sprite):
-		alert_sprite.position.y = -30.0 + sin(bob_clock * 1.4) * 2.0
-
-	patience_left -= delta
+	if not is_instance_valid(_cached_player):
+		_cached_player = MotionHelper.find_player_sibling(self)
+	MotionHelper.step_critter(self, _cached_player, delta)
 	if patience_left <= 0.0:
 		expired.emit(self)
 		queue_free()

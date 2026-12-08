@@ -1,4 +1,4 @@
-# Release Checklist — *Tiny Bloomhide* `v1.1.0` (Production Release)
+# Release Checklist — *Tiny Bloomhide* `v1.2.0` (Production Release)
 
 ## 1. Spesifikasi Target & Kompatibilitas Mobile
 - **Resolusi Kanonis & Orientasi:** `1280×720` (`16:9`) & `2400×1080` (`20:9` Android modern), `stretch/mode = "canvas_items"`, `aspect = "expand"`, `physics_interpolation = true`, dikunci ke **Sensor Landscape (`screen/orientation = 4` / `window/handheld/orientation = 4`)** baik pada `project.godot`, `export_presets.cfg`, maupun runtime `MobileSafeAreaService`.
@@ -19,7 +19,7 @@
 ---
 
 ## 2. Validasi Konten & Aset
-- [ ] Jalankan `bun run sync:assets` (`python scripts/pipeline/sync_godot_assets.py`) agar 8 JSON konfigurasi & 47 sprite WebP sinkron ke `godot/`.
+- [ ] Jalankan `bun run build:portraits` (`scripts/pipeline/build_character_portraits.py`) untuk menghasilkan potret *Bust-Up* (`*_bust.webp` `560×600 RGBA`), lalu `bun run sync:assets` (`scripts/pipeline/sync_godot_assets.py`) agar `8` JSON konfigurasi & `54` sprite WebP sinkron ke `godot/`.
 - [ ] Pastikan `campaign_story.json` (schemaVersion `2`) menyediakan Prolog (4 slide + 2 pilihan), 4 Babak (`10` chapter), 7 Halaman Diari Kakek Ardi, Dilema Darmawan, dan Epilog bercabang.
 - [ ] Pastikan 12 spesies terdaftar lintas 5 bioma (`SUNLIT_MEADOW`, `MOSSY_HOLLOW`, `ORCHID_MIST_RIDGE`, `LANTERN_MARSH`, `AMBER_CANOPY`) dengan `<Bone>` `>= 3` di `data/wingspan_rigs.xml`.
 - [ ] Pastikan tidak ada aset yang keluar batas anggaran WebP (`<= 3.5 MB` total manifest sprites).
@@ -28,8 +28,9 @@
 ---
 
 ## 3. Suite Verifikasi Otomatis Wajib (Semua Wajib PASS)
-1. `bun run test` — 44 suite TypeScript (`137` test) untuk aturan domain, breeding genetik, save atomik, kampanye cerita multi-babak (`story-campaign.test.ts`), branding/icon integration (`branding-assets.test.ts`), dan kebersihan codebase (`codebase-hygiene.test.ts`).
-2. `bun run test:godot` (`python scripts/run_godot_tests.py`) — Seluruh 25 suite headless Godot Engine (`unit/`, `integration/`, `pipeline/`):
+1. `bun run test` — 45 suite TypeScript (`140` test) untuk aturan domain, breeding genetik, save atomik, kampanye cerita multi-babak (`story-campaign.test.ts`), guardrail potret karakter (`character-portraits.test.ts`), branding/icon integration (`branding-assets.test.ts`), dan kebersihan codebase (`codebase-hygiene.test.ts`).
+2. `bun run test:godot` (`python scripts/run_godot_tests.py`) — Seluruh 26 suite headless Godot Engine (`unit/`, `integration/`, `pipeline/`):
+   - `integration/test_dialogue_citampi_stage.gd`: Portrait stage besar ala Citampi Stories (`>= 240px`), dual-speaker focus, Prolog/Epilog/BreedingShop busts pada `1280×720` & `2400×1080`
    - `unit/test_game_state_service.gd`: Save state atomik, registri XML, zero-permadeath, backup `.bak`
    - `unit/test_story_campaign_service.gd`: Kampanye v2, migrasi v1→v2, Prolog, Jurnal 4 tab, Babak II–IV, Epilog Sanctuary
    - `integration/test_story_campaign_flow.gd`: Alur kampanye E2E lengkap (TitleScreen → Prolog → Babak I–IV → Epilog → Manual Save & Reload)

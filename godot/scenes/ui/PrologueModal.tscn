@@ -86,10 +86,18 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="EmblemRect" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
-custom_minimum_size = Vector2(56, 56)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrologueSpeakerPortrait" type="TextureRect" parent="CenterBox/Card/CardVBox/TopEmblemRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 150)
+layout_mode = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 

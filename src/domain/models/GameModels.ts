@@ -168,6 +168,9 @@ export interface StoryProgressSnapshot {
   readonly dialogueChoices?: Readonly<Record<string, string>>;
   readonly epilogueUnlocked?: boolean;
   readonly epilogueCompleted?: boolean;
+  readonly viewedHeartEvents?: readonly string[];
+  readonly dailyShownNpcs?: readonly string[];
+  readonly dailyChatterIdx?: Readonly<Record<string, number>>;
 }
 
 /** Root JSON-serializable save payload persisted atomically between sessions. */

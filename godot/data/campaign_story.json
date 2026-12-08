@@ -10,28 +10,40 @@
       "speaker": "Narasi",
       "headline": "Rumah Kaca yang Tertidur",
       "body": "Lima tahun setelah kepergian Kakek Ardi, atap kaca konservatori Lembah Kabut diselimuti lumut dan kabut pagi. Di meja kerja kayu tua, sebuah kapsul ooteka Belalang Anggrek berkilau hangat di balik surat bersegel lilin.",
-      "accent": "EMERALD"
+      "accent": "EMERALD",
+      "emotion": "WARM",
+      "emote": "SPARKLE",
+      "posture": "IDLE_BREATH"
     },
     {
       "slideId": "PROLOG_2",
       "speaker": "Surat Kakek Ardi",
       "headline": "Warisan Sayap & Kesabaran",
       "body": "\"Cucuku, serangga liar bukanlah pajangan mati di dalam bingkai kaca. Rawat mereka dengan sabar hingga bermetamorfosis, dengarkan kisah warga lembah, dan kembalikan tarian penyerbuk ke kebun kita.\"",
-      "accent": "ORCHID"
+      "accent": "ORCHID",
+      "emotion": "HAPPY",
+      "emote": "HEART",
+      "posture": "PROUD_SWELL"
     },
     {
       "slideId": "PROLOG_3",
       "speaker": "Tuan Darmawan",
       "headline": "Bayang-Bayang Lelang Kota",
       "body": "Di gerbang utama lembah, pengembang kota Tuan Darmawan memeriksa jam saku emasnya. Dewan Kota hanya memberi waktu empat musim sebelum rumah kaca tua ini dilelang menjadi galeri resor beton.",
-      "accent": "GOLD"
+      "accent": "GOLD",
+      "emotion": "SERIOUS",
+      "emote": "EXCLAIM",
+      "posture": "LEAN_SERIOUS"
     },
     {
       "slideId": "PROLOG_4",
       "speaker": "Bu Sekar",
       "headline": "Hari Pertama Sang Penjaga",
       "body": "\"Selamat datang pulang! Aku menemukan satu Kupu-kupu Ekor Layang muda untuk menemani nimfa Orchid Mantis warisan kakekmu. Tentukan fokus pertamamu sebelum melangkah ke jalan setapak lembah.\"",
-      "accent": "EMERALD"
+      "accent": "EMERALD",
+      "emotion": "HAPPY",
+      "emote": "SPARKLE",
+      "posture": "JOY_HOP"
     }
   ],
   "prologueChoices": [
@@ -99,6 +111,10 @@
         "Selamat datang pulang ke Lembah Kabut! Kebun bunga telang dan Lantana di samping tokoku sepi sekali sejak kabut kering melanda.",
         "Kakekmu dulu sering melepas kupu-kupu sehat pagi hari. Jika kamu punya penyerbuk fase IMAGO yang bugar, bawalah ke sini agar kebun ini kembali bernyawa!"
       ],
+      "dialoguePageMoods": [
+        { "emotion": "WORRIED", "emote": "SWEAT", "posture": "TREMBLE_DROOP" },
+        { "emotion": "HAPPY", "emote": "SPARKLE", "posture": "JOY_HOP" }
+      ],
       "dialogueComplete": "Lihat! Baru dilepas pagi ini, bunga-bunga langsung ramai dikunjungi. Ini kubawakan nektar anggrek segar dan halaman diari kakek yang tertinggal di tokoku!",
       "choices": [
         { "choiceId": "SEKAR_HUMBLE", "label": "Kakek yang mengajarkan semuanya padaku.", "trustDelta": 1 },
@@ -130,6 +146,10 @@
       "dialoguePages": [
         "Lima tahun aku merawat bengkel kaca di tepi barat ini sambil menjaga rak terarium pesanan terakhir Kakek Ardi.",
         "Membesarkan anggrek megah takkan berhasil tanpa kumbang atau isopod pengurai yang mengolah serasah. Bawakan aku pengurai UNCOMMON yang sehat untuk menguji rak baru ini!"
+      ],
+      "dialoguePageMoods": [
+        { "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" },
+        { "emotion": "SERIOUS", "emote": "IDEA", "posture": "PROUD_SWELL" }
       ],
       "dialogueComplete": "Bagus sekali! Pola cangkangnya tegas dan sehat. Kapasitas terariummu kini kuperluas (+2 slot) agar kamu bisa mengawinkan lebih banyak spesimen.",
       "choices": [
@@ -163,6 +183,10 @@
         "Dewan Kota menuntut bukti ilmiah sebelum memutuskan nasib rumah kaca kakekmu melawan proposal resor Tuan Darmawan.",
         "Aku butuh spesimen RARE atau lebih tinggi yang terawat sempurna di laboratoriummu sebagai spesimen acuan hidup!"
       ],
+      "dialoguePageMoods": [
+        { "emotion": "WORRIED", "emote": "EXCLAIM", "posture": "TREMBLE_DROOP" },
+        { "emotion": "SERIOUS", "emote": "IDEA", "posture": "LEAN_SERIOUS" }
+      ],
       "dialogueComplete": "Luar biasa—silsilah dan kesehatannya sempurna! Namun hati-hati, Tuan Darmawan baru saja melihat catatan penelitian ini dari balik pagar...",
       "choices": [
         { "choiceId": "MIRA_SCIENCE", "label": "Data ekologi kita akan mematahkan argumen Darmawan.", "trustDelta": 2 },
@@ -194,6 +218,10 @@
         "Kupu-kupu dan lebah biru mulai terlihat lagi di kebun herbal barat daya, namun bunga-bunga di lereng utara masih menunggu penyerbuk tangguh.",
         "Jika kamu punya Pollinator UNCOMMON+ fase IMAGO, antarkan ke kebun agar aku bisa meracik pakan Amber Gold warisan kakekmu."
       ],
+      "dialoguePageMoods": [
+        { "emotion": "HAPPY", "emote": "SPARKLE", "posture": "IDLE_BREATH" },
+        { "emotion": "EXCITED", "emote": "IDEA", "posture": "JOY_HOP" }
+      ],
       "dialogueComplete": "Sayapnya memantulkan cahaya matahari dengan anggun! Ambillah resep pakan Amber Gold ini untuk eksperimen genetikamu!",
       "order": {
         "orderId": "story-act2-sekar",
@@ -220,6 +248,10 @@
       "dialoguePages": [
         "Aku menjaga dermaga Rawa Lentera selama empat puluh musim hujan. Kakekmu dahulu sering duduk di sini mencatat irama kedip kunang-kunang.",
         "Tekan tombol fase waktu hingga Malam tiba di rawa selatan, tangkap dan besarkan satu serangga BIOLUMINESCENT hingga dewasa!"
+      ],
+      "dialoguePageMoods": [
+        { "emotion": "WARM", "emote": "HEART", "posture": "IDLE_BREATH" },
+        { "emotion": "SERIOUS", "emote": "SPARKLE", "posture": "LEAN_SERIOUS" }
       ],
       "dialogueComplete": "Kerlap-kerlip kehijauan ini persis seperti malam-malam saat Kakek Ardi masih muda... Ini kubuka lembaran catatan rahasianya untukmu.",
       "order": {
@@ -249,6 +281,10 @@
         "Kakekmu menitipkan desain kaca berkubah ganda untuk menampung serangga berukuran besar di musim berbunga.",
         "Aku butuh pengurai tingkat RARE untuk menguji keseimbangan kelembapan kubah baru sebelum kupasang di konservatorimu."
       ],
+      "dialoguePageMoods": [
+        { "emotion": "PROUD", "emote": "IDEA", "posture": "PROUD_SWELL" },
+        { "emotion": "SERIOUS", "emote": "NONE", "posture": "LEAN_SERIOUS" }
+      ],
       "dialogueComplete": "Sempurna! Kubah kaca tambahan sekarang terpasang—konservatorimu kini siap menampung koleksimu lebih luas!",
       "order": {
         "orderId": "story-act2-bram",
@@ -276,6 +312,10 @@
       "dialoguePages": [
         "Sidang dengar pendapat Balai Kota tinggal sebentar lagi. Tuan Darmawan mengklaim hutan lembah hampir kosong tak bernilai.",
         "Bawakan aku spesimen CAMOUFLAGE minimal UNCOMMON—ketika serangga daun bergerak di depan para dewan, mereka akan melihat betapa hidupnya kamuflase alam!"
+      ],
+      "dialoguePageMoods": [
+        { "emotion": "WORRIED", "emote": "EXCLAIM", "posture": "TREMBLE_DROOP" },
+        { "emotion": "EXCITED", "emote": "IDEA", "posture": "EXCITED_DOUBLE_HOP" }
       ],
       "dialogueComplete": "Para anggota dewan sampai menahan napas saat serangga kamuflase itu mengepakkan sayapnya! Kemenangan tinggal selangkah lagi.",
       "order": {
@@ -305,6 +345,10 @@
         "Namaku Raka—aku mendaki pos timur laut ini mengikuti catatan lapangan lama Kakek Ardi soal ekosistem Kanopi Damar.",
         "Di puncak kanopi, keseimbangan hanya terjaga jika ada predator alami yang tangguh. Bawakan aku PREDATOR tingkat RARE untuk difoto sebelum kulepas lagi!"
       ],
+      "dialoguePageMoods": [
+        { "emotion": "HAPPY", "emote": "MUSIC", "posture": "JOY_HOP" },
+        { "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" }
+      ],
       "dialogueComplete": "Jepretan terbaik tahun ini! Foto ini membuktikan rantai makanan lembah pulih utuh—lihat, bahkan gerbang Punggung Anggrek kini mulai berbunga!",
       "order": {
         "orderId": "story-act3-raka",
@@ -331,6 +375,10 @@
         "Menurut penuturan Kakek Ardi, malam sebelum Anggrek Hantu bermekaran, Rawa Lentera dan Punggung Anggrek harus saling bersahut cahaya.",
         "Aku butuh spesimen BIOLUMINESCENT tingkat RARE yang menetas dari ketekunanmu merawat kehidupan di terarium."
       ],
+      "dialoguePageMoods": [
+        { "emotion": "WARM", "emote": "SPARKLE", "posture": "IDLE_BREATH" },
+        { "emotion": "HAPPY", "emote": "HEART", "posture": "JOY_HOP" }
+      ],
       "dialogueComplete": "Seluruh lembah berkilau lembut sekarang! Sekarang pergilah ke Dr. Mira dengan Belalang Anggrek kebanggaanmu!",
       "order": {
         "orderId": "story-act4-laksmi",
@@ -356,6 +404,10 @@
       "dialoguePages": [
         "Lima tahun kita menunggu kembalinya spesies indikator utama Lembah Kabut: Hymenopus coronatus—Sang Belalang Anggrek sejati.",
         "Hadapkan Belalang Anggrek (ORC_01) minimal tingkat RARE dalam wujud dewasa penuhnya kepada kami agar rumah kaca warisan Kakek Ardi resmi menjadi Cagar Alam Abadi!"
+      ],
+      "dialoguePageMoods": [
+        { "emotion": "SURPRISED", "emote": "EXCLAIM", "posture": "RECOIL_SHOCK" },
+        { "emotion": "EXCITED", "emote": "SPARKLE", "posture": "EXCITED_DOUBLE_HOP" }
       ],
       "dialogueComplete": "Kelopak merah jambunya mekar sempurna di bawah sinar matahari! Bahkan Tuan Darmawan terdiam menatapnya—Lembah Kabut resmi merdeka sebagai Taman Konservatori!",
       "order": {
@@ -430,13 +482,20 @@
     "prompt": "Konservatori tua ini indah, tapi butuh modal besar. Serahkan spesimen Rare atau lebih tinggi milikmu untuk koleksi bingkai kacaku—kubayar 4x lipat ditambah Permata Amber!",
     "acceptLabel": "Terima Tawaran (4x Koin + 5 Permata Amber)",
     "rejectLabel": "Tolak — Biarkan Serangga Hidup & Pulihkan Lembah (+15 Konservasi)",
-    "rejectAlignmentBonus": 15
+    "rejectAlignmentBonus": 15,
+    "emotion": "PROUD",
+    "emote": "EXCLAIM",
+    "posture": "PROUD_SWELL"
   },
   "epilogue": {
     "title": "Festival Mekarnya Lembah Kabut",
     "subtitle": "Rumah Kaca Kakek Ardi Kini Resmi Menjadi Cagar Alam",
     "bodyConserver": "Dengan penolakanmu terhadap komersialisasi dan kembalinya Sang Mantis Anggrek hidup ke alam bebas, Dewan Kota membatalkan lelang selamanya. Tuan Darmawan terharu melihat keindahan serangga hidup dan menghentikan alat beratnya. Lembah Kabut kini mekar sepanjang musim!",
     "bodyRedeemed": "Meski dahulu sempat tergoda gemerlap koin galeri, dedikasimu membangkitkan seluruh 5 bioma dan menghadirkan Belalang Anggrek dewasa meluluhkan hati seluruh warga. Dewan Kota meresmikan konservatori sebagai suaka abadi—selamat datang di Mode Sanctuary Bebas!",
-    "rewardBadgeTitle": "Penjaga Abadi Lembah Kabut"
+    "rewardBadgeTitle": "Penjaga Abadi Lembah Kabut",
+    "emotionConserver": "HAPPY",
+    "emoteConserver": "SPARKLE",
+    "emotionRedeemed": "WARM",
+    "emoteRedeemed": "HEART"
   }
 }

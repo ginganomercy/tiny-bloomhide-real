@@ -173,5 +173,81 @@
         "SWAY_REST": "assets/sprites/AMB_02/imago_sway.webp"
       }
     }
-  }
+  },
+  "characterExpressions": {
+    "NPC_sekar": {
+      "NEUTRAL": "assets/sprites/characters/NPC_sekar_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_sekar_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_sekar_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_sekar_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_sekar_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_sekar_expr_sad.webp"
+    },
+    "NPC_bram": {
+      "NEUTRAL": "assets/sprites/characters/NPC_bram_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_bram_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_bram_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_bram_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_bram_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_bram_expr_sad.webp"
+    },
+    "NPC_mira": {
+      "NEUTRAL": "assets/sprites/characters/NPC_mira_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_mira_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_mira_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_mira_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_mira_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_mira_expr_sad.webp"
+    },
+    "NPC_laksmi": {
+      "NEUTRAL": "assets/sprites/characters/NPC_laksmi_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_laksmi_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_laksmi_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_laksmi_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_laksmi_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_laksmi_expr_sad.webp"
+    },
+    "NPC_raka": {
+      "NEUTRAL": "assets/sprites/characters/NPC_raka_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_raka_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_raka_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_raka_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_raka_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_raka_expr_sad.webp"
+    },
+    "Player_naturalist": {
+      "NEUTRAL": "assets/sprites/characters/Player_naturalist_bust.webp",
+      "HAPPY": "assets/sprites/characters/Player_naturalist_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/Player_naturalist_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/Player_naturalist_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/Player_naturalist_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/Player_naturalist_expr_sad.webp"
+    },
+    "NPC_darmawan": {
+      "NEUTRAL": "assets/sprites/characters/NPC_darmawan_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_darmawan_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_darmawan_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_darmawan_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_darmawan_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_darmawan_expr_sad.webp"
+    },
+    "NPC_ardi": {
+      "NEUTRAL": "assets/sprites/characters/NPC_ardi_bust.webp",
+      "HAPPY": "assets/sprites/characters/NPC_ardi_expr_happy.webp",
+      "WORRIED": "assets/sprites/characters/NPC_ardi_expr_worried.webp",
+      "SERIOUS": "assets/sprites/characters/NPC_ardi_expr_serious.webp",
+      "SURPRISED": "assets/sprites/characters/NPC_ardi_expr_surprised.webp",
+      "SAD": "assets/sprites/characters/NPC_ardi_expr_sad.webp"
+    }
+  },
+  "emoteBadges": {
+    "HEART": "assets/sprites/ui/emotes/emote_heart.webp",
+    "SPARKLE": "assets/sprites/ui/emotes/emote_sparkle.webp",
+    "SWEAT": "assets/sprites/ui/emotes/emote_sweat.webp",
+    "EXCLAIM": "assets/sprites/ui/emotes/emote_exclaim.webp",
+    "QUESTION": "assets/sprites/ui/emotes/emote_question.webp",
+    "IDEA": "assets/sprites/ui/emotes/emote_idea.webp",
+    "MUSIC": "assets/sprites/ui/emotes/emote_music.webp"
+  },
+  "expressionAssetsBytes": 1904384
 }

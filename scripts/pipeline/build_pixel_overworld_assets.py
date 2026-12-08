@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw
+from build_pixel_chibi_cast import build_chibi_npc_sheet, build_chibi_player_sheet
 
 TILE_SIZE_PX = 32
 ART_PX = 16
@@ -285,56 +286,13 @@ def _draw_chibi_frame(
 
 
 def _build_player_sheet(out_path: Path) -> None:
-    """Build 4x4 walk cycle sheet (128x192 px, frames 32x48): DOWN, UP, LEFT, RIGHT."""
-    sheet = Image.new("RGBA", (4 * CHAR_W, 4 * CHAR_H), CLEAR)
-    for row_dir in range(4):
-        for col_step in range(4):
-            frame = Image.new("RGBA", (CHAR_ART_W, CHAR_ART_H), CLEAR)
-            _draw_chibi_frame(
-                ImageDraw.Draw(frame),
-                direction=row_dir,
-                step=col_step,
-                hat_color=(214, 182, 114, 255),
-                hair_color=(62, 42, 30, 255),
-                coat_color=(76, 128, 86, 255),
-                trim_color=(224, 174, 68, 255),
-                pants_color=(84, 72, 58, 255),
-                has_net_bag=True,
-            )
-            sheet.paste(_scale_nearest(frame, CHAR_W, CHAR_H), (col_step * CHAR_W, row_dir * CHAR_H))
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(out_path, "PNG")
+    """Build 4x4 native 32x48 Chibi walk cycle sheet (128x192 px): DOWN, UP, LEFT, RIGHT."""
+    build_chibi_player_sheet(out_path)
 
 
 def _build_npc_sheet(out_path: Path) -> None:
-    """Build 4x6 NPC sheet (128x288 px): Row 0=Sekar, 1=Bram, 2=Mira, 3=Darmawan, 4=Laksmi, 5=Raka."""
-    specs = [
-        # hat_color, hair_color, coat_color, trim_color, pants_color
-        (None, (48, 34, 28, 255), (176, 88, 62, 255), (242, 206, 112, 255), (112, 74, 48, 255)),         # 0: Bu Sekar
-        (None, (216, 214, 208, 255), (144, 102, 62, 255), (232, 216, 178, 255), (72, 62, 54, 255)),      # 1: Pak Bram
-        (None, (38, 32, 34, 255), (238, 232, 216, 255), (72, 138, 122, 255), (64, 72, 86, 255)),         # 2: Dr. Mira
-        (None, (164, 166, 174, 255), (54, 56, 68, 255), (222, 162, 54, 255), (42, 42, 50, 255)),         # 3: Tuan Darmawan
-        (None, (226, 224, 230, 255), (52, 86, 112, 255), (218, 186, 126, 255), (46, 56, 72, 255)),       # 4: Nenek Laksmi
-        ((96, 116, 72, 255), (58, 42, 30, 255), (84, 118, 76, 255), (235, 178, 64, 255), (74, 62, 48, 255)),  # 5: Raka Pratama
-    ]
-    sheet = Image.new("RGBA", (4 * CHAR_W, len(specs) * CHAR_H), CLEAR)
-    for npc_idx, spec in enumerate(specs):
-        for col_dir in range(4):
-            frame = Image.new("RGBA", (CHAR_ART_W, CHAR_ART_H), CLEAR)
-            _draw_chibi_frame(
-                ImageDraw.Draw(frame),
-                direction=col_dir,
-                step=0,
-                hat_color=spec[0],
-                hair_color=spec[1],
-                coat_color=spec[2],
-                trim_color=spec[3],
-                pants_color=spec[4],
-                has_net_bag=False,
-            )
-            sheet.paste(_scale_nearest(frame, CHAR_W, CHAR_H), (col_dir * CHAR_W, npc_idx * CHAR_H))
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(out_path, "PNG")
+    """Build 4x6 native 32x48 Chibi NPC sheet (128x288 px): Sekar, Bram, Mira, Darmawan, Laksmi, Raka."""
+    build_chibi_npc_sheet(out_path)
 
 
 def _build_bubbles_sheet(out_path: Path) -> None:
@@ -405,13 +363,24 @@ def _build_bubbles_sheet(out_path: Path) -> None:
 
     place_icon(6, draw_arrow)
 
-    # 7: Inspect Badge `?`
-    def draw_question(d: ImageDraw.ImageDraw) -> None:
-        d.rectangle([2, 1, 13, 12], fill=(246, 242, 226, 255), outline=INK)
-        d.line([(6, 4), (9, 4), (9, 7), (7, 8)], fill=(44, 108, 72, 255))
-        d.point((7, 10), fill=(44, 108, 72, 255))
+    # 7: Heart Event Badge `♥`
+    def draw_heart_bubble(d: ImageDraw.ImageDraw) -> None:
+        d.rectangle([2, 1, 13, 12], fill=(255, 248, 246, 255), outline=INK)
+        d.rectangle([6, 12, 9, 14], fill=(255, 248, 246, 255), outline=INK)
+        heart = (232, 74, 102, 255)
+        shine = (255, 196, 210, 255)
+        for px, py in [
+            (5, 4), (6, 4), (9, 4), (10, 4),
+            (4, 5), (5, 5), (6, 5), (7, 5), (8, 5), (9, 5), (10, 5), (11, 5),
+            (4, 6), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (11, 6),
+            (5, 7), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7),
+            (6, 8), (7, 8), (8, 8), (9, 8),
+            (7, 9), (8, 9),
+        ]:
+            d.point((px, py), fill=heart)
+        d.point((5, 5), fill=shine)
 
-    place_icon(7, draw_question)
+    place_icon(7, draw_heart_bubble)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out_path, "PNG")
@@ -617,40 +586,18 @@ def find_workspace_root() -> Path:
     return current.parents[2]
 
 
-def _build_npc_portraits(char_dir: Path) -> None:
-    """Generate clean Bold-Ink parchment cameo WebP portraits for Laksmi, Raka, and Darmawan."""
-    char_dir.mkdir(parents=True, exist_ok=True)
-    specs = [
-        ("NPC_darmawan_cutout.webp", (244, 232, 206, 255), (168, 170, 178, 255), (56, 58, 74, 255), (222, 162, 54, 255), None),
-        ("NPC_laksmi_cutout.webp", (226, 238, 236, 255), (226, 224, 232, 255), (52, 86, 112, 255), (218, 186, 126, 255), None),
-        ("NPC_raka_cutout.webp", (236, 242, 222, 255), (58, 42, 30, 255), (84, 118, 76, 255), (235, 178, 64, 255), (96, 116, 72, 255)),
-    ]
-    for fname, bg_col, hair_col, coat_col, trim_col, hat_col in specs:
-        canvas = Image.new("RGBA", (320, 320), CLEAR)
-        d = ImageDraw.Draw(canvas)
-        d.ellipse([16, 16, 304, 304], fill=bg_col, outline=INK, width=8)
-        d.chord([44, 178, 276, 332], 180, 360, fill=coat_col, outline=INK, width=7)
-        d.polygon([(128, 198), (160, 246), (192, 198)], fill=trim_col, outline=INK)
-        d.ellipse([104, 76, 216, 196], fill=(238, 206, 176, 255), outline=INK, width=7)
-        d.chord([98, 60, 222, 146], 180, 360, fill=hair_col, outline=INK, width=6)
-        if hat_col:
-            d.ellipse([78, 78, 242, 110], fill=hat_col, outline=INK, width=6)
-            d.chord([106, 46, 214, 108], 180, 360, fill=hat_col, outline=INK, width=6)
-        d.ellipse([130, 124, 144, 140], fill=INK)
-        d.ellipse([176, 124, 190, 140], fill=INK)
-        d.arc([142, 146, 178, 168], 15, 165, fill=INK, width=4)
-        canvas.resize((160, 160), Image.Resampling.LANCZOS).save(char_dir / fname, "WEBP", quality=88)
-
-
 def main() -> None:
-    """Build deterministic 32x32 pixel overworld textures and VALLEY_HUB map."""
+    """Build deterministic 32x32 pixel overworld textures and VALLEY_HUB map.
+
+    High-detail Bold-Ink Chibi character cutouts in assets/sprites/characters/
+    are authored illustrations and intentionally preserved without overwriting.
+    """
     root = find_workspace_root()
     pixel_dir = root / "godot" / "assets" / "pixel"
     _build_tileset(pixel_dir / "overworld_tileset.png")
     _build_player_sheet(pixel_dir / "player_naturalist_sheet.png")
     _build_npc_sheet(pixel_dir / "npc_overworld_sheet.png")
     _build_bubbles_sheet(pixel_dir / "wild_critter_bubbles.png")
-    _build_npc_portraits(root / "assets" / "sprites" / "characters")
     _build_valley_hub_map(root / "data" / "overworld_maps.json")
     _build_valley_hub_map(root / "godot" / "data" / "overworld_maps.json")
     print("PIXEL_OVERWORLD_ASSETS_BUILT_OK")
