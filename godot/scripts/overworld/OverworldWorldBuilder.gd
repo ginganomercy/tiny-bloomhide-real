@@ -5,10 +5,17 @@ extends RefCounted
 
 const LANTERN_DECOR_TILE: int = 15
 const LOTUS_REED_DECOR_TILE: int = 12
+const WATER_GROUND_TILE: int = 2
+const PATH_GROUND_TILE: int = 1
+const DECK_GROUND_TILE: int = 7
 const TILESET_ROWS: int = 3
 const DEPLETED_VITALITY_MAX: int = 29
 const DEPLETED_TINT_COLOR := Color(0.55, 0.45, 0.30, 0.24)
 const RESTORED_PARTICLE_COLOR := Color(0.98, 0.88, 0.42, 0.85)
+const WATER_SHIMMER_SHADER: Shader = preload("res://shaders/overworld_water_sunbeam.gdshader")
+const SHORE_FOAM_COLOR := Color(0.84, 0.94, 0.90, 0.38)
+const CURB_SHADOW_COLOR := Color(0.24, 0.18, 0.12, 0.18)
+const CANOPY_DAPPLE_COLOR := Color(0.98, 0.94, 0.72, 0.08)
 
 
 ## Loads a specific overworld map definition dictionary from overworld_maps.json.
@@ -294,3 +301,109 @@ static func refresh_restoration_visuals(restoration_nodes: Dictionary, gs: Node)
 		(nodes["particles"] as CPUParticles2D).visible = is_restored
 		(nodes["particles"] as CPUParticles2D).emitting = is_restored
 		(nodes["indicator"] as Sprite2D).visible = is_restored
+
+
+## Adds Citampi-style curb/shoreline edge trims, animated river sparkle strips, and subtle cloud drift.
+static func build_living_atmosphere(
+	ground_layer: TileMapLayer,
+	map_data: Dictionary,
+	map_w: int,
+	map_h: int,
+	tile_size_px: int
+) -> void:
+	if not is_instance_valid(ground_layer):
+		return
+	var prev := ground_layer.get_node_or_null("LivingAtmosphereFX")
+	if is_instance_valid(prev):
+		prev.queue_free()
+
+	var fx_root := Node2D.new()
+	fx_root.name = "LivingAtmosphereFX"
+	fx_root.z_index = 1
+	ground_layer.add_child(fx_root)
+
+	var ground: Array = map_data.get("groundLayer", [])
+	var water_mat := ShaderMaterial.new()
+	water_mat.shader = WATER_SHIMMER_SHADER
+
+	for yy in range(mini(map_h, ground.size())):
+		var row: Array = ground[yy] as Array
+		for xx in range(mini(map_w, row.size())):
+			var g_idx: int = int(row[xx])
+			var cell_pos := Vector2(float(xx * tile_size_px), float(yy * tile_size_px))
+			if g_idx == WATER_GROUND_TILE:
+				_add_water_cell_fx(fx_root, cell_pos, tile_size_px, water_mat, ground, xx, yy, map_w, map_h)
+			elif g_idx == PATH_GROUND_TILE or g_idx == DECK_GROUND_TILE:
+				_add_curb_trim_fx(fx_root, cell_pos, tile_size_px, ground, xx, yy, map_w, map_h)
+
+	for center_tile in [Vector2(6.5, 13.0), Vector2(33.0, 3.5), Vector2(33.0, 12.0)]:
+		var glade := Polygon2D.new()
+		glade.position = center_tile * float(tile_size_px)
+		glade.polygon = PackedVector2Array([Vector2(-48, -22), Vector2(44, -26), Vector2(56, 20), Vector2(-42, 24)])
+		glade.color = CANOPY_DAPPLE_COLOR
+		fx_root.add_child(glade)
+
+
+static func _get_ground_tile(ground: Array, xx: int, yy: int, map_w: int, map_h: int) -> int:
+	if xx < 0 or yy < 0 or xx >= map_w or yy >= map_h or yy >= ground.size():
+		return -1
+	var row: Array = ground[yy] as Array
+	if xx >= row.size():
+		return -1
+	return int(row[xx])
+
+
+static func _add_water_cell_fx(
+	fx_root: Node2D,
+	cell_pos: Vector2,
+	tile_size_px: int,
+	water_mat: ShaderMaterial,
+	ground: Array,
+	xx: int,
+	yy: int,
+	map_w: int,
+	map_h: int
+) -> void:
+	var shimmer := ColorRect.new()
+	shimmer.position = cell_pos
+	shimmer.size = Vector2(tile_size_px, tile_size_px)
+	shimmer.material = water_mat
+	shimmer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx_root.add_child(shimmer)
+
+	var top_tile := _get_ground_tile(ground, xx, yy - 1, map_w, map_h)
+	if top_tile != WATER_GROUND_TILE and top_tile != 3:
+		var foam := ColorRect.new()
+		foam.position = cell_pos
+		foam.size = Vector2(tile_size_px, 2.0)
+		foam.color = SHORE_FOAM_COLOR
+		foam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fx_root.add_child(foam)
+
+
+static func _add_curb_trim_fx(
+	fx_root: Node2D,
+	cell_pos: Vector2,
+	tile_size_px: int,
+	ground: Array,
+	xx: int,
+	yy: int,
+	map_w: int,
+	map_h: int
+) -> void:
+	var bottom_tile := _get_ground_tile(ground, xx, yy + 1, map_w, map_h)
+	if bottom_tile in [0, 4, 5, 6]:
+		var lip := ColorRect.new()
+		lip.position = cell_pos + Vector2(0.0, float(tile_size_px) - 2.0)
+		lip.size = Vector2(tile_size_px, 2.0)
+		lip.color = CURB_SHADOW_COLOR
+		lip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fx_root.add_child(lip)
+	var right_tile := _get_ground_tile(ground, xx + 1, yy, map_w, map_h)
+	if right_tile in [0, 4, 5, 6]:
+		var edge := ColorRect.new()
+		edge.position = cell_pos + Vector2(float(tile_size_px) - 2.0, 0.0)
+		edge.size = Vector2(2.0, tile_size_px)
+		edge.color = CURB_SHADOW_COLOR
+		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fx_root.add_child(edge)

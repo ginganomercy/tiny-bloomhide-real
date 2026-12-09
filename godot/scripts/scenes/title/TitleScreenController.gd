@@ -57,8 +57,30 @@ func _ready() -> void:
 	_update_version_label()
 	_start_mascot_breathing()
 	_start_medallion_and_sparkles()
+	_spawn_ambient_firefly_dust()
 	_play_menu_stagger_in()
 	_play_enter_fade()
+
+
+func _spawn_ambient_firefly_dust() -> void:
+	if get_node_or_null("AmbientPollenDust") != null:
+		return
+	var pollen := CPUParticles2D.new()
+	pollen.name = "AmbientPollenDust"
+	pollen.amount = 12
+	pollen.lifetime = 5.5
+	pollen.preprocess = 1.5
+	pollen.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	pollen.emission_rect_extents = Vector2(560.0, 280.0)
+	pollen.position = Vector2(640.0, 360.0)
+	pollen.gravity = Vector2(4.0, -7.0)
+	pollen.initial_velocity_min = 4.0
+	pollen.initial_velocity_max = 12.0
+	pollen.scale_amount_min = 2.0
+	pollen.scale_amount_max = 4.0
+	pollen.color = Color(1.0, 0.94, 0.72, 0.45)
+	add_child(pollen)
+	move_child(pollen, 1)
 
 
 ## Routes Android/Escape back presses cleanly through stacked title modals.

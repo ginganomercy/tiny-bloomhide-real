@@ -85,6 +85,7 @@ func _ready() -> void:
 	_load_map_data("VALLEY_HUB")
 	encounter_tracker.configure(encounter_zones)
 	WorldBuilder.build_tile_layers(ground_layer, decor_layer, map_data, map_w, map_h, TILESET_TEX, TILESET_COLS, TILE_SIZE_PX)
+	WorldBuilder.build_living_atmosphere(ground_layer, map_data, map_w, map_h, TILE_SIZE_PX)
 	WorldBuilder.build_collision_grid(collision_root, map_data, map_w, map_h, TILE_SIZE_PX)
 	WorldBuilder.setup_circadian_lanterns(circadian_lighting, decor_layer_data, TILE_SIZE_PX)
 	restoration_nodes = WorldBuilder.setup_restoration_visuals(y_sort_actors, encounter_zones, BUBBLES_TEX, TILE_SIZE_PX)

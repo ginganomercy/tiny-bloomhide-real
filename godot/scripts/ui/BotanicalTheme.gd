@@ -27,6 +27,9 @@ const COLOR_INK_GOLD := Color(0.55, 0.36, 0.12, 1.0)
 const COLOR_PIN_BG := Color(0.88, 0.56, 0.12, 0.95)
 const COLOR_PIN_BORDER := Color(1.0, 0.98, 0.92, 1.0)
 const COLOR_WHITE := Color(1.0, 1.0, 1.0, 1.0)
+const COLOR_CARD_SHADOW := Color(0.14, 0.10, 0.06, 0.22)
+const COLOR_HEADER_BANNER := Color(0.937, 0.875, 0.745, 1.0)
+const DEFAULT_CARD_SHADOW_PX: int = 5
 
 const COLOR_BRAND_ORCHID_PURPLE := Color(0.357, 0.169, 0.839, 1.0) # #5B2BD6
 const COLOR_BRAND_ORCHID_PINK := Color(0.910, 0.204, 0.541, 1.0)   # #E8348A
@@ -52,28 +55,36 @@ const BIOME_COMPASS_COLORS := {
 }
 
 
-## Creates a generic rounded StyleBoxFlat container with configurable colors and padding.
+## Creates a generic rounded StyleBoxFlat container with configurable colors, padding, and drop shadow.
 static func make_surface_box(
 	bg_color: Color,
 	border_color: Color = Color.TRANSPARENT,
 	border_width: int = 0,
 	corner_radius: int = 8,
 	pad_h: int = 10,
-	pad_v: int = 8
+	pad_v: int = 8,
+	shadow_px: int = 0,
+	bottom_lip_px: int = 0
 ) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg_color
 	sb.border_color = border_color
 	sb.set_border_width_all(border_width)
+	if bottom_lip_px > border_width:
+		sb.border_width_bottom = bottom_lip_px
 	sb.set_corner_radius_all(corner_radius)
 	sb.content_margin_left = pad_h
 	sb.content_margin_right = pad_h
 	sb.content_margin_top = pad_v
 	sb.content_margin_bottom = pad_v
+	if shadow_px > 0:
+		sb.shadow_color = COLOR_CARD_SHADOW
+		sb.shadow_size = shadow_px
+		sb.shadow_offset = Vector2(0, 3)
 	return sb
 
 
-## Creates a standard parchment specimen/order card StyleBoxFlat reflecting selection state.
+## Creates a standard parchment specimen/order card StyleBoxFlat with Citampi-style soft shadow and bevel lip.
 static func make_card_style(
 	is_selected: bool,
 	corner_radius: int = 10,
@@ -82,7 +93,12 @@ static func make_card_style(
 ) -> StyleBoxFlat:
 	var border := COLOR_BORDER_SELECTED if is_selected else COLOR_BORDER_DEFAULT
 	var width: int = 3 if is_selected else 1
-	return make_surface_box(COLOR_PARCHMENT_CARD, border, width, corner_radius, pad_h, pad_v)
+	return make_surface_box(COLOR_PARCHMENT_CARD, border, width, corner_radius, pad_h, pad_v, DEFAULT_CARD_SHADOW_PX, width + 2)
+
+
+## Creates a cozy caramel-parchment header banner StyleBoxFlat for modal and dossier titles.
+static func make_header_banner_style(corner_radius: int = 10) -> StyleBoxFlat:
+	return make_surface_box(COLOR_HEADER_BANNER, COLOR_BORDER_TERRA, 2, corner_radius, 12, 8, 3, 4)
 
 
 ## Creates a parchment LineEdit/OptionButton StyleBoxFlat.

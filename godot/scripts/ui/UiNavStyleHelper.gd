@@ -28,22 +28,29 @@ const COLOR_PARCHMENT_BORDER := Color(0.600, 0.506, 0.376, 1.0)
 const PILL_CORNER_RADIUS_PX: int = 8
 const PILL_PAD_H_PX: int = 12
 const PILL_PAD_V_PX: int = 8
+const PILL_BOTTOM_LIP_PX: int = 3
+const PILL_SHADOW_PX: int = 3
 const BRAND_SEAL_DEFAULT_PX: int = 24
+const COLOR_SHADOW := Color(0.14, 0.10, 0.06, 0.24)
 
 const BRAND_ICON_64: Texture2D = preload("res://assets/icons/app_icon_64.png")
 const BRAND_EMBLEM: Texture2D = preload("res://assets/branding/tiny_bloomhide_emblem_clean.png")
 
 
-static func _make_box(bg: Color, border: Color, border_w: int = 1, radius: int = PILL_CORNER_RADIUS_PX, pad_h: int = PILL_PAD_H_PX, pad_v: int = PILL_PAD_V_PX) -> StyleBoxFlat:
+static func _make_box(bg: Color, border: Color, border_w: int = 1, radius: int = PILL_CORNER_RADIUS_PX, pad_h: int = PILL_PAD_H_PX, pad_v: int = PILL_PAD_V_PX, bottom_lip_px: int = PILL_BOTTOM_LIP_PX, top_shift_px: int = 0) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.border_color = border
 	sb.set_border_width_all(border_w)
+	sb.border_width_bottom = maxi(border_w, bottom_lip_px)
 	sb.set_corner_radius_all(radius)
+	sb.shadow_color = COLOR_SHADOW
+	sb.shadow_size = PILL_SHADOW_PX
+	sb.shadow_offset = Vector2(0, 2)
 	sb.content_margin_left = pad_h
 	sb.content_margin_right = pad_h
-	sb.content_margin_top = pad_v
-	sb.content_margin_bottom = pad_v
+	sb.content_margin_top = pad_v + top_shift_px
+	sb.content_margin_bottom = maxi(2, pad_v - top_shift_px)
 	return sb
 
 
@@ -65,40 +72,48 @@ static func _apply_button_palette(btn: Button, normal_sb: StyleBoxFlat, hover_sb
 
 ## Styles a primary navigation button representing the player's current active location (Emerald Sage).
 static func style_active_location(btn: Button) -> void:
-	var n := _make_box(COLOR_SAGE_NORMAL, COLOR_SAGE_BORDER, 2)
-	var h := _make_box(COLOR_SAGE_HOVER, COLOR_SAGE_BORDER, 2)
-	var p := _make_box(COLOR_SAGE_PRESSED, COLOR_SAGE_BORDER, 2)
+	var n := _make_box(COLOR_SAGE_NORMAL, COLOR_SAGE_BORDER, 2, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 4, 0)
+	var h := _make_box(COLOR_SAGE_HOVER, COLOR_SAGE_BORDER, 2, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 4, 0)
+	var p := _make_box(COLOR_SAGE_PRESSED, COLOR_SAGE_BORDER, 2, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 2, 1)
 	_apply_button_palette(btn, n, h, p, COLOR_CREAM_TEXT)
 
 
-## Styles a global navigation destination button (Terracotta) with crisp hover/pressed/focus states.
+## Styles a global navigation destination button (Terracotta) with tactile 3D bottom lip.
 static func style_global_destination(btn: Button) -> void:
-	var n := _make_box(COLOR_TERRA_NORMAL, COLOR_TERRA_BORDER, 1)
-	var h := _make_box(COLOR_TERRA_HOVER, COLOR_TERRA_BORDER, 1)
-	var p := _make_box(COLOR_TERRA_PRESSED, COLOR_TERRA_BORDER, 1)
+	var n := _make_box(COLOR_TERRA_NORMAL, COLOR_TERRA_BORDER, 1, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 3, 0)
+	var h := _make_box(COLOR_TERRA_HOVER, COLOR_TERRA_BORDER, 1, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 3, 0)
+	var p := _make_box(COLOR_TERRA_PRESSED, COLOR_TERRA_BORDER, 1, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 1, 1)
 	_apply_button_palette(btn, n, h, p, COLOR_CREAM_TEXT)
 
 
-## Styles a secondary back or utility button (Parchment + Ink border).
+## Styles a secondary back or utility button (Parchment + Ink border + soft shadow).
 static func style_back_button(btn: Button) -> void:
-	var n := _make_box(COLOR_PARCHMENT_NORMAL, COLOR_PARCHMENT_BORDER, 2)
-	var h := _make_box(COLOR_PARCHMENT_HOVER, COLOR_PARCHMENT_BORDER, 2)
-	var p := _make_box(COLOR_PARCHMENT_PRESSED, COLOR_PARCHMENT_BORDER, 2)
+	var n := _make_box(COLOR_PARCHMENT_NORMAL, COLOR_PARCHMENT_BORDER, 2, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 3, 0)
+	var h := _make_box(COLOR_PARCHMENT_HOVER, COLOR_PARCHMENT_BORDER, 2, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 3, 0)
+	var p := _make_box(COLOR_PARCHMENT_PRESSED, COLOR_PARCHMENT_BORDER, 2, PILL_CORNER_RADIUS_PX, PILL_PAD_H_PX, PILL_PAD_V_PX, 2, 1)
 	_apply_button_palette(btn, n, h, p, COLOR_INK_TEXT)
 
 
 ## Styles a segmented tab toggle button reflecting active vs inactive visual hierarchy.
 static func style_segmented_tab(btn: Button, is_active: bool) -> void:
 	if is_active:
-		var n := _make_box(COLOR_TERRA_NORMAL, COLOR_TERRA_BORDER, 2, 8, 14, 7)
-		var h := _make_box(COLOR_TERRA_HOVER, COLOR_TERRA_BORDER, 2, 8, 14, 7)
-		var p := _make_box(COLOR_TERRA_PRESSED, COLOR_TERRA_BORDER, 2, 8, 14, 7)
+		var n := _make_box(COLOR_TERRA_NORMAL, COLOR_TERRA_BORDER, 2, 8, 14, 7, 3, 0)
+		var h := _make_box(COLOR_TERRA_HOVER, COLOR_TERRA_BORDER, 2, 8, 14, 7, 3, 0)
+		var p := _make_box(COLOR_TERRA_PRESSED, COLOR_TERRA_BORDER, 2, 8, 14, 7, 2, 1)
 		_apply_button_palette(btn, n, h, p, COLOR_CREAM_TEXT)
 	else:
-		var n := _make_box(COLOR_PARCHMENT_NORMAL, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7)
-		var h := _make_box(COLOR_PARCHMENT_HOVER, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7)
-		var p := _make_box(COLOR_PARCHMENT_PRESSED, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7)
+		var n := _make_box(COLOR_PARCHMENT_NORMAL, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7, 3, 0)
+		var h := _make_box(COLOR_PARCHMENT_HOVER, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7, 3, 0)
+		var p := _make_box(COLOR_PARCHMENT_PRESSED, COLOR_PARCHMENT_BORDER, 1, 8, 14, 7, 1, 1)
 		_apply_button_palette(btn, n, h, p, COLOR_INK_TEXT)
+
+
+## Styles a top-HUD parchment status pill with subtle warm Citampi shadow and bottom lip.
+static func style_hud_status_pill(panel: PanelContainer) -> void:
+	if not is_instance_valid(panel):
+		return
+	var sb := _make_box(Color(0.996, 0.984, 0.949, 0.94), COLOR_PARCHMENT_BORDER, 2, 10, 10, 6, 3, 0)
+	panel.add_theme_stylebox_override("panel", sb)
 
 
 ## Creates a non-interactive Tiny Bloomhide brand seal TextureRect for HUD pills and modal headers.

@@ -238,3 +238,72 @@ static func play_posture(host: Node, portrait_rect: Control, posture_id: String,
 	else:
 		tw.tween_property(portrait_rect, "scale", Vector2.ONE, 0.16)
 		tw.parallel().tween_property(portrait_rect, "position:y", target_y, 0.14)
+
+
+## Applies Citampi parchment drop-shadow & caramel bevel trim to dialogue stage & speaker nameplate.
+static func style_dialogue_stage_card(dialogue_panel: PanelContainer, speaker_badge: PanelContainer, accent_hex: String) -> void:
+	if is_instance_valid(dialogue_panel):
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.996, 0.984, 0.949, 0.97)
+		sb.border_color = Color(0.451, 0.306, 0.173, 1.0)
+		sb.set_border_width_all(2)
+		sb.border_width_bottom = 5
+		sb.set_corner_radius_all(14)
+		sb.shadow_color = Color(0.14, 0.10, 0.06, 0.24)
+		sb.shadow_size = 7
+		sb.shadow_offset = Vector2(0, 4)
+		sb.content_margin_left = 18
+		sb.content_margin_right = 18
+		sb.content_margin_top = 14
+		sb.content_margin_bottom = 14
+		dialogue_panel.add_theme_stylebox_override("panel", sb)
+	if is_instance_valid(speaker_badge):
+		var badge_sb := StyleBoxFlat.new()
+		badge_sb.bg_color = Color.from_string(accent_hex, Color(0.549, 0.247, 0.145, 1.0))
+		badge_sb.border_color = Color(0.24, 0.16, 0.10, 0.85)
+		badge_sb.set_border_width_all(1)
+		badge_sb.border_width_bottom = 3
+		badge_sb.set_corner_radius_all(8)
+		badge_sb.shadow_color = Color(0.14, 0.10, 0.06, 0.20)
+		badge_sb.shadow_size = 3
+		badge_sb.shadow_offset = Vector2(0, 2)
+		badge_sb.content_margin_left = 12
+		badge_sb.content_margin_right = 12
+		badge_sb.content_margin_top = 5
+		badge_sb.content_margin_bottom = 5
+		speaker_badge.add_theme_stylebox_override("panel", badge_sb)
+
+
+## Animates subtle Citampi typewriter text reveal on body_label via visible_ratio.
+static func start_typewriter_reveal(host: Node, body_label: Label, full_text: String) -> void:
+	if not is_instance_valid(body_label):
+		return
+	if body_label.has_meta("typewriter_tween"):
+		var old_tw: Variant = body_label.get_meta("typewriter_tween")
+		if old_tw is Tween and (old_tw as Tween).is_valid():
+			(old_tw as Tween).kill()
+	body_label.text = full_text
+	if not is_instance_valid(host) or not host.is_inside_tree() or full_text.is_empty():
+		body_label.visible_ratio = 1.0
+		return
+	body_label.visible_ratio = 0.0
+	var dur: float = clampf(float(full_text.length()) / 54.0, 0.22, 1.0)
+	var tw := host.create_tween()
+	body_label.set_meta("typewriter_tween", tw)
+	tw.tween_property(body_label, "visible_ratio", 1.0, dur)
+
+
+## If typewriter reveal is still animating, completes it immediately and returns true.
+static func finish_typewriter_if_active(body_label: Label) -> bool:
+	if not is_instance_valid(body_label):
+		return false
+	if body_label.has_meta("typewriter_tween"):
+		var old_tw: Variant = body_label.get_meta("typewriter_tween")
+		if old_tw is Tween and (old_tw as Tween).is_valid():
+			(old_tw as Tween).kill()
+			body_label.visible_ratio = 1.0
+			return true
+	if body_label.visible_ratio < 0.99:
+		body_label.visible_ratio = 1.0
+		return true
+	return false

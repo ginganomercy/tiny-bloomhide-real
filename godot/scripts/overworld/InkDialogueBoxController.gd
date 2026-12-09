@@ -230,13 +230,7 @@ func open_npc_dialogue(gs: Node, npc_id: String, time_of_day: String) -> void:
 
 
 func _apply_speaker_badge_color(accent_hex: String) -> void:
-	if not is_instance_valid(speaker_badge):
-		return
-	var sb := speaker_badge.get_theme_stylebox("panel") as StyleBoxFlat
-	if sb:
-		var custom_sb := sb.duplicate() as StyleBoxFlat
-		custom_sb.bg_color = Color.from_string(accent_hex, Color(0.549, 0.247, 0.145, 1.0))
-		speaker_badge.add_theme_stylebox_override("panel", custom_sb)
+	PortraitChoreographer.style_dialogue_stage_card(self, speaker_badge, accent_hex)
 
 
 func _animate_stage_entrance() -> void:
@@ -284,6 +278,7 @@ func _render_current_page() -> void:
 				social_row, chatter_btn, heart_event_btn, show_specimen_select, show_specimen_btn, gs, current_npc_id, _current_npc_spec
 			)
 	_refresh_choices_for_page(not has_more_pages)
+	PortraitChoreographer.start_typewriter_reveal(self, body_label, body_label.text)
 
 
 func _apply_page_expression() -> void:
@@ -355,6 +350,7 @@ func _clear_choices_box() -> void:
 
 
 func _on_next_page_pressed() -> void:
+	PortraitChoreographer.finish_typewriter_if_active(body_label)
 	if _page_idx < _pages.size() - 1:
 		_page_idx += 1
 		if is_instance_valid(player_portrait_rect) and player_portrait_rect.visible:

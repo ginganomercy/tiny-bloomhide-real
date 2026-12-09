@@ -43,10 +43,12 @@ var last_tap_time_ms: int = -1000
 @onready var top_margin: MarginContainer = $TopHudLayer/TopMargin
 @onready var bottom_margin: MarginContainer = $TopHudLayer/BottomMargin
 @onready var sky_backdrop: Sprite2D = $SkyBackdrop
+@onready var back_moss_layer: Node2D = get_node_or_null("BackMossLayer") as Node2D
 @onready var branch_path: Path2D = $BranchOrchidPath
 @onready var moss_path: Path2D = $MossFloorPath
 @onready var host_plant_layer: Node2D = $HostPlantLayer
 @onready var creatures_root: Node2D = $CreaturesYSort
+@onready var foreground_grass_layer: Node2D = get_node_or_null("ForegroundGrassLayer") as Node2D
 
 @onready var header_stats_label: Label = %HeaderStatsLabel
 @onready var mute_audio_btn: Button = %MuteAudioBtn
@@ -69,6 +71,7 @@ func _ready() -> void:
 	habitat_data = HabitatLoader.load_json_dict(HABITAT_JSON_PATH)
 	manifest_data = HabitatLoader.load_json_dict(MANIFEST_JSON_PATH)
 	HabitatLoader.apply_conservatory_backdrop(sky_backdrop, BG_TEX_PATH, VIEWPORT_SIZE)
+	HabitatLoader.populate_conservatory_depth(foreground_grass_layer, back_moss_layer, VIEWPORT_SIZE)
 	HabitatLoader.populate_path_from_spline(branch_path, habitat_data, "BRANCH_ORCHID_PERCH", VIEWPORT_SIZE)
 	HabitatLoader.populate_path_from_spline(moss_path, habitat_data, "MOSS_FLOOR_WIDE", VIEWPORT_SIZE)
 	HabitatLoader.spawn_host_props(host_plant_layer, habitat_data, manifest_data, RIG_SHADER, VIEWPORT_SIZE)
@@ -240,6 +243,7 @@ func _trigger_selected_reaction(reaction_type: String) -> void:
 	var node: Node2D = creature_nodes.get(selected_instance_id) as Node2D
 	if is_instance_valid(node) and node.has_method("trigger_care_reaction"):
 		node.trigger_care_reaction(reaction_type)
+		HabitatLoader.spawn_care_burst(creatures_root, node.position, reaction_type)
 
 
 func _on_toggle_audio_mute_pressed() -> void:

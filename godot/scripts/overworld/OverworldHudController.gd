@@ -13,10 +13,13 @@ const FALLBACK_D_PAD_DIRS := {
 }
 
 
-## Styles top-bar global destination buttons with shared UiNavStyleHelper tokens.
+## Styles top-bar global destination buttons and status pills with shared UiNavStyleHelper tokens.
 static func apply_hud_nav_styles(host: Node) -> void:
+	UiNavStyleHelper.style_hud_status_pill(host.get_node_or_null("%CompassBadge") as PanelContainer)
 	UiNavStyleHelper.style_active_location(host.get_node_or_null("%SaveBtn") as Button)
 	UiNavStyleHelper.style_back_button(host.get_node_or_null("%JournalBtn") as Button)
+	UiNavStyleHelper.style_back_button(host.get_node_or_null("%MuteAudioBtn") as Button)
+	UiNavStyleHelper.style_back_button(host.get_node_or_null("%TimePhaseBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%TerrariumBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%LabShopBtn") as Button)
 	UiNavStyleHelper.style_global_destination(host.get_node_or_null("%CatalogBtn") as Button)

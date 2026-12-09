@@ -56,9 +56,9 @@ game-dev/
 │   │   ├── overworld/        # OverworldController, PlayerOverworld2D, CircadianLighting2D, NPC/Critter/Motion/Portal
 │   │   ├── scenes/           # Scene controllers & presenters ({title,terrarium,catalog,breeding,expedition}/)
 │   │   ├── services/         # Autoload Facades (GameStateService, AudioFeedbackService, MobileSafeAreaService) + domains/
-│   │   ├── tests/            # 29 Godot headless verification suites ({unit,integration,pipeline}/)
+│   │   ├── tests/            # 30 Godot headless verification suites ({unit,integration,pipeline}/)
 │   │   └── ui/               # BotanicalTheme, PortraitChoreographer, UiNavStyleHelper & modal/DPad controllers
-│   ├── shaders/              # wingspan_creature_rig.gdshader, wingspan_rarity.gdshader, character_portrait_live.gdshader
+│   ├── shaders/              # wingspan_creature_rig, wingspan_rarity, character_portrait_live, overworld_water_sunbeam (.gdshader)
 │   ├── data/                 # Synced runtime configs (terrarium_habitat.json, species_catalog.json, overworld_maps.json)
 │   └── assets/               # Synced WebP cutouts, pixel sheets, branding icons & backdrops
 ├── src/                      # Clean Architecture TypeScript simulation ({domain,application,infrastructure}/)
@@ -85,7 +85,7 @@ game-dev/
 # 1. Sinkronkan katalog XML, peta overworld, manifest & WebP sprites ke godot/
 bun run sync:assets
 
-# 2. Jalankan verifikasi penuh lokal (asset sync + 47 suite TypeScript + 29 suite Godot headless)
+# 2. Jalankan verifikasi penuh lokal (asset sync + 48 suite TypeScript + 30 suite Godot headless)
 bun run verify:all
 
 # 3. Jalankan unit test helper CI Python
@@ -102,7 +102,7 @@ bun run run:editor
 
 | Kategori | Dokumen Utama | Isi Singkat |
 |---|---|---|
-| **Index Dokumentasi** | [docs/README.md](docs/README.md) | Peta dokumentasi & matriks riwayat Sprint 1–32 |
+| **Index Dokumentasi** | [docs/README.md](docs/README.md) | Peta dokumentasi & matriks riwayat Sprint 1–70 |
 | **Godot & MCP Guide** | [godot/README.md](godot/README.md) | Menjalankan proyek di Godot 4.7.2, shader rig & setup Godot MCP |
 | **Arsitektur & Konvensi** | [module-boundaries.md](docs/architecture/module-boundaries.md) · [coding-conventions.md](docs/architecture/coding-conventions.md) | Batas layer, dependency direction, type safety & docstring rules |
 | **Desain Game & Spesies** | [game-knowledge-bible.md](docs/design/game-knowledge-bible.md) · [game-systems-logic.md](docs/design/game-systems-logic.md) · [species-encyclopedia.md](docs/design/species-encyclopedia.md) | Lore, formula genetika/ekonomi & ensiklopedia 12 spesies |

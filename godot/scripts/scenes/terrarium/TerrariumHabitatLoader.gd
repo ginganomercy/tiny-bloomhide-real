@@ -181,3 +181,76 @@ static func resolve_spline_for_specimen(sp_id: String, stage: String, splines: D
 	if sp_id == "MDW_02" or (sp_id in ["MDW_01", "MDW_03"] and stage != "IMAGO"):
 		return splines.get("FOLIAGE_MEADOW_LEFT", {}).get("points", [])
 	return splines.get("MOSS_FLOOR_WIDE", {}).get("points", [])
+
+
+## Populates diagonal conservatory light shafts and subtle foreground leaf silhouettes for scene depth.
+static func populate_conservatory_depth(
+	foreground_layer: Node2D,
+	back_moss_layer: Node2D,
+	viewport_size: Vector2
+) -> void:
+	if is_instance_valid(back_moss_layer):
+		for child in back_moss_layer.get_children():
+			child.queue_free()
+		var shafts := [
+			[Vector2(0.16, 0.0), Vector2(0.28, 0.0), Vector2(0.49, 1.0), Vector2(0.32, 1.0)],
+			[Vector2(0.56, 0.0), Vector2(0.68, 0.0), Vector2(0.88, 1.0), Vector2(0.71, 1.0)]
+		]
+		for pts_norm in shafts:
+			var poly := Polygon2D.new()
+			var pts := PackedVector2Array()
+			for p in pts_norm:
+				pts.append(Vector2(p.x * viewport_size.x, p.y * viewport_size.y))
+			poly.polygon = pts
+			poly.vertex_colors = PackedColorArray([
+				Color(1.0, 0.96, 0.80, 0.08),
+				Color(1.0, 0.96, 0.80, 0.07),
+				Color(1.0, 0.96, 0.80, 0.0),
+				Color(1.0, 0.96, 0.80, 0.0)
+			])
+			back_moss_layer.add_child(poly)
+
+	if is_instance_valid(foreground_layer):
+		for child in foreground_layer.get_children():
+			child.queue_free()
+		foreground_layer.z_index = 6
+		var tufts := [
+			PackedVector2Array([Vector2(0.0, 1.0), Vector2(0.0, 0.83), Vector2(0.05, 0.88), Vector2(0.09, 0.81), Vector2(0.14, 1.0)]),
+			PackedVector2Array([Vector2(1.0, 1.0), Vector2(0.87, 1.0), Vector2(0.92, 0.82), Vector2(0.96, 0.89), Vector2(1.0, 0.80)])
+		]
+		for norm_poly in tufts:
+			var leaf_sil := Polygon2D.new()
+			var scaled := PackedVector2Array()
+			for p in norm_poly:
+				scaled.append(Vector2(p.x * viewport_size.x, p.y * viewport_size.y))
+			leaf_sil.polygon = scaled
+			leaf_sil.color = Color(0.14, 0.24, 0.14, 0.42)
+			foreground_layer.add_child(leaf_sil)
+
+
+## Emits a lightweight budgeted CPUParticles2D care burst (mist droplets or honey feed sparkles).
+static func spawn_care_burst(parent_root: Node2D, world_pos: Vector2, kind: String) -> void:
+	if not is_instance_valid(parent_root):
+		return
+	var burst := CPUParticles2D.new()
+	burst.position = world_pos + Vector2(0.0, -14.0)
+	burst.amount = 10
+	burst.one_shot = true
+	burst.explosiveness = 0.88
+	burst.lifetime = 0.72
+	burst.spread = 160.0
+	burst.direction = Vector2(0.0, -1.0)
+	burst.initial_velocity_min = 38.0
+	burst.initial_velocity_max = 78.0
+	burst.scale_amount_min = 2.5
+	burst.scale_amount_max = 4.8
+	if kind == "MIST":
+		burst.color = Color(0.52, 0.86, 0.98, 0.85)
+		burst.gravity = Vector2(0.0, 110.0)
+	else:
+		burst.color = Color(0.98, 0.84, 0.34, 0.92)
+		burst.gravity = Vector2(0.0, -36.0)
+	parent_root.add_child(burst)
+	burst.emitting = true
+	if burst.has_signal("finished"):
+		burst.finished.connect(burst.queue_free)

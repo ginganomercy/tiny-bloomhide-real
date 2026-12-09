@@ -1,6 +1,6 @@
 # 📚 Indeks Dokumentasi & Panduan Repositori — *Tiny Bloomhide*
 
-Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–64).
+Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–70).
 
 ---
 
@@ -19,7 +19,7 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 
 ---
 
-## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–64*)
+## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–70*)
 
 | Sprint | Fokus & Modul | Status | Artefak Kunci | Verifikasi |
 |---|---|---|---|---|
@@ -85,6 +85,12 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 | **Sprint 62** | Interaksi Dialog Mendalam: `Kisah Hati`, `Obrolan Warga` & `Tunjukkan Serangga` | ✅ Selesai | `DialogueBondingController.gd`, `InkDialogueBox.{tscn,gd}` (`SocialRow`) | `unit/test_npc_depth_and_pixel_chibi.gd` |
 | **Sprint 63** | Dossier Lengkap Warga di `StoryJournalModal` & Indikator `HEART_READY` Overworld | ✅ Selesai | `StoryJournalModalController.gd`, `OverworldWorldBuilder.gd` | `unit/test_npc_depth_and_pixel_chibi.gd` |
 | **Sprint 64** | Verifikasi Menyeluruh, Guardrail Piksel Unik & Sinkronisasi Docs `v1.4.0` | ✅ Selesai | `test_npc_depth_and_pixel_chibi.gd`, `npc-depth-and-pixel.test.ts`, `docs/` | `bun run verify:all` |
+| **Sprint 65** | Native `32×32` Citampi Overworld Tileset Overhaul (`256×96`, 4× detail) | ✅ Selesai | `build_pixel_world_tileset.py`, `overworld_tileset.png` | `pipeline/test_pixel_assets.gd` |
+| **Sprint 66** | Living Overworld Transitions: Water Shimmer, Curb/Shore Trims & Dusk Tween | ✅ Selesai | `overworld_water_sunbeam.gdshader`, `OverworldWorldBuilder.gd`, `CircadianLighting2D.gd` | `unit/test_citampi_graphics_polish.gd` |
+| **Sprint 67** | Kedalaman Multi-Plane Conservatory Terarium & Care Burst `CPUParticles2D` | ✅ Selesai | `TerrariumMain.tscn` (`<= 14`), `TerrariumHabitatLoader.gd`, `TerrariumSceneController.gd` | `unit/test_citampi_graphics_polish.gd` |
+| **Sprint 68** | Polesan Kartu Perkamen Citampi, Tombol Taktil 3D & Status Pill HUD | ✅ Selesai | `BotanicalTheme.gd`, `UiNavStyleHelper.gd`, `OverworldHudController.gd`, `.tscn` HUDs | `unit/test_citampi_graphics_polish.gd` |
+| **Sprint 69** | Stage Dialog Typewriter Cadence & Debu Pollen TitleScreen | ✅ Selesai | `PortraitChoreographer.gd`, `InkDialogueBoxController.gd`, `TitleScreenController.gd` | `unit/test_citampi_graphics_polish.gd` |
+| **Sprint 70** | Guardrail Regresi Grafis Citampi, Verifikasi Penuh & Sinkronisasi Docs `v1.5.0` | ✅ Selesai | `test_citampi_graphics_polish.gd`, `citampi-graphics-polish.test.ts`, `docs/` | `bun run verify:all` |
 
 ---
 
