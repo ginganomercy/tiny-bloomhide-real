@@ -172,7 +172,7 @@ func _update_save_availability() -> void:
 
 func _update_version_label() -> void:
 	if is_instance_valid(version_label):
-		version_label.text = "Tiny Bloomhide v1.0.2 · Lembah Kabut Studio · Godot 4.7 (GL Compatibility)"
+		version_label.text = "Tiny Bloomhide v2.1.0 · Lembah Kabut Studio · Godot 4.7 (GL Compatibility)"
 
 
 func _bind_centered_pivot(target: Control) -> void:
