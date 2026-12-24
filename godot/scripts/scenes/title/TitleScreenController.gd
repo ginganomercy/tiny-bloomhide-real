@@ -10,6 +10,7 @@ signal modal_closed(modal_name: String)
 
 const OVERWORLD_SCENE_PATH := "res://scenes/screens/OverworldWorld.tscn"
 const CATALOG_SCENE_PATH := "res://scenes/screens/CollectionCatalog.tscn"
+const VisualRouter = preload("res://scripts/diorama/SceneVisualRouter.gd")
 
 const BREATHING_SCALE_TARGET := Vector2(1.032, 1.032)
 const BREATHING_SCALE_BASE := Vector2(1.0, 1.0)
@@ -288,7 +289,7 @@ func _on_continue_pressed() -> void:
 	if gs and gs.has_method("is_prologue_completed") and not gs.is_prologue_completed():
 		if gs.has_method("request_prologue_autoplay"):
 			gs.request_prologue_autoplay()
-	_transition_to(OVERWORLD_SCENE_PATH)
+	_transition_to(VisualRouter.resolve_overworld_scene(gs))
 
 
 func _on_new_game_pressed() -> void:
@@ -311,7 +312,7 @@ func _start_new_game() -> void:
 		gs.reset_save()
 	if gs and gs.has_method("request_prologue_autoplay"):
 		gs.request_prologue_autoplay()
-	_transition_to(OVERWORLD_SCENE_PATH)
+	_transition_to(VisualRouter.resolve_overworld_scene(gs))
 
 
 func _on_new_game_cancel_pressed() -> void:

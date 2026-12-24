@@ -1,6 +1,6 @@
 # 📚 Indeks Dokumentasi & Panduan Repositori — *Tiny Bloomhide*
 
-Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–70).
+Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan penelusuran arsitektur, desain domain game, panduan operasional rilis, dan arsip rencana sprint (Sprint 1–84).
 
 ---
 
@@ -19,7 +19,7 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 
 ---
 
-## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–70*)
+## 🗺️ 3. Matriks Riwayat Sprint (*Sprint History Matrix 1–84*)
 
 | Sprint | Fokus & Modul | Status | Artefak Kunci | Verifikasi |
 |---|---|---|---|---|
@@ -91,6 +91,11 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 | **Sprint 68** | Polesan Kartu Perkamen Citampi, Tombol Taktil 3D & Status Pill HUD | ✅ Selesai | `BotanicalTheme.gd`, `UiNavStyleHelper.gd`, `OverworldHudController.gd`, `.tscn` HUDs | `unit/test_citampi_graphics_polish.gd` |
 | **Sprint 69** | Stage Dialog Typewriter Cadence & Debu Pollen TitleScreen | ✅ Selesai | `PortraitChoreographer.gd`, `InkDialogueBoxController.gd`, `TitleScreenController.gd` | `unit/test_citampi_graphics_polish.gd` |
 | **Sprint 70** | Guardrail Regresi Grafis Citampi, Verifikasi Penuh & Sinkronisasi Docs `v1.5.0` | ✅ Selesai | `test_citampi_graphics_polish.gd`, `citampi-graphics-polish.test.ts`, `docs/` | `bun run verify:all` |
+| **Sprint 71–74** | Overworld Semi-3D HD-2D Diorama (`OverworldWorld3D`, 3-Tier Topografi, Konservatori/Toko 2.5D, `MultiMesh` Flora, `Sprite3D` Chibi & Router) | ✅ Selesai | `godot/scripts/diorama/*`, `OverworldWorld3D.tscn`, `water_plane_3d.gdshader`, `SceneVisualRouter.gd` | `integration/test_semi_3d_diorama.gd` |
+| **Sprint 75–76** | Terarium Kotak Kaca 2.5D (`TerrariumMain3D`), `InsectCreature3D`, Orbit `±14°` & Efek Perawatan 3D | ✅ Selesai | `TerrariumMain3D.tscn`, `Terrarium3DController.gd`, `Terrarium3DHabitatBuilder.gd`, `wingspan_creature_3d.gdshader` | `integration/test_semi_3d_diorama.gd` |
+| **Sprint 77–78** | Aktivasi Default `2.5D`, Guardrail `gl_compatibility`, Validasi Bounds `2400×1080` & Docs `v2.0.0` | ✅ Selesai | `test_semi_3d_diorama.gd`, `semi-3d-diorama.test.ts`, `test_layout_bounds.gd`, `docs/` | `bun run verify:all` |
+| **Sprint 79–81** | Perbaikan Presisi Pintu Portal 3D, Tekstur Bangunan Citampi, Tangga/Pagar/Air Terjun, Clamp Kamera & 5 Partikel Bioma | ✅ Selesai | `World3DTextureFactory.gd`, `World3DAtmosphereFX.gd`, `World3DTerrainBuilder.gd` | `integration/test_semi_3d_diorama.gd` |
+| **Sprint 82–84** | Pahatan Lumut/Driftwood/Anggrek 3D, Billboard Adaptif Kamera, Reaksi Perawatan & Verifikasi Penuh `v2.1.0` | ✅ Selesai | `Terrarium3DHabitatBuilder.gd`, `InsectCreature3D.gd`, `OverworldNpc3D.gd`, `docs/` | `bun run verify:all` |
 
 ---
 

@@ -16,6 +16,7 @@ const INSPECTOR_SPEED_HZ: float = 0.52
 const TERRARIUM_SCENE_PATH := "res://scenes/screens/TerrariumMain.tscn"
 const EXPEDITION_SCENE_PATH := "res://scenes/screens/FieldExpedition.tscn"
 const BREEDING_SHOP_SCENE_PATH := "res://scenes/screens/BreedingShop.tscn"
+const VisualRouter = preload("res://scripts/diorama/SceneVisualRouter.gd")
 const OVERWORLD_SCENE_PATH := "res://scenes/screens/OverworldWorld.tscn"
 
 var active_tab: String = "COLLECTION" # "COLLECTION" | "ATLAS"
@@ -296,11 +297,11 @@ func _on_game_state_changed() -> void:
 
 
 func _on_back_to_terrarium_pressed() -> void:
-	get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_terrarium_scene(_get_game_state()))
 
 
 func _on_terrarium_pressed() -> void:
-	get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_terrarium_scene(_get_game_state()))
 
 
 func _on_expedition_pressed() -> void:
@@ -308,7 +309,7 @@ func _on_expedition_pressed() -> void:
 
 
 func _on_overworld_pressed() -> void:
-	get_tree().change_scene_to_file(OVERWORLD_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_overworld_scene(_get_game_state()))
 
 
 ## Returns to the recorded caller scene or falls back to the overworld map.

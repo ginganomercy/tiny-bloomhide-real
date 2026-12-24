@@ -11,6 +11,7 @@ const OVERWORLD_SCENE_PATH := "res://scenes/screens/OverworldWorld.tscn"
 const UiNavStyleHelper = preload("res://scripts/ui/UiNavStyleHelper.gd")
 const LabPresenterScript = preload("res://scripts/scenes/breeding/BreedingLabPresenter.gd")
 const ShopPresenterScript = preload("res://scripts/scenes/breeding/OrderShopPresenter.gd")
+const VisualRouter = preload("res://scripts/diorama/SceneVisualRouter.gd")
 
 var active_tab: String = "LAB" # "LAB" | "SHOP"
 var parent_a_id: String = ""
@@ -205,7 +206,7 @@ func _on_back_pressed() -> void:
 
 
 func _on_terrarium_pressed() -> void:
-	get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_terrarium_scene(_get_game_state()))
 
 
 func _on_expedition_pressed() -> void:
@@ -213,7 +214,7 @@ func _on_expedition_pressed() -> void:
 
 
 func _on_overworld_pressed() -> void:
-	get_tree().change_scene_to_file(OVERWORLD_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_overworld_scene(_get_game_state()))
 
 
 ## Handles mobile/keyboard back navigation cleanly back to the Overworld.

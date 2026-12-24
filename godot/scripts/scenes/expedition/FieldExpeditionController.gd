@@ -11,6 +11,7 @@ const MANIFEST_JSON_PATH := "res://assets/sprites/manifest.json"
 const TERRARIUM_SCENE_PATH := "res://scenes/screens/TerrariumMain.tscn"
 const CATALOG_SCENE_PATH := "res://scenes/screens/CollectionCatalog.tscn"
 const BREEDING_SHOP_SCENE_PATH := "res://scenes/screens/BreedingShop.tscn"
+const VisualRouter = preload("res://scripts/diorama/SceneVisualRouter.gd")
 const SWEET_SPOT_MIN_U: float = 0.35
 const SWEET_SPOT_MAX_U: float = 0.65
 const FLOURISHING_VITALITY_MIN: int = 70
@@ -274,7 +275,7 @@ func _on_swing_net_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_terrarium_scene(_get_game_state()))
 
 
 func _on_catalog_pressed() -> void:
@@ -290,7 +291,7 @@ func _on_lab_shop_pressed() -> void:
 
 ## Handles Android/Escape back navigation to return cleanly to the terrarium scene.
 func handle_back_request() -> bool:
-	get_tree().change_scene_to_file(TERRARIUM_SCENE_PATH)
+	get_tree().change_scene_to_file(VisualRouter.resolve_terrarium_scene(_get_game_state()))
 	return true
 
 

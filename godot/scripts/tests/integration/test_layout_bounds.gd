@@ -28,7 +28,9 @@ func _init() -> void:
 	var scenes := [
 		"res://scenes/screens/TitleScreen.tscn",
 		"res://scenes/screens/TerrariumMain.tscn",
+		"res://scenes/screens/TerrariumMain3D.tscn",
 		"res://scenes/screens/OverworldWorld.tscn",
+		"res://scenes/screens/OverworldWorld3D.tscn",
 		"res://scenes/screens/CollectionCatalog.tscn",
 		"res://scenes/screens/FieldExpedition.tscn",
 		"res://scenes/screens/BreedingShop.tscn"
@@ -63,7 +65,7 @@ func _init() -> void:
 						_fail("%s @ %s -> %s overflowed bounds: x=%.1f w=%.1f" % [path, str(vp["label"]), ctrl_name, c.global_position.x, c.size.x])
 						return
 
-			if path.ends_with("TerrariumMain.tscn"):
+			if path.ends_with("TerrariumMain.tscn") or path.ends_with("TerrariumMain3D.tscn"):
 				# Stress test long unwrapped text in Terrarium HUD must stay clipped <= 950px
 				var title_lbl := inst.find_child("SelectedTitleLabel", true, false) as Label
 				var stats_lbl := inst.find_child("SelectedStatsLabel", true, false) as Label

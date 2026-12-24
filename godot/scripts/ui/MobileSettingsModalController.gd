@@ -7,6 +7,7 @@ extends PanelContainer
 signal settings_closed
 signal settings_changed(settings: Dictionary)
 
+const VisualRouter = preload("res://scripts/diorama/SceneVisualRouter.gd")
 const DEFAULT_SFX_PCT: int = 85
 const DEFAULT_BGM_PCT: int = 60
 
@@ -29,9 +30,12 @@ var cur_sfx_pct: int = DEFAULT_SFX_PCT
 var cur_bgm_pct: int = DEFAULT_BGM_PCT
 var cur_control_mode: String = "DPAD_FIXED"
 var cur_target_fps: int = 60
+var cur_visual_mode: String = "2D"
+var visual_mode_btn: Button = null
 
 
 func _ready() -> void:
+	_ensure_visual_mode_btn()
 	if is_instance_valid(close_btn) and not close_btn.pressed.is_connected(_on_close_pressed):
 		close_btn.pressed.connect(_on_close_pressed)
 	if is_instance_valid(mute_toggle_btn) and not mute_toggle_btn.pressed.is_connected(_on_mute_toggle_pressed):
@@ -89,6 +93,7 @@ func sync_from_services() -> void:
 		if gs.has_method("get_performance_settings"):
 			var p_cfg: Dictionary = gs.get_performance_settings()
 			cur_target_fps = int(p_cfg.get("targetFps", 60))
+		cur_visual_mode = VisualRouter.get_visual_mode(gs)
 
 	_refresh_ui_labels()
 	_refresh_save_status()
@@ -129,6 +134,8 @@ func _refresh_ui_labels() -> void:
 		control_mode_btn.text = "🎮 Mode: D-Pad Tetap" if cur_control_mode == "DPAD_FIXED" else "🕹 Mode: Joystick Geser"
 	if is_instance_valid(fps_mode_btn):
 		fps_mode_btn.text = "⚡ Target: 60 FPS (Mulus)" if cur_target_fps >= 60 else "🔋 Target: 30 FPS (Hemat Daya)"
+	if is_instance_valid(visual_mode_btn):
+		visual_mode_btn.text = "🌿 Grafis: Semi-3D (HD-2D)" if cur_visual_mode == VisualRouter.MODE_3D else "🗺 Grafis: Klasik 2D"
 
 
 func _on_mute_toggle_pressed() -> void:
@@ -198,3 +205,34 @@ func _on_close_pressed() -> void:
 	if audio and audio.has_method("play_sfx"):
 		audio.play_sfx("UI_TAP")
 	close_modal()
+
+
+func _ensure_visual_mode_btn() -> void:
+	if not is_instance_valid(fps_mode_btn):
+		return
+	var parent := fps_mode_btn.get_parent()
+	if parent == null or is_instance_valid(visual_mode_btn):
+		return
+	visual_mode_btn = Button.new()
+	visual_mode_btn.name = "VisualModeBtn"
+	visual_mode_btn.custom_minimum_size = Vector2(0, 44)
+	visual_mode_btn.focus_mode = Control.FOCUS_NONE
+	visual_mode_btn.pressed.connect(_on_visual_mode_pressed)
+	parent.add_child(visual_mode_btn)
+	parent.move_child(visual_mode_btn, fps_mode_btn.get_index() + 1)
+
+
+func _on_visual_mode_pressed() -> void:
+	cur_visual_mode = VisualRouter.MODE_3D if cur_visual_mode != VisualRouter.MODE_3D else VisualRouter.MODE_2D
+	var gs := _get_game_state()
+	VisualRouter.set_visual_mode(gs, cur_visual_mode)
+	_refresh_ui_labels()
+	var audio := _get_audio()
+	if audio and audio.has_method("play_sfx"):
+		audio.play_sfx("UI_TAP")
+	if is_inside_tree():
+		var cur := get_tree().current_scene
+		if cur and (cur.name == "OverworldWorld" or cur.name == "OverworldWorld3D"):
+			get_tree().call_deferred("change_scene_to_file", VisualRouter.resolve_overworld_scene(gs))
+		elif cur and (cur.name == "TerrariumMain" or cur.name == "TerrariumMain3D"):
+			get_tree().call_deferred("change_scene_to_file", VisualRouter.resolve_terrarium_scene(gs))
