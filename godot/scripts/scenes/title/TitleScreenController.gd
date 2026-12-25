@@ -11,6 +11,7 @@ signal modal_closed(modal_name: String)
 const OVERWORLD_SCENE_PATH := "res://scenes/screens/OverworldWorld.tscn"
 const CATALOG_SCENE_PATH := "res://scenes/screens/CollectionCatalog.tscn"
 const VisualRouter = preload("res://scripts/diorama/SceneVisualRouter.gd")
+const CinematicStage = preload("res://scripts/scenes/title/TitleCinematicStage.gd")
 
 const BREATHING_SCALE_TARGET := Vector2(1.032, 1.032)
 const BREATHING_SCALE_BASE := Vector2(1.0, 1.0)
@@ -43,15 +44,22 @@ const FADE_DURATION_SEC: float = 0.25
 
 @onready var fade_overlay: ColorRect = %FadeOverlay
 @onready var version_label: Label = %VersionLabel
+@onready var cinematic_backdrop_host: Control = get_node_or_null("%CinematicBackdropHost") as Control
+@onready var frosted_menu_card: Control = get_node_or_null("%FrostedMenuCard") as Control
+@onready var ambiance_pill_btn: Button = get_node_or_null("%AmbiancePillBtn") as Button
+@onready var wordmark_logo: TextureRect = get_node_or_null("%WordmarkLogo") as TextureRect
+@onready var logo_stage: Control = get_node_or_null("MainContainer/HBox/BrandSection/LogoStage") as Control
 
 var _is_transitioning: bool = false
 var _breathing_tween: Tween = null
 var _sparkles_tween: Tween = null
 var _medallion_tween: Tween = null
+var _cinematic_refs: Dictionary = {}
 
 
 ## Initializes menu bindings, checks save availability, and starts entry animations.
 func _ready() -> void:
+	_mount_cinematic_stage()
 	_wire_buttons()
 	_wire_modals()
 	_update_save_availability()
@@ -59,8 +67,14 @@ func _ready() -> void:
 	_start_mascot_breathing()
 	_start_medallion_and_sparkles()
 	_spawn_ambient_firefly_dust()
+	CinematicStage.play_intro_choreography(self, logo_stage, wordmark_logo, frosted_menu_card)
 	_play_menu_stagger_in()
 	_play_enter_fade()
+
+
+func _mount_cinematic_stage() -> void:
+	if is_instance_valid(cinematic_backdrop_host):
+		_cinematic_refs = CinematicStage.mount_stage(cinematic_backdrop_host)
 
 
 func _spawn_ambient_firefly_dust() -> void:
@@ -81,7 +95,15 @@ func _spawn_ambient_firefly_dust() -> void:
 	pollen.scale_amount_max = 4.0
 	pollen.color = Color(1.0, 0.94, 0.72, 0.45)
 	add_child(pollen)
-	move_child(pollen, 1)
+	var host_idx: int = cinematic_backdrop_host.get_index() + 1 if is_instance_valid(cinematic_backdrop_host) else 1
+	move_child(pollen, mini(host_idx, get_child_count() - 1))
+
+
+## Applies non-blocking pointer/drag parallax depth across the 3D SubViewport backdrop & mascot layers.
+func _input(event: InputEvent) -> void:
+	if _is_transitioning or _cinematic_refs.is_empty():
+		return
+	CinematicStage.apply_parallax_input(_cinematic_refs, event, logo_stage, get_viewport_rect().size)
 
 
 ## Routes Android/Escape back presses cleanly through stacked title modals.
@@ -129,6 +151,13 @@ func _wire_buttons() -> void:
 		new_game_cancel_btn.pressed.connect(_on_new_game_cancel_pressed)
 	if is_instance_valid(new_game_confirm_btn) and not new_game_confirm_btn.pressed.is_connected(_on_new_game_confirmed):
 		new_game_confirm_btn.pressed.connect(_on_new_game_confirmed)
+	if is_instance_valid(ambiance_pill_btn) and not ambiance_pill_btn.pressed.is_connected(_on_ambiance_pill_pressed):
+		ambiance_pill_btn.pressed.connect(_on_ambiance_pill_pressed)
+
+
+func _on_ambiance_pill_pressed() -> void:
+	_play_sfx("UI_TAP")
+	CinematicStage.cycle_ambiance(_cinematic_refs, self, ambiance_pill_btn)
 
 
 func _wire_modals() -> void:
@@ -172,7 +201,7 @@ func _update_save_availability() -> void:
 
 func _update_version_label() -> void:
 	if is_instance_valid(version_label):
-		version_label.text = "Tiny Bloomhide v2.1.0 · Lembah Kabut Studio · Godot 4.7 (GL Compatibility)"
+		version_label.text = "Tiny Bloomhide v2.2.0 · Lembah Kabut Studio · Godot 4.7 (GL Compatibility)"
 
 
 func _bind_centered_pivot(target: Control) -> void:
@@ -263,6 +292,7 @@ func _transition_to(target_scene: String) -> void:
 	# Disable buttons to prevent touch bounce / double transitions
 	_set_menu_buttons_disabled(true)
 	_play_sfx("UI_TAP")
+	CinematicStage.play_exit_push_in(_cinematic_refs)
 
 	if is_instance_valid(fade_overlay):
 		fade_overlay.visible = true

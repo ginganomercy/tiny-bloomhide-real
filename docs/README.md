@@ -96,6 +96,9 @@ Dokumentasi proyek dikelompokkan ke dalam kategori fungsional untuk memudahkan p
 | **Sprint 77–78** | Aktivasi Default `2.5D`, Guardrail `gl_compatibility`, Validasi Bounds `2400×1080` & Docs `v2.0.0` | ✅ Selesai | `test_semi_3d_diorama.gd`, `semi-3d-diorama.test.ts`, `test_layout_bounds.gd`, `docs/` | `bun run verify:all` |
 | **Sprint 79–81** | Perbaikan Presisi Pintu Portal 3D, Tekstur Bangunan Citampi, Tangga/Pagar/Air Terjun, Clamp Kamera & 5 Partikel Bioma | ✅ Selesai | `World3DTextureFactory.gd`, `World3DAtmosphereFX.gd`, `World3DTerrainBuilder.gd` | `integration/test_semi_3d_diorama.gd` |
 | **Sprint 82–84** | Pahatan Lumut/Driftwood/Anggrek 3D, Billboard Adaptif Kamera, Reaksi Perawatan & Verifikasi Penuh `v2.1.0` | ✅ Selesai | `Terrarium3DHabitatBuilder.gd`, `InsectCreature3D.gd`, `OverworldNpc3D.gd`, `docs/` | `bun run verify:all` |
+| **Sprint 85–86** | Diorama Latar Title 3D (`TitleDiorama3D`, Figure-8 Camera, Ambiance Day/Dusk/Night) & Shader God-Rays `gl_compatibility` | ✅ Selesai | `TitleDiorama3D.tscn`, `TitleBackdrop3DController.gd`, `TitleCinematicStage.gd`, `title_cinematic_atmosphere.gdshader` | `integration/test_title_cinematic.gd` |
+| **Sprint 87–88** | Kartu Menu Perkamen *Frosted*, Tombol Taktil 3D, Pill Cuaca & Koreografi Paralaks Kursor (`TitleScreen`) | ✅ Selesai | `TitleScreen.tscn`, `TitleScreenController.gd`, `TitleCinematicStage.gd` | `integration/test_title_cinematic.gd` |
+| **Sprint 89–90** | Suite Regresi Sinematik Title Screen, Sinkronisasi Dokumentasi & Verifikasi Penuh `v2.2.0` | ✅ Selesai | `test_title_cinematic.gd`, `title-cinematic.test.ts`, `README.md`, `docs/README.md` | `bun run verify:all` |
 
 ---
 

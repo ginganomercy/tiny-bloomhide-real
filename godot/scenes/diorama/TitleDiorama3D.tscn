@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/diorama/TitleBackdrop3DController.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/diorama/CircadianLighting3D.gd" id="2_circ"]
+
+[node name="TitleDiorama3D" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="CircadianLighting3D" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_circ")
+
+[node name="TerrainRoot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="ArchitectureRoot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="FloraRoot" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="HeroOrchidPerch" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="TitleCineCamera3D" type="Camera3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(23.6, 3.65, 17.8)
+fov = 36.0
+current = true
+far = 110.0
